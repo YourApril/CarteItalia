@@ -1,6 +1,6 @@
-# CarteItalia v0.6.0
+# CarteItalia v0.7.0
 
-Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 173 settlements on a modern OpenStreetMap basemap.
+Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 173 settlements on a local vector basemap.
 
 ## Run locally
 
@@ -10,11 +10,12 @@ From the repository root, run the following command with Python 3.
 python3 -m http.server 3001 --bind 127.0.0.1
 ```
 
-Open the server root on port 3001 in a modern browser. ES modules and GeoJSON fetches need HTTP. Opening index.html directly from disk can fail. The site has no build, backend, account or API key. Leaflet is included locally. Modern tiles require HTTPS access to tile.openstreetmap.org. A warning appears if tiles fail and historical features remain interactive.
+Open the server root on port 3001 in a modern browser. ES modules and GeoJSON fetches need HTTP. Opening index.html directly from disk can fail. The site has no build, backend, account or API key. Leaflet is included locally. No external requests are needed to render the map.
 
 ## Explore the map
 
 - Drag to pan. Use the wheel, pinch, zoom buttons or slider to change scale. Reset closes the popup and restores the starting extent.
+- Use **Hide all**, then tick **Duchy of Milan** and **Republic of Florence** to compare them. Checkboxes control both regions and their settlements. **Show all** restores the full atlas. Choosing a hidden result reveals its state. Filters last until reload.
 - Click a territory to highlight it or choose its colour in the legend to fit it in view. Adjust opacity to see the underlying geography.
 - Click a settlement for its name. Major labels remain visible. Minor labels appear at zoom 8 or when you enable all labels.
 - Search part of a city or state name and select a match to focus it. Search ignores case and shows up to 20 matches.
@@ -24,6 +25,14 @@ Open the server root on port 3001 in a modern browser. ES modules and GeoJSON fe
 
 The [supplied Peace of Lodi plate](references/Italy_1454_after_the_Peace_of_Lodi.jpg) and [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg) guide this reconstruction. The [source register](data/sources.json) records the evidence behind individual decisions. The additional maps of 1494 and 1499 help locate places, but political control changed in the intervening decades.
 
+### Reading the v0.7.0 layer
+
+**Solid lines** mark modern physical shorelines, including lakes. **Dotted lines** mark approximate political frontiers. Even where the treaty names a river, its exact course in 1454 is uncertain. The Milan–Venice boundary follows a more detailed section of the Adda near Cassano. Changes to the Po delta, reclamation and coastal development limit how closely these shores represent 1454.
+
+The state colours are interpretive. Venice draws on the red field of the Lion of Saint Mark, Florence on its red lily, Genoa and Savoy on their red and white crosses, Milan on the blue Visconti serpent and the Papal States on the gold key. Naples and Sicily use different shades from the Aragonese red and gold palette. Smaller regions use contrasting colours. The hues do not claim to reproduce official flags.
+
+The basemap combines the state polygons and surrounding land using the same shoreline coordinates. Ischia, Procida and Capri are separate parts of Naples. The 173 settlement names and major flags survive from the archive. Seventeen offshore markers now use GeoNames coordinates. The state attached to each city records its position in this reconstruction.
+
 ### What changed in v0.6.0
 
 - The [v0.4.0 prototype](archive/Italy_1454_v4.html) and v0.5.0 release contained overlapping shapes, self-intersections and displaced fragments. The revised layer uses approximate control points interpreted from the atlases, rounds bends and clips adjacent territories against one another. Neighbours share the same vertices. Smoothing adds no historical precision.
@@ -31,7 +40,7 @@ The [supplied Peace of Lodi plate](references/Italy_1454_after_the_Peace_of_Lodi
 - The two parts of Montferrat flank Asti. The small lordships of Carpi and Mirandola and the enclave of San Marino have separate outlines. Malaspina lands around Massa and Lunigiana are grouped schematically. Genoa includes Corsica under the Bank of Saint George, and Piombino includes Elba. Naples no longer has stray holdings in Liguria and Piedmont.
 - The Papal States layer follows the atlases’ nominal claims. Alfonso governed Benevento as papal vicar. Both plates identify Pontecorvo with the Church, although the [town history](https://en.wikipedia.org/wiki/Pontecorvo) dates submission to 1463. Treat that enclave as disputed. Some smaller fiefs are aggregated, and Venetian overseas possessions and minor islands are incomplete.
 
-These are regional approximations for reading history. The coastline uses the public-domain Natural Earth 1:10 million land mask distributed in world-atlas 2.0.2. Modern shorelines differ from 1454, particularly around the Po delta. Modern administrative lines played no role in reconstructing political frontiers. The 173 archived settlement points remain unchanged. Sixteen fall outside the revised land polygons, including Piombino and Alghero. Check precise city locations independently.
+Modern administrative lines played no role in reconstructing political frontiers.
 
 ## Structure and extension
 
@@ -41,11 +50,23 @@ These are regional approximations for reading history. The coastline uses the pu
 | js/map.js | Load the selected year, render GeoJSON, handle selection and legend |
 | js/controls.js and js/search.js | Zoom, label visibility, opacity and search |
 | data/1454/territories.geojson | MultiPolygon features with name, color and accuracy |
-| data/1454/cities.geojson | Point features with name and boolean major |
+| data/1454/cities.geojson | Point features with name, major, state and optional GeoNames ID |
+| data/1454/context.geojson | Surrounding land outside selectable states |
+| data/1454/atlas.topojson and map.gz | Generated shared geometry and compressed map bundle |
 | data/sources.json | Sources and limitations by year, with paths relative to the repository root |
 | archive/ | Standalone prototypes preserved for comparison |
 
-Coordinates use WGS84 longitude followed by latitude. Leaflet reads GeoJSON directly. Each territory retains its islands and rings as one feature. To add another snapshot, create both collections under data/YYYY/, register its sources, and update the year in js/map.js and the page title and historical context in index.html. Only 1454 is selectable in this release.
+Coordinates use WGS84 longitude followed by latitude. The browser unpacks the local bundle using DecompressionStream, with a plain TopoJSON and GeoJSON fallback. Each territory retains its islands and rings as one feature. To add another snapshot, create the matching datasets under data/YYYY/, register its sources, and update the preload in index.html, the data directory in tools/pack-map.cjs, the year in js/map.js and the page title and historical context in index.html. Only 1454 is selectable in this release.
+
+### Updating geographic files
+
+Edit the GeoJSON sources in a GIS such as QGIS. Neighbours must share vertices, including the edges of uncoloured land. Keep city state names synchronized with territory names. After changing any source GeoJSON run the maintainer commands below from the repository root. They require Node.js and regenerate both committed browser files. Running the website needs no compilation.
+
+```sh
+npm install --prefix .local-gis --no-save --ignore-scripts topojson-server@3.0.1 topojson-client@3.1.0
+NODE_PATH=.local-gis/node_modules node tools/pack-map.cjs
+NODE_PATH=.local-gis/node_modules node tools/pack-map.cjs --check
+```
 
 ## Verification
 
@@ -56,12 +77,14 @@ python3 tests/check_data.py
 python3 tests/smoke.py http://127.0.0.1:3001/
 ```
 
-The data check preserves v0.4.0 settlement coordinates, names, major flags and territory colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts with external tiles blocked. Check live tile rendering and attribution separately when online.
+The data check compares settlement names, major flags and uncorrected coordinates against v0.4.0. It also verifies city membership and distinct region colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts including filters, both loading paths and absence of third-party requests.
 
 ## Publishing and credits
 
-In GitHub Pages settings choose **Deploy from a branch**, then **main** and **/(root)** after merging. No compilation is needed. Keep relative asset paths so the site works under /CarteItalia/. Verify both GeoJSON requests and a city search on the deployed site.
+In GitHub Pages settings choose **Deploy from a branch**, then **main** and **/(root)** after merging. No compilation is needed. Keep relative asset paths so the site works under /CarteItalia/. Verify the compressed map request and a city search on the deployed site.
 
-- Keep the visible [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) attribution. OpenStreetMap data is licensed under ODbL. Follow the [standard tile policy](https://operations.osmfoundation.org/policies/tiles/), including caching and the ban on bulk downloads.
+- Shorelines, lakes and the Adda segment derive from [GSHHG 2.3.6](https://www.soest.hawaii.edu/pwessel/gshhg/) via basemap-data-hires 2.0.0. Modified GIS layers and their packed equivalents are provided under LGPL-3.0-or-later. See [the licence](vendor/gshhg/COPYING.LESSER), [GPL terms](vendor/gshhg/COPYING) and [processing notes](data/sources.json). The editable source layers are the GeoJSON files.
+- Corrected coordinates come from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via all-the-cities 3.1.0. Keep attribution for geographic data visible.
+- Keep the [TopoJSON client 3.1.0 licence](vendor/topojson/LICENSE).
 - Leaflet 1.9.4 comes from the official leaflet npm package. Retain its [BSD 2-Clause notice](vendor/leaflet/LICENSE).
 - Authorship and reuse rights for the supplied reference images have not been established. Verify credits and redistribution permissions before publishing the repository contents through Pages, which can also expose the reference files.

@@ -7,7 +7,10 @@ def check(browser, width, height):
     page = browser.new_page(viewport={"width": width, "height": height})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.route("https://tile.openstreetmap.org/**", lambda route: route.abort())
+    remote = []
+    page.on("request", lambda r: remote.append(r.url) if not r.url.startswith(sys.argv[1]) else None)
+    if width < 650:
+        page.add_init_script("window.DecompressionStream = undefined")
     page.goto(sys.argv[1])
     find = page.locator
     expect(find("#legend button")).to_have_count(26)
@@ -16,7 +19,9 @@ def check(browser, width, height):
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     panel = find(".zoompanel").bounding_box()
     assert panel["x"] >= 0 and panel["x"] + panel["width"] <= width
-    expect(find("#status")).to_be_visible()
+    expect(find("#status")).to_be_hidden()
+    expect(find(".frontier")).to_have_attribute("stroke-dasharray", "0.5 3.5")
+    assert find(".coast").get_attribute("stroke-dasharray") is None
     initial = find("#level").inner_text()
     find("path.leaflet-interactive").first.dispatch_event("click")
     expect(find("#info")).to_have_text("Lordship of Carpi")
@@ -58,6 +63,24 @@ def check(browser, width, height):
     page.mouse.move(width // 2 + 80, height // 2, steps=12)
     page.mouse.up()
     assert pane.get_attribute("style") != before
+    find("#hide-states").click()
+    expect(find("path.leaflet-interactive")).to_have_count(0)
+    expect(find(".coast")).to_have_count(1)
+    expect(find(".frontier")).to_have_count(0)
+    for label in ["Duchy of Milan", "Republic of Florence"]:
+        page.get_by_label("Show " + label, exact=True).check()
+    expect(find("#legend input:checked")).to_have_count(2)
+    expect(find(".leaflet-territories-pane path.leaflet-interactive")).to_have_count(2)
+    find("#all").check()
+    expect(find(".citylabel").filter(has_text="Rome")).to_have_count(0)
+    expect(find(".citylabel").filter(has_text="Florence")).to_be_visible()
+    find("#q").fill("rome")
+    find("#results button").first.click()
+    expect(find("#legend input:checked")).to_have_count(3)
+    find("#show-states").click()
+    expect(find("path.leaflet-interactive")).to_have_count(199)
+    expect(find(".citylabel")).to_have_count(173)
+    assert not remote, remote
     assert not errors, errors
     print(f"Passed at {width} x {height}")
     page.close()
