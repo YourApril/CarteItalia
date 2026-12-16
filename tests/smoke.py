@@ -10,12 +10,13 @@ def check(browser, width, height):
     page.route("https://tile.openstreetmap.org/**", lambda route: route.abort())
     page.goto(sys.argv[1])
     find = page.locator
-    expect(find("#legend button")).to_have_count(25)
-    expect(find("path.leaflet-interactive")).to_have_count(198)
+    expect(find("#legend button")).to_have_count(26)
+    expect(find("path.leaflet-interactive")).to_have_count(199)
     expect(find(".citylabel")).to_have_count(16)
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     panel = find(".zoompanel").bounding_box()
     assert panel["x"] >= 0 and panel["x"] + panel["width"] <= width
+    expect(find("#status")).to_be_visible()
     initial = find("#level").inner_text()
     find("path.leaflet-interactive").first.dispatch_event("click")
     expect(find("#info")).to_have_text("Lordship of Carpi")
@@ -26,7 +27,7 @@ def check(browser, width, height):
     expect(find(".citylabel")).to_have_count(173)
     find("#all").uncheck()
     find("#opacity").fill("0.2")
-    expect(find("path[fill-opacity='0.2']")).to_have_count(25)
+    expect(find("path[fill-opacity='0.2']")).to_have_count(26)
     find("#zoom").fill("8")
     expect(find(".citylabel")).to_have_count(173)
     find("#plus").click()
@@ -39,6 +40,8 @@ def check(browser, width, height):
         find("#q").fill(query)
         find("#results").get_by_role("button", name=result, exact=True).click()
         expect(find(".leaflet-popup-content").last).to_contain_text(result)
+        if result == "Papal States":
+            expect(find(".leaflet-popup-content").last).to_contain_text("Pontecorvo")
     expect(find("#info")).to_have_text("Rome · city")
     find("#reset").click()
     expect(find("#level")).to_have_text(initial)

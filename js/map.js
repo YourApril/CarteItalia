@@ -3,7 +3,7 @@ import { setupSearch } from "./search.js";
 
 const year = 1454;
 const bounds = [
-  [36, 6],
+  [35.4, 4.7],
   [47.5, 19],
 ];
 const status = document.getElementById("status");
@@ -47,13 +47,20 @@ function render([territories, cities]) {
   }
   L.geoJSON(territories, {
     style: (feature) => ({
+      // Keep shared frontiers identical at every zoom level.
+      smoothFactor: 0,
       color: "#55483e",
       weight: 1.3,
       fillColor: feature.properties.color,
       fillOpacity: 0.45,
     }),
-    onEachFeature({ properties: { name, color } }, layer) {
-      layer.bindTooltip(name, { sticky: true }).bindPopup(name);
+    onEachFeature({ properties: { name, color, note } }, layer) {
+      const popup = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = name;
+      popup.append(title);
+      if (note) popup.append(document.createElement("br"), note);
+      layer.bindTooltip(name, { sticky: true }).bindPopup(popup);
       layer.on("click", () => choose(name, layer));
       layers.push(layer);
       function focus() {
