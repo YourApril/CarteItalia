@@ -12,11 +12,11 @@
       "Generalized political frontiers interpreted at atlas scale. No precise survey or historical shoreline is implied.",
       "Small fiefs and divided jurisdictions are aggregated. Pontecorvo and Benevento follow the plate labels with conflicting effective control.",
       "Coverage excludes much of the transalpine world, Venetian overseas territories and some smaller islands.",
-      "Settlement positions and major-city flags are inherited. Several coastal points fall offshore."
+      "City points mark approximate present-day centres and do not reconstruct historical urban extent. Minor island affiliations and delta channels are uncertain."
     ],
     "referenceRights": "Authors and reuse terms unverified. Check original publications before redistribution.",
     "settlementsFrom": "archive/Italy_1454_v4.html",
-    "boundaryRevision": "v0.6.0",
+    "boundaryRevision": "v0.7.0",
     "historicalSources": [
       {
         "url": "https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg",
@@ -69,9 +69,27 @@
       "Supplied Italy about 1494, Velhagen & Klasing"
     ],
     "coastline": {
-      "source": "https://www.npmjs.com/package/world-atlas/v/2.0.2",
-      "file": "land-10m.json",
-      "credit": "Natural Earth 4.1.0, public domain, 1:10 million. Modern land mask only."
+      "source": "https://www.soest.hawaii.edu/pwessel/gshhg/",
+      "distribution": "https://pypi.org/project/basemap-data-hires/2.0.0/",
+      "files": [
+        "gshhs_h.dat",
+        "gshhsmeta_h.dat",
+        "rivers_h.dat",
+        "riversmeta_h.dat"
+      ],
+      "credit": "GSHHG 2.3.6 by Paul Wessel and Walter H. F. Smith, distributed via basemap-data-hires. Modified regional geometry under LGPL-3.0-or-later. See vendor/gshhg/.",
+      "processing": "Replaced the v0.6.0 Natural Earth coastline. Intersected shared historical frontiers with the high-resolution land mask. Simplified shores at 0.0012 degrees near Italy and more strongly outside it. Removed large lake surfaces, assigned additional small islands by proximity and generalized the frontier along the Adda near Cassano using river geometry. Modern shorelines are a geographic reference only."
+    },
+    "settlementCorrections": {
+      "source": "https://www.geonames.org/",
+      "distribution": "https://www.npmjs.com/package/all-the-cities/v/3.1.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "use": "17 settlement markers outside the land mask use nearby same-name Italian GeoNames points. The geonames property gives the record ID. State membership describes point containment for filtering."
+    },
+    "symbology": {
+      "solid": "Generalized physical shorelines, including lakes",
+      "dotted": "Approximate political boundaries, including the Adda corridor",
+      "colors": "Interpretive palette inspired by heraldic motifs. See README.md for the associations."
     }
   }
 }
