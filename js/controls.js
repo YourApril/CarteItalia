@@ -1,40 +1,149 @@
-export function setupControls(map, bounds, layers, marks) {
-  const $ = (id) => document.getElementById(id);
-  function labels() {
-    for (const [name, marker, major] of marks) {
-      const show = $("all").checked || major || map.getZoom() >= 8;
-      if (show && !marker.getTooltip())
-        marker.bindTooltip(name, {
-          permanent: true,
-          direction: "right",
-          className: "citylabel",
-          offset: [4, 0],
-        });
-      if (!show && marker.getTooltip()) marker.unbindTooltip();
-    }
+const $ = (id) => document.getElementById(id);
+const narrow = matchMedia("(max-width: 900px)");
+
+export function setupPanel(map, states, refresh) {
+  function panel(open) {
+    $("panel").hidden = !open;
+    $("open").hidden = open;
+    map.invalidateSize({ animate: false });
   }
-  const control = L.control({ position: "topright" });
-  control.onAdd = () => {
-    const d = L.DomUtil.create("div", "zoompanel");
-    d.innerHTML =
-      '<button id="minus" aria-label="Zoom out">−</button><input id="zoom" aria-label="Zoom level" type="range" min="4" max="16" step=".25"><button id="plus" aria-label="Zoom in">+</button><span id="level"></span><button id="reset">Reset</button>';
-    L.DomEvent.disableClickPropagation(d);
-    L.DomEvent.disableScrollPropagation(d);
-    return d;
+  $("close").onclick = () => panel(false);
+  $("open").onclick = () => panel(true);
+  narrow.onchange = () => panel(!narrow.matches);
+  panel(!narrow.matches);
+  const rows = [...states.values()].map((state) => {
+    const { name, region, type, color } = state;
+    const row = document.createElement("div");
+    row.style.setProperty("--state", color);
+    const button = document.createElement("button");
+    button.title = name;
+    button.setAttribute("aria-label", name);
+    const title = document.createElement("span");
+    const subtitle = document.createElement("small");
+    subtitle.textContent = type;
+    title.append(region, subtitle);
+    button.append(document.createElement("i"), title);
+    button.onclick = () => state.focus();
+    const toggle = document.createElement("input");
+    toggle.type = "checkbox";
+    toggle.setAttribute("aria-label", "Show " + name);
+    toggle.checked = true;
+    toggle.onchange = refresh;
+    state.toggle = toggle;
+    row.append(button, toggle);
+    return { row, region, type };
+  });
+  function sort() {
+    const byType = $("sort").value === "type";
+    rows.sort(
+      (a, b) =>
+        (byType && a.type.localeCompare(b.type, "en")) ||
+        a.region.localeCompare(b.region, "en"),
+    );
+    $("legend").replaceChildren(...rows.map((x) => x.row));
+    $("legend").scrollTop = 0;
+  }
+  $("sort").onchange = sort;
+  sort();
+  for (const [id, show] of [
+    ["hide-states", false],
+    ["show-states", true],
+  ]) {
+    $(id).onclick = () => {
+      for (const state of states.values()) state.toggle.checked = show;
+      refresh();
+    };
+  }
+  return () => {
+    if (narrow.matches) panel(false);
+    $("results").replaceChildren();
+    $("q").value = "";
   };
-  control.addTo(map);
+}
+
+export function setupControls(map, bounds, states, relief, refresh) {
   function sync() {
     $("zoom").value = map.getZoom();
     $("level").textContent = map.getZoom().toFixed(2);
-    labels();
+    refresh();
   }
   $("zoom").oninput = (e) => map.setZoom(+e.target.value, { animate: false });
   $("plus").onclick = () => map.zoomIn();
   $("minus").onclick = () => map.zoomOut();
-  $("reset").onclick = () => map.closePopup().fitBounds(bounds);
+  $("reset").onclick = () => map.closePopup().fitBounds(bounds());
   map.on("zoomend", sync);
-  $("all").onchange = labels;
-  $("opacity").oninput = (e) =>
-    layers.forEach((p) => p.setStyle({ fillOpacity: +e.target.value }));
+  $("all").onchange = refresh;
+  $("terrain").onchange = (e) =>
+    e.target.checked ? relief.addTo(map) : relief.remove();
+  $("opacity").oninput = (e) => {
+    for (const state of states.values())
+      state.layer.setStyle({ fillOpacity: +e.target.value });
+  };
+  $("map").addEventListener("pointerdown", () => {
+    $("settings").open = false;
+  });
   sync();
+}
+
+// Keep the symbol visible when none of the nearby positions can fit a label.
+export function placeLabels(map, states, forceAll) {
+  const visible = [];
+  const occupied = [];
+  const { x: width, y: height } = map.getSize();
+  for (const state of states.values()) {
+    for (const { marker, capital, major } of state.cities) {
+      if (!map.hasLayer(marker)) continue;
+      const label = marker.getTooltip().getElement();
+      if (!label) continue;
+      const { x, y } = map.latLngToContainerPoint(marker.getLatLng());
+      const r = capital ? 7 : 4;
+      occupied.push([x - r, y - r, x + r, y + r]);
+      visible.push({
+        x,
+        y,
+        label,
+        w: label.offsetWidth,
+        h: label.offsetHeight,
+        priority: 2 * major + Number(capital),
+        offset: capital ? 12 : 5,
+      });
+    }
+  }
+  visible.sort((a, b) => b.priority - a.priority || b.w - a.w);
+  for (const { label, x, y, w, h, offset } of visible) {
+    const candidates = [
+      [offset, 0],
+      [-w - offset, 0],
+      [-w / 2, -offset - h / 2],
+      [-w / 2, offset + h / 2],
+      [offset, -h],
+      [-offset - w, -h],
+      [offset, h],
+      [-offset - w, h],
+    ];
+    label.style.visibility = "hidden";
+    for (const [dx, dy] of candidates) {
+      const left = x + dx,
+        top = y + dy - h / 2,
+        right = left + w,
+        bottom = top + h;
+      if (
+        !forceAll &&
+        (left < 0 ||
+          right > width ||
+          top < 0 ||
+          bottom > height ||
+          occupied.some(
+            ([a, b, c, d]) =>
+              left < c + 1 && right > a - 1 && top < d + 1 && bottom > b - 1,
+          ))
+      )
+        continue;
+      label.style.translate =
+        Math.round(dx - offset) + "px " + Math.round(dy) + "px";
+      label.style.visibility = "visible";
+      occupied.push([left, top, right, bottom]);
+      break;
+    }
+  }
 }

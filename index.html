@@ -3,62 +3,155 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CarteItalia · 1454 · v0.7.0</title>
+    <title>CarteItalia · 1454 · v0.8.0</title>
     <link rel="icon" href="data:," />
     <link rel="preload" href="./data/1454/map.gz" as="fetch" crossorigin />
+    <link rel="modulepreload" href="./js/borders.js" />
     <link rel="modulepreload" href="./js/controls.js" />
     <link rel="modulepreload" href="./js/search.js" />
     <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <aside>
-      <small>HISTORICAL ATLAS / v0.7.0</small>
-      <h1>Italia · 1454</h1>
-      <p>After the Peace of Lodi</p>
-      <p id="info" aria-live="polite">Click a state or settlement.</p>
-      <input
-        id="q"
-        aria-label="Find a city or state"
-        placeholder="Find a city or state"
-      />
-      <div id="results"></div>
-      <p>
-        <label><input type="checkbox" id="all" /> Show all city labels</label>
-      </p>
-      <p>
-        <label
-          >Territory opacity
-          <input
-            type="range"
-            id="opacity"
-            min="0"
-            max="0.85"
-            step=".05"
-            value=".62"
-        /></label>
-      </p>
-      <div class="key">
-        <span>Approximate frontier</span><span>Shoreline</span>
+    <main>
+      <div id="map" aria-label="Historical map of Italy"></div>
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" />
+            <path
+              fill="currentColor"
+              d="M24 0 28 20 48 24 28 28 24 48 20 28 0 24 20 20Z"
+            />
+            <path d="M10 10 38 38M10 38 38 10" stroke="currentColor" />
+            <circle cx="24" cy="24" r="3" fill="#181a1f" />
+          </svg>
+          <div>
+            <h1>CarteItalia</h1>
+            <small>PEACE OF LODI · 1454</small>
+          </div>
+        </div>
+        <nav aria-label="Map mode" class="surface">
+          <button id="territories" aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 5 9 3l6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15" /></svg
+            >Territories
+          </button>
+          <button id="seats" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 21V6h4v4h3V4h4v6h3V6h4v15H3zm7 0v-5a2 2 0 0 1 4 0v5"
+              /></svg
+            >City states
+          </button>
+        </nav>
+        <button
+          id="open"
+          class="surface"
+          aria-label="Open states"
+          aria-controls="panel"
+          hidden
+        >
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <path d="M15 4v16" /></svg
+          >States
+        </button>
+      </header>
+      <div class="key surface">
+        <span>★ Capital</span><span>Confident</span><span>Approximate</span>
       </div>
-      <h2>States</h2>
+      <div class="dock">
+        <details class="surface" id="settings">
+          <summary>
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7h4m5 0h9M3 17h10m5 0h3" />
+              <circle cx="9.5" cy="7" r="2.5" />
+              <circle cx="15.5" cy="17" r="2.5" /></svg
+            >Layers
+          </summary>
+          <div class="surface options">
+            <label
+              ><input id="terrain" type="checkbox" checked />Terrain
+              relief</label
+            >
+            <label><input id="all" type="checkbox" />Show all city names</label>
+            <label for="opacity">Territory opacity</label>
+            <input
+              id="opacity"
+              type="range"
+              min="0"
+              max=".85"
+              step=".05"
+              value=".38"
+            />
+            <small
+              >City markers appear at zoom 8. City states shows governing seats
+              only.</small
+            >
+          </div>
+        </details>
+        <div class="surface zoompanel">
+          <button id="minus" aria-label="Zoom out">−</button>
+          <input
+            id="zoom"
+            aria-label="Zoom level"
+            type="range"
+            min="4"
+            max="16"
+            step=".25"
+          />
+          <button id="plus" aria-label="Zoom in">+</button>
+          <output id="level"></output>
+          <button id="reset" aria-label="Reset view" title="Reset view">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <span id="status" role="alert" hidden></span
+      ><span id="info" class="sr" role="status"></span>
+    </main>
+    <aside id="panel" class="surface">
+      <div class="panelhead">
+        <h2>States</h2>
+        <output id="count"></output
+        ><button
+          id="close"
+          aria-label="Collapse states"
+          title="Collapse states"
+        >
+          <svg viewBox="0 0 24 24"><path d="m6 5 7 7-7 7M18 4v16" /></svg>
+        </button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" />
+          <path d="m15 15 6 6" /></svg
+        ><input
+          id="q"
+          type="search"
+          aria-label="Search cities or states"
+          placeholder="Search cities or states"
+        />
+        <div id="results" class="surface"></div>
+      </div>
       <div class="bulk">
-        <button id="show-states">Show all</button
+        <select id="sort" aria-label="Sort states">
+          <option value="region">Name A–Z</option>
+          <option value="type">State type</option></select
+        ><button id="show-states">Show all</button
         ><button id="hide-states">Hide all</button>
       </div>
-      <p class="help">
-        Tick to show a state and its cities. Select its name to zoom in.
-      </p>
       <div id="legend"></div>
-      <p>
-        <small>
-          Approximate political borders after the Peace of Lodi. Some fiefs show
-          nominal authority. City positions are approximate. The modern basemap
-          and shoreline do not represent 1454.
-        </small>
-      </p>
+      <footer>
+        <span>CarteItalia · v0.8.0</span
+        ><a href="./data/sources.json" target="_blank" rel="noopener"
+          >Sources ↗</a
+        >
+      </footer>
     </aside>
-    <div id="map"><span hidden role="status" id="status"></span></div>
     <script src="./vendor/leaflet/leaflet.js"></script>
     <script src="./vendor/topojson/topojson-client.min.js"></script>
     <script type="module" src="./js/map.js"></script>

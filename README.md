@@ -1,6 +1,6 @@
-# CarteItalia v0.7.0
+# CarteItalia v0.8.0
 
-Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 173 settlements on a local vector basemap.
+Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 175 settlements on a local vector basemap.
 
 ## Run locally
 
@@ -14,24 +14,28 @@ Open the server root on port 3001 in a modern browser. ES modules and GeoJSON fe
 
 ## Explore the map
 
-- Drag to pan. Use the wheel, pinch, zoom buttons or slider to change scale. Reset closes the popup and restores the starting extent.
-- Use **Hide all**, then tick **Duchy of Milan** and **Republic of Florence** to compare them. Checkboxes control both regions and their settlements. **Show all** restores the full atlas. Choosing a hidden result reveals its state. Filters last until reload.
-- Click a territory to highlight it or choose its colour in the legend to fit it in view. Adjust opacity to see the underlying geography.
-- Click a settlement for its name. Major labels remain visible. Minor labels appear at zoom 8 or when you enable all labels.
-- Search part of a city or state name and select a match to focus it. Search ignores case and shows up to 20 matches.
-- On narrow screens scroll the panel above the map to reach the legend.
+- Drag to pan. Use the wheel, pinch, zoom buttons or slider to change scale. Reset restores the current mode’s starting extent.
+- Open **States** on the right. Sort by region name or political type. Venice appears under V. Select a name to focus the map, or use the checkbox to control visibility. The panel starts collapsed on smaller screens.
+- Choose **Hide all**, then tick Milan and Florence to compare them. Hidden states and their cities stay hidden when changing modes or showing all labels. Selecting a search result or focusing a state explicitly reveals it.
+- **Territories** displays political areas. City markers appear at zoom 8. **Layers** lets you show all city names at any zoom, change territory opacity or turn terrain shading off.
+- **City states** removes the polygons and shows only each enabled region’s governing seat. Stars identify seats in both modes. Crowded labels yield to nearby markers until you zoom in. Click a marker for details. Major cities and seats link to Wikipedia.
+- Search by part of a city or state name. Selecting a non-seat settlement in City states switches to Territories.
+
+### Governing seats
+
+The atlas uses one representative seat per region, including monarchies and grouped domains. Chambéry represents Savoy in 1454. Innsbruck was the Tyrolean governing residence from 1420, while Meran remained the formal capital. Innsbruck lies beyond the partial Tyrol polygon. Ferrara represents the combined Este domains and Massa represents the grouped Malaspina lands. These choices simplify divided jurisdictions.
 
 ## Historical interpretation
 
 The [supplied Peace of Lodi plate](references/Italy_1454_after_the_Peace_of_Lodi.jpg) and [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg) guide this reconstruction. The [source register](data/sources.json) records the evidence behind individual decisions. The additional maps of 1494 and 1499 help locate places, but political control changed in the intervening decades.
 
-### Reading the v0.7.0 layer
+### Reading the v0.8.0 layer
 
-**Solid lines** mark modern physical shorelines, including lakes. **Dotted lines** mark approximate political frontiers. Even where the treaty names a river, its exact course in 1454 is uncertain. The Milan–Venice boundary follows a more detailed section of the Adda near Cassano. Changes to the Po delta, reclamation and coastal development limit how closely these shores represent 1454.
+**Solid lines** mark physical shorelines and the documented Milan–Venice frontier along a section of the Adda. **Dotted lines** mark other political frontiers with uncertain alignments. Even where the treaty names a river, its exact course in 1454 is uncertain. The Milan–Venice boundary follows a more detailed section of the Adda near Cassano. Changes to the Po delta, reclamation and coastal development limit how closely these shores represent 1454.
 
 The state colours are interpretive. Venice draws on the red field of the Lion of Saint Mark, Florence on its red lily, Genoa and Savoy on their red and white crosses, Milan on the blue Visconti serpent and the Papal States on the gold key. Naples and Sicily use different shades from the Aragonese red and gold palette. Smaller regions use contrasting colours. The hues do not claim to reproduce official flags.
 
-The basemap combines the state polygons and surrounding land using the same shoreline coordinates. Ischia, Procida and Capri are separate parts of Naples. The 173 settlement names and major flags survive from the archive. Seventeen offshore markers now use GeoNames coordinates. The state attached to each city records its position in this reconstruction.
+The basemap combines the state polygons and surrounding land using the same shoreline coordinates. Ischia, Procida and Capri are separate parts of Naples. The 173 archived settlement names and major flags remain. Chambéry and Innsbruck are additional GeoNames points. Seventeen offshore markers now use GeoNames coordinates. The state attached to each city determines visibility.
 
 ### What changed in v0.6.0
 
@@ -48,8 +52,10 @@ Modern administrative lines played no role in reconstructing political frontiers
 | --- | --- |
 | index.html and css/style.css | Page structure, responsive sidebar and map controls |
 | js/map.js | Load the selected year, render GeoJSON, handle selection and legend |
-| js/controls.js and js/search.js | Zoom, label visibility, opacity and search |
-| data/1454/territories.geojson | MultiPolygon features with name, color and accuracy |
+| js/controls.js and js/search.js | State panel, sorting, zoom, label placement, layers and search |
+| js/borders.js and data/1454/supported.geojson | Classify shared edges by confidence |
+| data/relief.webp and data/terrain.txt | Label-free regional relief and provider credits |
+| data/1454/territories.geojson | MultiPolygon features with region, type, seat, colour and accuracy |
 | data/1454/cities.geojson | Point features with name, major, state and optional GeoNames ID |
 | data/1454/context.geojson | Surrounding land outside selectable states |
 | data/1454/atlas.topojson and map.gz | Generated shared geometry and compressed map bundle |
@@ -60,7 +66,7 @@ Coordinates use WGS84 longitude followed by latitude. The browser unpacks the lo
 
 ### Updating geographic files
 
-Edit the GeoJSON sources in a GIS such as QGIS. Neighbours must share vertices, including the edges of uncoloured land. Keep city state names synchronized with territory names. After changing any source GeoJSON run the maintainer commands below from the repository root. They require Node.js and regenerate both committed browser files. Running the website needs no compilation.
+Edit the GeoJSON sources in a GIS such as QGIS. Neighbours must share vertices, including the edges of uncoloured land. Keep city state names synchronized with territory names. A seat must match one settlement in its state. Keep supported.geojson aligned with vertices on both sides of the Adda. After changing any source GeoJSON run the maintainer commands below from the repository root. They require Node.js and regenerate both committed browser files. Running the website needs no compilation.
 
 ```sh
 npm install --prefix .local-gis --no-save --ignore-scripts topojson-server@3.0.1 topojson-client@3.1.0
@@ -77,12 +83,13 @@ python3 tests/check_data.py
 python3 tests/smoke.py http://127.0.0.1:3001/
 ```
 
-The data check compares settlement names, major flags and uncorrected coordinates against v0.4.0. It also verifies city membership and distinct region colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts including filters, both loading paths and absence of third-party requests.
+The data check compares settlement names, major flags and uncorrected coordinates against v0.4.0. It also verifies city membership and distinct region colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts, both loading paths, the absence of external resource requests, both map modes, links, sorting and filters.
 
 ## Publishing and credits
 
 In GitHub Pages settings choose **Deploy from a branch**, then **main** and **/(root)** after merging. No compilation is needed. Keep relative asset paths so the site works under /CarteItalia/. Verify the compressed map request and a city search on the deployed site.
 
+- [Mapzen terrain tiles](https://registry.opendata.aws/terrain-tiles/) provide modern, regional relief. See [terrain credits](data/terrain.txt). The fixed resolution softens at high zoom.
 - Shorelines, lakes and the Adda segment derive from [GSHHG 2.3.6](https://www.soest.hawaii.edu/pwessel/gshhg/) via basemap-data-hires 2.0.0. Modified GIS layers and their packed equivalents are provided under LGPL-3.0-or-later. See [the licence](vendor/gshhg/COPYING.LESSER), [GPL terms](vendor/gshhg/COPYING) and [processing notes](data/sources.json). The editable source layers are the GeoJSON files.
 - Corrected coordinates come from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via all-the-cities 3.1.0. Keep attribution for geographic data visible.
 - Keep the [TopoJSON client 3.1.0 licence](vendor/topojson/LICENSE).
