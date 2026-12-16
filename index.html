@@ -3,33 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CarteItalia · 1454 · v0.8.1</title>
+    <title>Carte Italia · 1454 · v1.0.0</title>
     <link rel="icon" href="data:," />
-    <link rel="preload" href="./data/1454/map.gz?v=0.8.1" as="fetch" crossorigin />
-    <link rel="modulepreload" href="./js/borders.js?v=0.8.1" />
-    <link rel="modulepreload" href="./js/controls.js?v=0.8.1" />
-    <link rel="modulepreload" href="./js/search.js?v=0.8.1" />
+    <link
+      rel="preload"
+      href="./data/1454/map.gz?v=1.0.0"
+      as="fetch"
+      crossorigin
+    />
+    <link rel="modulepreload" href="./js/borders.js?v=1.0.0" />
+    <link rel="modulepreload" href="./js/controls.js?v=1.0.0" />
+    <link rel="modulepreload" href="./js/search.js?v=1.0.0" />
     <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="./css/style.css?v=0.8.1" />
+    <link rel="stylesheet" href="./css/style.css?v=1.0.0" />
   </head>
   <body>
     <main>
       <div id="map" aria-label="Historical map of Italy"></div>
       <header>
         <div class="brand">
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" />
-            <path
-              fill="currentColor"
-              d="M24 0 28 20 48 24 28 28 24 48 20 28 0 24 20 20Z"
-            />
-            <path d="M10 10 38 38M10 38 38 10" stroke="currentColor" />
-            <circle cx="24" cy="24" r="3" fill="#181a1f" />
-          </svg>
-          <div>
-            <h1>CarteItalia</h1>
-            <small>PEACE OF LODI · 1454</small>
-          </div>
+          <h1>Carte Italia</h1>
+          <small>PEACE OF LODI · 1454</small>
         </div>
         <nav aria-label="Map mode" class="surface">
           <button id="territories" aria-pressed="true">
@@ -71,9 +65,19 @@
             >Layers
           </summary>
           <div class="surface options">
+            <label for="basemap">Base map</label>
+            <select id="basemap">
+              <option value="terrain">Terrain relief</option>
+              <option value="plain">Coastlines only</option>
+              <optgroup label="OpenStreetMap · no labels">
+                <option value="dark">OpenStreetMap · dark</option>
+                <option value="light">OpenStreetMap · light</option>
+              </optgroup>
+            </select>
+            <small id="base-message" role="status" hidden></small>
             <label
-              ><input id="terrain" type="checkbox" checked />Terrain
-              relief</label
+              ><input id="capitals" type="checkbox" />Show only capital
+              cities</label
             >
             <label><input id="all" type="checkbox" />Show all city names</label>
             <label for="opacity">Territory opacity</label>
@@ -86,8 +90,8 @@
               value=".38"
             />
             <small
-              >City markers appear at zoom 8. City states shows governing seats
-              only.</small
+              >By default, cities appear at zoom 8. City states always shows
+              governing seats only.</small
             >
           </div>
         </details>
@@ -146,14 +150,14 @@
       </div>
       <div id="legend"></div>
       <footer>
-        <span>CarteItalia · v0.8.1</span
-        ><a href="./data/sources.json?v=0.8.1" target="_blank" rel="noopener"
+        <span>Carte Italia · v1.0.0</span
+        ><a href="./data/sources.json?v=1.0.0" target="_blank" rel="noopener"
           >Sources ↗</a
         >
       </footer>
     </aside>
     <script src="./vendor/leaflet/leaflet.js"></script>
     <script src="./vendor/topojson/topojson-client.min.js"></script>
-    <script type="module" src="./js/map.js?v=0.8.1"></script>
+    <script type="module" src="./js/map.js?v=1.0.0"></script>
   </body>
 </html>

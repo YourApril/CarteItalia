@@ -1,6 +1,7 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=0.8.1";
-import { setupSearch } from "./search.js?v=0.8.1";
-import { borderBuilder } from "./borders.js?v=0.8.1";
+import { streets } from "./streets.js?v=1.0.0";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.0.0";
+import { setupSearch } from "./search.js?v=1.0.0";
+import { borderBuilder } from "./borders.js?v=1.0.0";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -58,15 +59,16 @@ function basemap(map, atlas) {
     interactive: false,
     smoothFactor: 0,
     className: "coast",
-    color: "#657988",
+    color: "#727272",
     weight: 1,
-    fillColor: "#282f35",
+    fillColor: "#292929",
     fillOpacity: 1,
     attribution:
-      '<a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="./data/terrain.txt">Terrain credits</a>',
+      '<a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</a> · <a href="https://www.geonames.org/">GeoNames</a>',
   }).addTo(map);
   for (const [name, z] of [
     ["relief", 405],
+    ["streets", 406],
     ["territories", 410],
     ["edges", 415],
     ["places", 420],
@@ -79,14 +81,41 @@ function basemap(map, atlas) {
       [29.53522956, -2.8125],
       [50.73645514, 28.125],
     ],
-    { pane: "relief", opacity: 0.86 },
+    {
+      pane: "relief",
+      opacity: 0.86,
+      attribution: '<a href="./data/terrain.txt">Terrain credits</a>',
+    },
   );
+  const selector = $("basemap");
+  const message = $("base-message");
+  let active;
+  function switchBase(value, warning = "") {
+    active?.remove();
+    active = null;
+    selector.value = value;
+    message.hidden = !warning;
+    message.textContent = warning;
+    document.body.classList.toggle("light-base", value === "light");
+    if (value === "plain") return;
+    if (value === "terrain") {
+      active = relief.addTo(map);
+      return;
+    }
+
+    const tiles = streets(value);
+    tiles.on("tileerror", () => {
+      if (active === tiles)
+        switchBase("terrain", "Street tiles unavailable. Showing terrain.");
+    });
+    active = tiles.addTo(map);
+  }
   relief.on("error", () => {
-    $("terrain").checked = false;
-    $("terrain").disabled = true;
-    $("terrain").parentElement.append(" (unavailable)");
+    if (active === relief)
+      switchBase("plain", "Terrain unavailable. Showing coastlines.");
   });
-  return relief.addTo(map);
+  selector.onchange = () => switchBase(selector.value);
+  switchBase("terrain");
 }
 
 function render([atlas, cities]) {
@@ -120,7 +149,7 @@ function render([atlas, cities]) {
           [47.7, 19.1],
         ];
   }
-  const relief = basemap(map, atlas);
+  basemap(map, atlas);
   const borders = borderBuilder(atlas);
   function select(label, layer) {
     selected?.layer.getElement()?.classList.remove("selected");
@@ -135,6 +164,7 @@ function render([atlas, cities]) {
   function refresh() {
     let count = 0;
     const all = $("all").checked;
+    const capitalsOnly = seatsOnly || $("capitals").checked;
     for (const state of states.values()) {
       const enabled = state.toggle.checked;
       if (enabled) count++;
@@ -143,7 +173,7 @@ function render([atlas, cities]) {
       for (const { marker, capital } of state.cities) {
         show(
           marker,
-          enabled && (seatsOnly ? capital : all || map.getZoom() >= 8),
+          enabled && (capitalsOnly ? capital : all || map.getZoom() >= 8),
         );
       }
     }
@@ -161,6 +191,7 @@ function render([atlas, cities]) {
     $("seats").setAttribute("aria-pressed", value);
     $("opacity").disabled = value;
     $("all").disabled = value;
+    $("capitals").disabled = value;
     map.closePopup();
     refresh();
   }
@@ -242,7 +273,10 @@ function render([atlas, cities]) {
       marker,
       capital,
       focus() {
-        if (!capital && seatsOnly) mode(false);
+        if (!capital) {
+          $("capitals").checked = false;
+          if (seatsOnly) mode(false);
+        }
         reveal(state);
         map.setView(position, 10);
         marker.openPopup();
@@ -253,7 +287,7 @@ function render([atlas, cities]) {
     if (capital) state.capital = city;
     entries.push([name, city.focus]);
   }
-  setupControls(map, bounds, states, relief, refresh);
+  setupControls(map, bounds, states, refresh);
   setupSearch(entries);
 }
 loadMap()

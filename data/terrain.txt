@@ -1,4 +1,4 @@
-CarteItalia terrain relief
+Carte Italia terrain relief
 
 Derived from Mapzen Terrain Tiles (Terrarium), zoom 7, columns 63–73,
 rows 43–52. Elevations were converted to a monochrome shaded relief
