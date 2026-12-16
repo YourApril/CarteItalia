@@ -1,1 +1,19 @@
-
+{
+  "1454": {
+    "event": "After the Peace of Lodi",
+    "primary": "references/Italy_1454_after_the_Peace_of_Lodi.jpg",
+    "geographicContext": [
+      "references/Italy_location_map.png",
+      "references/Italy_map_with_provinces.svg.webp"
+    ],
+    "transcribedFrom": "archive/Italy_1454_v4.html",
+    "territories": "data/1454/territories.geojson",
+    "cities": "data/1454/cities.geojson",
+    "limitations": [
+      "All boundaries are approximate. Individual vertices and political claims remain unverified.",
+      "Small northern states and Papal fiefs are schematic. Corsica is omitted.",
+      "Settlement positions and major-city classification are inherited from v4 without independent verification."
+    ],
+    "referenceRights": "Authors and reuse terms unverified. Check original publications before redistribution."
+  }
+}
