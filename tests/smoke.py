@@ -10,6 +10,8 @@ def check(browser, width, height):
     page.on("request", lambda r: remote.append(r.url) if not r.url.startswith(sys.argv[1]) else None)
     if width < 650:
         page.add_init_script("window.DecompressionStream = undefined")
+    assets = []
+    page.on("request", lambda request: assets.append(request.url))
     page.goto(sys.argv[1])
     find = page.locator
 
@@ -28,6 +30,14 @@ def check(browser, width, height):
     cities = find(".leaflet-places-pane .leaflet-interactive")
     expect(find("#legend button")).to_have_count(26)
     expect(regions).to_have_count(26)
+    # Old CSS with the new markup produced a zero-height map and giant icons.
+    assert find("#map").bounding_box()["height"] >= height * 0.9
+    assert find(".brand svg").bounding_box()["width"] <= 50
+    release = page.title().split(" · v")[-1]
+    for url in assets:
+        relative = url.removeprefix(sys.argv[1])
+        if relative.startswith(("css/", "js/", "data/")):
+            assert relative.endswith("?v=" + release), relative
     expect(cities).to_have_count(0)
     expect(find("#status")).to_be_hidden()
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
