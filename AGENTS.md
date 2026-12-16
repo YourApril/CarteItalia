@@ -3,7 +3,7 @@
 Build a reading companion for Renaissance Italian history. Preserve the v1.0.0 static GitHub Pages workflow and the 1454 view after the Peace of Lodi.
 
 - Work in the existing isolated checkout. Create a worktree only on explicit request.
-- Keep archive/ and references/ intact. Modern geography is supplementary. Never infer historical frontiers from modern administrative divisions.
+- Keep original prototypes and reference images out of the repository. Cite sources in text. Modern geography is supplementary. Never infer historical frontiers from modern administrative divisions.
 - Keep historical features in data/YYYY/ as WGS84 GeoJSON in longitude, latitude order. Preserve ring closure, holes and islands. Record sources, uncertainty and omissions in data/sources.json and README.md. Explain intentional changes from v0.4.0 and review migration assertions before changing historical data.
 - Keep assets relative, separate presentation from data, and avoid build steps, backend services and API keys. Retain Leaflet licensing and visible attribution for the active geographic sources. Repack GIS edits and run the freshness check in README.md.
 - Follow README.md to serve the root and run the Python checks. For UI changes verify desktop and mobile controls, search, popups, zoom-dependent labels, reset and the uncompressed data fallback. Report any untested external services.
@@ -14,4 +14,3 @@ Build a reading companion for Renaissance Italian history. Preserve the v1.0.0 s
 - Major changes will be dictated me and will update the first decimal point
 - Moderate changes will be dictated by you and will update the second decimal point
 - Minor changes will be dictate day you and will update the third decimal point.
-- The reference HTML files should be considered as v0.1.0, v0.2.0, v0.3.0 and v0.4.0 respectively.

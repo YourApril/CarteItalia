@@ -1,13 +1,9 @@
-"""Check archived settlements, territory identities and historical control points."""
+"""Check settlement data, territory identities and historical control points."""
+import hashlib
 import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-prototype = (root / "archive/Italy_1454_v4.html").read_text()
-
-
-def original(name):
-    return json.loads(prototype.split(f"const {name}=")[1].split(";")[0])
 
 
 def features(name):
@@ -16,21 +12,16 @@ def features(name):
     return data["features"]
 
 
-major = prototype.split("new Set('")[1].split("'")[0].split()
-archived = original("cities")
 cities = features("cities")
-assert len(cities) == len(archived) + 2
-assert {x["properties"]["name"] for x in cities[len(archived):]} == {"Chambéry", "Innsbruck"}
-for city, (name, lat, lon) in zip(cities[:len(archived)], archived, strict=True):
-    props = city["properties"]
-    assert props["name"] == name and props["major"] == (name in major)
+assert len(cities) == 175
+# Review this baseline when intentionally changing names, positions or prominence.
+records = [(c["properties"]["name"], c["properties"]["major"], c["geometry"]["coordinates"]) for c in cities]
+digest = hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
+assert digest == "ed97738c14898b2224ca855cb70ea7d7853a0b314413f80e93da83896058e52e"
+for city in cities:
     assert city["geometry"]["type"] == "Point"
-    if "geonames" in props:
-        assert isinstance(props["geonames"], int)
-        x, y = city["geometry"]["coordinates"]
-        assert abs(x - lon) < 0.2 and abs(y - lat) < 0.2
-    else:
-        assert city["geometry"]["coordinates"] == [lon, lat]
+    if "geonames" in city["properties"]:
+        assert isinstance(city["properties"]["geonames"], int)
 
 
 def inside(point, ring):
@@ -67,8 +58,7 @@ for state in states:
             assert len(ring) >= 4 and ring[0] == ring[-1], name
             assert all(4 < x < 19 and 35 < y < 48 for x, y in ring), name
 
-for name, _, _ in original("states"):
-    assert name in colors
+assert len(areas) == len(states)
 assert len(set(colors.values())) == len(colors)
 for state in states:
     props = state["properties"]

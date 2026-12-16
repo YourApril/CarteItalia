@@ -28,7 +28,7 @@ The atlas uses one representative seat per region, including monarchies and grou
 
 ## Historical interpretation
 
-The [supplied Peace of Lodi plate](references/Italy_1454_after_the_Peace_of_Lodi.jpg) and [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg) guide this reconstruction. The [source register](data/sources.json) records the evidence behind individual decisions. The additional maps of 1494 and 1499 help locate places, but political control changed in the intervening decades.
+The Peace of Lodi atlas plate (68) and [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg) guide this reconstruction. The [source register](data/sources.json) records the evidence behind individual decisions. The additional maps of 1494 and 1499 help locate places, but political control changed in the intervening decades.
 
 ### Reading the v1.0.0 layer
 
@@ -36,11 +36,11 @@ The [supplied Peace of Lodi plate](references/Italy_1454_after_the_Peace_of_Lodi
 
 The state colours are interpretive. Venice draws on the red field of the Lion of Saint Mark, Florence on its red lily, Genoa and Savoy on their red and white crosses, Milan on the blue Visconti serpent and the Papal States on the gold key. Naples and Sicily use different shades from the Aragonese red and gold palette. Smaller regions use contrasting colours. The hues do not claim to reproduce official flags.
 
-The basemap combines the state polygons and surrounding land using the same shoreline coordinates. Ischia, Procida and Capri are separate parts of Naples. The 173 archived settlement names and major flags remain. Chambéry and Innsbruck are additional GeoNames points. Seventeen offshore markers now use GeoNames coordinates. The state attached to each city determines visibility.
+The basemap combines the state polygons and surrounding land using the same shoreline coordinates. Ischia, Procida and Capri are separate parts of Naples. The 173 original settlement names and major flags remain. Chambéry and Innsbruck are additional GeoNames points. Seventeen offshore markers now use GeoNames coordinates. The state attached to each city determines visibility.
 
 ### What changed in v0.6.0
 
-- The [v0.4.0 prototype](archive/Italy_1454_v4.html) and v0.5.0 release contained overlapping shapes, self-intersections and displaced fragments. The revised layer uses approximate control points interpreted from the atlases, rounds bends and clips adjacent territories against one another. Neighbours share the same vertices. Smoothing adds no historical precision.
+- The v0.4.0 prototype and v0.5.0 release contained overlapping shapes, self-intersections and displaced fragments. The revised layer uses approximate control points interpreted from the atlases, rounds bends and clips adjacent territories against one another. Neighbours share the same vertices. Smoothing adds no historical precision.
 - The [Treaty of Lodi](https://en.wikipedia.org/wiki/Treaty_of_Lodi) places the Lombard frontier along the Adda and assigns Asola, Lonato and Peschiera to Venice. The line follows the general corridor, without tracing every river bend. Crema and Ravenna are Venetian. Rovigo remains with the Este domains until the later transfer in 1484. [Bernard Smith](https://www.bernardsmith.name/firenze_war/) provides context for the preceding war.
 - The two parts of Montferrat flank Asti. The small lordships of Carpi and Mirandola and the enclave of San Marino have separate outlines. Malaspina lands around Massa and Lunigiana are grouped schematically. Genoa includes Corsica under the Bank of Saint George, and Piombino includes Elba. Naples no longer has stray holdings in Liguria and Piedmont.
 - The Papal States layer follows the atlases’ nominal claims. Alfonso governed Benevento as papal vicar. Both plates identify Pontecorvo with the Church, although the [town history](https://en.wikipedia.org/wiki/Pontecorvo) dates submission to 1463. Treat that enclave as disputed. Some smaller fiefs are aggregated, and Venetian overseas possessions and minor islands are incomplete.
@@ -61,7 +61,6 @@ Modern administrative lines played no role in reconstructing political frontiers
 | data/1454/context.geojson | Surrounding land outside selectable states |
 | data/1454/atlas.topojson and map.gz | Generated shared geometry and compressed map bundle |
 | data/sources.json | Sources and limitations by year, with paths relative to the repository root |
-| archive/ | Standalone prototypes preserved for comparison |
 
 Coordinates use WGS84 longitude followed by latitude. The browser unpacks the local bundle using DecompressionStream, with a plain TopoJSON and GeoJSON fallback. Each territory retains its islands and rings as one feature. To add another snapshot, create the matching datasets under data/YYYY/, register its sources, and update the preload in index.html, the data directory in tools/pack-map.cjs, the year in js/map.js and the page title and historical context in index.html. Only 1454 is selectable in this release.
 
@@ -84,7 +83,7 @@ python3 tests/check_data.py
 python3 tests/smoke.py http://127.0.0.1:3001/
 ```
 
-The data check compares settlement names, major flags and uncorrected coordinates against v0.4.0. It also verifies city membership and distinct region colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts, both loading paths, offline default rendering, simulated street tiles and failure recovery, both map modes, links, sorting and filters.
+The data check checks settlement names, major flags and coordinates against a reviewed digest. It also verifies city membership and distinct region colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts, both loading paths, offline default rendering, simulated street tiles and failure recovery, both map modes, links, sorting and filters.
 
 ## Publishing and credits
 
@@ -96,4 +95,3 @@ In GitHub Pages settings choose **Deploy from a branch**, then **main** and **/(
 - Corrected coordinates come from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via all-the-cities 3.1.0. Keep attribution for geographic data visible.
 - Keep the [TopoJSON client 3.1.0 licence](vendor/topojson/LICENSE).
 - Leaflet 1.9.4 comes from the official leaflet npm package. Retain its [BSD 2-Clause notice](vendor/leaflet/LICENSE).
-- Authorship and reuse rights for the supplied reference images have not been established. Verify credits and redistribution permissions before publishing the repository contents through Pages, which can also expose the reference files.

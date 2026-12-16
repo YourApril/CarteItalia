@@ -1,10 +1,9 @@
 {
   "1454": {
     "event": "After the Peace of Lodi",
-    "primary": "references/Italy_1454_after_the_Peace_of_Lodi.jpg",
+    "primary": "Italy after the Peace of Lodi, plate 68 (historical atlas)",
     "geographicContext": [
-      "references/Italy_location_map.png",
-      "references/Italy_map_with_provinces.svg.webp"
+      "Italy location and province maps, for geographic orientation only"
     ],
     "territories": "data/1454/territories.geojson",
     "cities": "data/1454/cities.geojson",
@@ -14,8 +13,7 @@
       "Coverage excludes much of the transalpine world, Venetian overseas territories and some smaller islands.",
       "City points mark approximate present-day centres and do not reconstruct historical urban extent. Minor island affiliations and delta channels are uncertain."
     ],
-    "referenceRights": "Authors and reuse terms unverified. Check original publications before redistribution.",
-    "settlementsFrom": "archive/Italy_1454_v4.html",
+    "settlementsFrom": "Carte Italia v0.4.0, with corrections listed below",
     "boundaryRevision": "v0.8.0",
     "historicalSources": [
       {
