@@ -32,7 +32,8 @@ def check(browser, width, height):
     expect(regions).to_have_count(26)
     # Old CSS with the new markup produced a zero-height map and giant icons.
     assert find("#map").bounding_box()["height"] >= height * 0.9
-    assert find(".brand svg").bounding_box()["width"] <= 50
+    expect(find(".brand svg")).to_have_count(0)
+    expect(find("h1")).to_have_text("Carte Italia")
     release = page.title().split(" · v")[-1]
     for url in assets:
         relative = url.removeprefix(sys.argv[1])
@@ -72,12 +73,21 @@ def check(browser, width, height):
     find("#reset").click()
     expect(cities).to_have_count(0)
     find("summary").click()
-    find("#terrain").uncheck()
+    find("#basemap").select_option("plain")
     expect(find(".leaflet-relief-pane img")).to_have_count(0)
-    find("#terrain").check()
+    find("#basemap").select_option("terrain")
+    expect(find(".leaflet-relief-pane img")).to_have_count(1)
+    find("#capitals").check()
+    expect(regions).to_have_count(2)
+    expect(cities).to_have_count(2)
+    expect(find(".capital")).to_have_count(2)
+    find("#zoom").fill("9")
+    expect(cities).to_have_count(2)
+    find("#reset").click()
     find("#opacity").fill("0.2")
     expect(find("path[fill-opacity='0.2']")).to_have_count(2)
     find("#all").check()
+    expect(find("#capitals")).not_to_be_checked()
     expect(find(".citylabel").filter(has_text="Rome")).to_have_count(0)
     expect(find(".citylabel").filter(has_text="Florence")).to_be_visible()
     find("summary").click()
@@ -125,6 +135,27 @@ def check(browser, width, height):
     page.mouse.up()
     assert pane.get_attribute("style") != before
     assert not remote, remote
+    # Exercise optional network layers deterministically, including provider failure.
+    tiles = "https://tiles.openfreemap.org/**"
+
+    def tile_response(route):
+        if route.request.url.endswith("/planet"):
+            route.fulfill(json={"tiles": ["https://tiles.openfreemap.org/{z}/{x}/{y}.pbf"]})
+        else:
+            route.fulfill(body=b"", content_type="application/x-protobuf")
+
+    page.route(tiles, tile_response)
+    find("summary").click()
+    for style in ["dark", "light"]:
+        find("#basemap").select_option(style)
+        expect(find("canvas.leaflet-tile-loaded").first).to_be_attached()
+        expect(find(".leaflet-control-attribution")).to_contain_text("OpenStreetMap")
+        expect(regions).to_have_count(26)
+    page.unroute(tiles)
+    page.route(tiles, lambda route: route.abort())
+    find("#basemap").select_option("dark")
+    expect(find("#basemap")).to_have_value("terrain")
+    expect(find("#base-message")).to_be_visible()
     assert not errors, errors
     print(f"Passed at {width} x {height}")
     page.close()

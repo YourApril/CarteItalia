@@ -3,8 +3,8 @@
 }
 :root {
   color-scheme: dark;
-  --ink: #f1f1f2;
-  --muted: #aaaeb8;
+  --ink: #f2f2f2;
+  --muted: #b0b0b0;
   --line: #ffffff1c;
   --gold: #ecca8d;
   --dot: radial-gradient(#ffffff12 0.85px, transparent 1px) 0 0/16px 16px;
@@ -13,7 +13,7 @@ body {
   margin: 0;
   display: flex;
   height: 100dvh;
-  background: #10161d;
+  background: #121212;
   color: var(--ink);
   font:
     14px system-ui,
@@ -28,11 +28,11 @@ main {
 #map {
   position: absolute;
   inset: 0;
-  background: var(--dot), #0d1822;
+  background: var(--dot), #101010;
 }
 .surface {
   border: 1px solid var(--line);
-  background: #171b20f5;
+  background: #191919f5;
   border-radius: 16px;
   box-shadow: 0 6px 28px #0004;
 }
@@ -103,14 +103,7 @@ header > * {
   pointer-events: auto;
 }
 .brand {
-  display: flex;
-  gap: 11px;
-  align-items: center;
   text-shadow: 0 2px 8px #000;
-}
-.brand svg {
-  color: var(--gold);
-  width: 43px;
 }
 h1 {
   font:
@@ -154,7 +147,7 @@ aside {
 }
 #panel {
   margin: 14px 14px 14px 0;
-  background: var(--dot), #15191e;
+  background: var(--dot), #161616;
   overflow: hidden;
   border-radius: 20px;
 }
@@ -198,7 +191,7 @@ h2 {
 #q {
   width: 100%;
   border: 1px solid var(--line);
-  background: #090b0f88;
+  background: #0c0c0c88;
   padding: 11px 10px 11px 38px;
   border-radius: 11px;
   cursor: text;
@@ -212,7 +205,7 @@ h2 {
   max-height: 48dvh;
   overflow: auto;
   z-index: 1;
-  background: #22272d;
+  background: #232323;
 }
 #results button {
   justify-content: start;
@@ -230,7 +223,7 @@ h2 {
 }
 select {
   margin-right: auto;
-  background: #24292f;
+  background: #262626;
   border: 1px solid var(--line);
   padding: 7px;
   border-radius: 9px;
@@ -239,7 +232,7 @@ select {
   overflow: auto;
   flex: 1;
   scrollbar-width: thin;
-  scrollbar-color: #494c51 transparent;
+  scrollbar-color: #505050 transparent;
   padding: 4px 12px;
 }
 #legend > div {
@@ -310,7 +303,9 @@ summary::-webkit-details-marker {
 .options {
   position: absolute;
   bottom: 54px;
-  width: 245px;
+  width: min(270px, 94vw);
+  max-height: calc(100dvh - 92px);
+  overflow: auto;
   padding: 18px;
   display: grid;
   gap: 14px;
@@ -351,7 +346,7 @@ summary::-webkit-details-marker {
   gap: 15px;
   padding: 12px;
   font-size: 12px;
-  color: #d1d4dd;
+  color: #d5d5d5;
   pointer-events: none;
 }
 .key span:first-child {
@@ -381,14 +376,14 @@ summary::-webkit-details-marker {
   clip-path: inset(50%);
 }
 .leaflet-container .leaflet-control-attribution {
-  background: #10161dad;
+  background: #121212ad;
   font-size: 10px;
   color: var(--muted);
 }
 .leaflet-tooltip,
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #191e25;
+  background: #1c1c1c;
   color: var(--ink);
   border: 1px solid var(--line);
 }
@@ -443,9 +438,6 @@ summary::-webkit-details-marker {
     inset: 10px 12px auto;
     gap: 8px;
     flex-wrap: wrap;
-  }
-  .brand svg {
-    width: 34px;
   }
   h1 {
     font-size: 24px;
@@ -505,4 +497,26 @@ label:has(input:disabled) {
 }
 .leaflet-container .leaflet-popup-close-button {
   color: var(--ink);
+}
+
+#basemap {
+  width: 100%;
+  margin-top: -6px;
+  font-size: 14px;
+}
+.leaflet-relief-pane {
+  filter: grayscale(1);
+}
+.light-base .brand {
+  color: #222;
+  text-shadow: 0 0 5px white;
+}
+.light-base .brand small {
+  color: #653e11;
+}
+.light-base .citylabel {
+  color: #191919;
+  text-shadow:
+    0 0 4px white,
+    0 0 2px white;
 }

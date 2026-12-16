@@ -1,4 +1,4 @@
-# CarteItalia v0.8.1
+# Carte Italia v1.0.0
 
 Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 175 settlements on a local vector basemap.
 
@@ -10,14 +10,15 @@ From the repository root, run the following command with Python 3.
 python3 -m http.server 3001 --bind 127.0.0.1
 ```
 
-Open the server root on port 3001 in a modern browser. ES modules and GeoJSON fetches need HTTP. Opening index.html directly from disk can fail. The site has no build, backend, account or API key. Leaflet is included locally. No external requests are needed to render the map.
+Open the server root on port 3001 in a modern browser. ES modules and GeoJSON fetches need HTTP. Opening index.html directly from disk can fail. The site has no build, backend, account or API key. Leaflet is included locally. The default terrain and coastline maps work without external requests. Optional street maps request vector tiles from OpenFreeMap only when selected.
 
 ## Explore the map
 
 - Drag to pan. Use the wheel, pinch, zoom buttons or slider to change scale. Reset restores the current mode’s starting extent.
 - Open **States** on the right. Sort by region name or political type. Venice appears under V. Select a name to focus the map, or use the checkbox to control visibility. The panel starts collapsed on smaller screens.
 - Choose **Hide all**, then tick Milan and Florence to compare them. Hidden states and their cities stay hidden when changing modes or showing all labels. Selecting a search result or focusing a state explicitly reveals it.
-- **Territories** displays political areas. City markers appear at zoom 8. **Layers** lets you show all city names at any zoom, change territory opacity or turn terrain shading off.
+- **Territories** displays political areas. City markers appear at zoom 8. In **Layers**, choose **Show only capital cities** to keep territories visible and show their seats at every zoom. This option and **Show all city names** are mutually exclusive. Searching for a non-capital turns off the capital filter.
+- **Layers → Base map** offers terrain, plain coastlines and two label-free OpenStreetMap styles. These show modern geography and roads for context. The historical overlays keep their own shoreline geometry and may differ at high zoom. If a street tile fails the atlas returns to local terrain.
 - **City states** removes the polygons and shows only each enabled region’s governing seat. Stars identify seats in both modes. Crowded labels yield to nearby markers until you zoom in. Click a marker for details. Major cities and seats link to Wikipedia.
 - Search by part of a city or state name. Selecting a non-seat settlement in City states switches to Territories.
 
@@ -29,7 +30,7 @@ The atlas uses one representative seat per region, including monarchies and grou
 
 The [supplied Peace of Lodi plate](references/Italy_1454_after_the_Peace_of_Lodi.jpg) and [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg) guide this reconstruction. The [source register](data/sources.json) records the evidence behind individual decisions. The additional maps of 1494 and 1499 help locate places, but political control changed in the intervening decades.
 
-### Reading the v0.8.1 layer
+### Reading the v1.0.0 layer
 
 **Solid lines** mark physical shorelines and the documented Milan–Venice frontier along a section of the Adda. **Dotted lines** mark other political frontiers with uncertain alignments. Even where the treaty names a river, its exact course in 1454 is uncertain. The Milan–Venice boundary follows a more detailed section of the Adda near Cassano. Changes to the Po delta, reclamation and coastal development limit how closely these shores represent 1454.
 
@@ -83,12 +84,13 @@ python3 tests/check_data.py
 python3 tests/smoke.py http://127.0.0.1:3001/
 ```
 
-The data check compares settlement names, major flags and uncorrected coordinates against v0.4.0. It also verifies city membership and distinct region colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts, both loading paths, the absence of external resource requests, both map modes, links, sorting and filters.
+The data check compares settlement names, major flags and uncorrected coordinates against v0.4.0. It also verifies city membership and distinct region colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts, both loading paths, offline default rendering, simulated street tiles and failure recovery, both map modes, links, sorting and filters.
 
 ## Publishing and credits
 
 In GitHub Pages settings choose **Deploy from a branch**, then **main** and **/(root)** after merging. No compilation is needed. Keep relative asset paths so the site works under /CarteItalia/. Verify the compressed map request and a city search on the deployed site.
 
+- Optional dark and light basemaps use [OpenFreeMap](https://openfreemap.org/) and [OpenMapTiles](https://openmaptiles.org/) with [OpenStreetMap data](https://www.openstreetmap.org/copyright). Keep attribution visible. The local [vector tile decoder](vendor/vector/LICENSES.txt) bundles the VectorTile and Pbf exports with esbuild in ESM format.
 - [Mapzen terrain tiles](https://registry.opendata.aws/terrain-tiles/) provide modern, regional relief. See [terrain credits](data/terrain.txt). The fixed resolution softens at high zoom.
 - Shorelines, lakes and the Adda segment derive from [GSHHG 2.3.6](https://www.soest.hawaii.edu/pwessel/gshhg/) via basemap-data-hires 2.0.0. Modified GIS layers and their packed equivalents are provided under LGPL-3.0-or-later. See [the licence](vendor/gshhg/COPYING.LESSER), [GPL terms](vendor/gshhg/COPYING) and [processing notes](data/sources.json). The editable source layers are the GeoJSON files.
 - Corrected coordinates come from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via all-the-cities 3.1.0. Keep attribution for geographic data visible.

@@ -61,7 +61,7 @@ export function setupPanel(map, states, refresh) {
   };
 }
 
-export function setupControls(map, bounds, states, relief, refresh) {
+export function setupControls(map, bounds, states, refresh) {
   function sync() {
     $("zoom").value = map.getZoom();
     $("level").textContent = map.getZoom().toFixed(2);
@@ -72,9 +72,15 @@ export function setupControls(map, bounds, states, relief, refresh) {
   $("minus").onclick = () => map.zoomOut();
   $("reset").onclick = () => map.closePopup().fitBounds(bounds());
   map.on("zoomend", sync);
-  $("all").onchange = refresh;
-  $("terrain").onchange = (e) =>
-    e.target.checked ? relief.addTo(map) : relief.remove();
+  for (const [id, other] of [
+    ["all", "capitals"],
+    ["capitals", "all"],
+  ]) {
+    $(id).onchange = () => {
+      if ($(id).checked) $(other).checked = false;
+      refresh();
+    };
+  }
   $("opacity").oninput = (e) => {
     for (const state of states.values())
       state.layer.setStyle({ fillOpacity: +e.target.value });
