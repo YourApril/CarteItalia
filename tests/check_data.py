@@ -17,7 +17,11 @@ def features(name):
 
 
 major = prototype.split("new Set('")[1].split("'")[0].split()
-for city, (name, lat, lon) in zip(features("cities"), original("cities"), strict=True):
+archived = original("cities")
+cities = features("cities")
+assert len(cities) == len(archived) + 2
+assert {x["properties"]["name"] for x in cities[len(archived):]} == {"Chambéry", "Innsbruck"}
+for city, (name, lat, lon) in zip(cities[:len(archived)], archived, strict=True):
     props = city["properties"]
     assert props["name"] == name and props["major"] == (name in major)
     assert city["geometry"]["type"] == "Point"
@@ -66,10 +70,26 @@ for state in states:
 for name, _, _ in original("states"):
     assert name in colors
 assert len(set(colors.values())) == len(colors)
-for city in features("cities"):
+for state in states:
+    props = state["properties"]
+    assert props["region"] and props["type"]
+    seats = [c for c in cities if c["properties"]["name"] == props["seat"]]
+    assert len(seats) == 1 and seats[0]["properties"]["state"] == props["name"]
+    assert seats[0]["properties"]["wikipedia"]
+supported = json.loads((root / "data/1454/supported.geojson").read_text())
+for point in supported["geometry"]["coordinates"]:
+    for state in ["Duchy of Milan", "Republic of Venice"]:
+        assert any(point in ring for poly in areas[state] for ring in poly)
+for city in cities:
+    if city["properties"]["major"]:
+        assert city["properties"]["wikipedia"]
     point = city["geometry"]["coordinates"]
     owners = [name for name, area in areas.items() if covers(point, area)]
-    assert owners == [city["properties"]["state"]], (city["properties"]["name"], owners)
+    # The residence lies beyond the partial Tyrol outline.
+    if city["properties"]["name"] == "Innsbruck":
+        assert not owners and city["properties"]["state"] == "County of Tyrol"
+    else:
+        assert owners == [city["properties"]["state"]], (city["properties"]["name"], owners)
 
 # Interior points only. Tests require one owner, including within enclaves.
 points = {f["properties"]["name"]: f["geometry"]["coordinates"] for f in features("cities")}
