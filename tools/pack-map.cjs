@@ -9,7 +9,10 @@ const read = (name) =>
 const features = read("territories").features;
 features.push({ type: "Feature", properties: {}, geometry: read("context") });
 const atlas = topology(
-  { regions: { type: "FeatureCollection", features } },
+  {
+    regions: { type: "FeatureCollection", features },
+    supported: read("supported"),
+  },
   3300001,
 );
 const regions = atlas.objects.regions;
