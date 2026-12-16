@@ -1,11 +1,8 @@
-import { setupControls } from "./controls.js";
+import { setupControls, setupPanel, placeLabels } from "./controls.js";
 import { setupSearch } from "./search.js";
+import { borderBuilder } from "./borders.js";
 
 const year = 1454;
-const bounds = [
-  [35.4, 4.7],
-  [47.5, 19],
-];
 const status = document.getElementById("status");
 
 async function load(file) {
@@ -36,6 +33,61 @@ async function loadMap() {
   );
 }
 
+const $ = (id) => document.getElementById(id);
+
+function popup(title, description, article) {
+  const content = document.createElement("div");
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  content.append(heading, document.createElement("br"), description);
+  if (article) {
+    const link = document.createElement("a");
+    link.textContent = "Wikipedia ↗";
+    link.href = "https://en.wikipedia.org/wiki/" + encodeURIComponent(article);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    content.append(document.createElement("br"), link);
+  }
+  return content;
+}
+
+function basemap(map, atlas) {
+  map.attributionControl.setPrefix(false);
+  L.geoJSON(topojson.feature(atlas, atlas.objects.land), {
+    interactive: false,
+    smoothFactor: 0,
+    className: "coast",
+    color: "#657988",
+    weight: 1,
+    fillColor: "#282f35",
+    fillOpacity: 1,
+    attribution:
+      '<a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</a> · <a href="https://www.geonames.org/">GeoNames</a> · <a href="./data/terrain.txt">Terrain credits</a>',
+  }).addTo(map);
+  for (const [name, z] of [
+    ["relief", 405],
+    ["territories", 410],
+    ["edges", 415],
+    ["places", 420],
+  ]) {
+    map.createPane(name).style.zIndex = z;
+  }
+  const relief = L.imageOverlay(
+    "./data/relief.webp",
+    [
+      [29.53522956, -2.8125],
+      [50.73645514, 28.125],
+    ],
+    { pane: "relief", opacity: 0.86 },
+  );
+  relief.on("error", () => {
+    $("terrain").checked = false;
+    $("terrain").disabled = true;
+    $("terrain").parentElement.append(" (unavailable)");
+  });
+  return relief.addTo(map);
+}
+
 function render([atlas, cities]) {
   const map = L.map("map", {
     minZoom: 4,
@@ -43,153 +95,164 @@ function render([atlas, cities]) {
     zoomSnap: 0.25,
     zoomAnimation: false,
     zoomControl: false,
-  }).fitBounds(bounds);
-  const { land, regions } = atlas.objects;
-  const baseStyle = { interactive: false, smoothFactor: 0, color: "#355365" };
-  L.geoJSON(topojson.feature(atlas, land), {
-    ...baseStyle,
-    className: "coast",
-    weight: 1.6,
-    fillColor: "#f6f0dc",
-    fillOpacity: 1,
-    attribution:
-      '<a href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</a> · <a href="https://www.geonames.org/">GeoNames</a>',
-  }).addTo(map);
-  // Keep toggled regions below the city markers, even when added back later.
-  map.createPane("territories").style.zIndex = 410;
-  map.createPane("places").style.zIndex = 420;
-  const borders = L.geoJSON(null, {
-    ...baseStyle,
-    pane: "territories",
-    className: "frontier",
-    weight: 1.8,
-    color: "#413627",
-    dashArray: "0.5 3.5",
-    lineCap: "round",
-  }).addTo(map);
-  const entries = [],
-    layers = [],
-    marks = [];
-  const states = new Map();
-  let selected;
-  function choose(name, layer) {
-    if (selected instanceof L.Polygon)
-      selected.getElement()?.classList.remove("selected");
-    selected = layer;
-    if (layer instanceof L.Polygon)
-      layer.getElement()?.classList.add("selected");
-    document.getElementById("info").textContent = name;
-  }
-  function refreshBorders() {
-    const visible = (g) => states.get(g.properties?.name)?.checkbox.checked;
-    borders.clearLayers();
-    // Exposed edges are already drawn by the solid land layer.
-    const lines = topojson.mesh(
-      atlas,
-      regions,
-      (a, b) => a !== b && (visible(a) || visible(b)),
+  });
+  const states = new Map(),
+    entries = [];
+  let placement;
+  function arrange() {
+    cancelAnimationFrame(placement);
+    placement = requestAnimationFrame(() =>
+      placeLabels(map, states, !seatsOnly && $("all").checked),
     );
-    if (lines.coordinates.length) borders.addData(lines).bringToFront();
   }
-  function setVisible(state, show) {
-    state.checkbox.checked = show;
-    if (!show && selected && state.group.hasLayer(selected))
-      choose("Click a state or settlement.");
-    if (show) state.group.addTo(map);
-    else state.group.remove();
+  map.on("moveend resize", arrange);
+  let seatsOnly = false,
+    selected;
+  function bounds() {
+    return seatsOnly
+      ? [
+          [38, 5.6],
+          [47.8, 16],
+        ]
+      : [
+          [36.3, 4.4],
+          [47.7, 19.1],
+        ];
   }
+  const relief = basemap(map, atlas);
+  const borders = borderBuilder(atlas);
+  function select(label, layer) {
+    selected?.layer.getElement()?.classList.remove("selected");
+    selected = { layer };
+    layer.getElement()?.classList.add("selected");
+    $("info").textContent = label;
+  }
+  function show(layer, visible) {
+    if (visible && !map.hasLayer(layer)) layer.addTo(map);
+    if (!visible && map.hasLayer(layer)) layer.remove();
+  }
+  function refresh() {
+    let count = 0;
+    const all = $("all").checked;
+    for (const state of states.values()) {
+      const enabled = state.toggle.checked;
+      if (enabled) count++;
+      show(state.layer, enabled && !seatsOnly);
+      show(state.edges, enabled && !seatsOnly);
+      for (const { marker, capital } of state.cities) {
+        show(
+          marker,
+          enabled && (seatsOnly ? capital : all || map.getZoom() >= 8),
+        );
+      }
+    }
+    if (selected && !map.hasLayer(selected.layer)) {
+      selected = undefined;
+      $("info").textContent = "";
+      map.closePopup();
+    }
+    arrange();
+    $("count").textContent = count + " / " + states.size;
+  }
+  function mode(value) {
+    seatsOnly = value;
+    $("territories").setAttribute("aria-pressed", !value);
+    $("seats").setAttribute("aria-pressed", value);
+    $("opacity").disabled = value;
+    $("all").disabled = value;
+    map.closePopup();
+    refresh();
+  }
+  $("territories").onclick = () => mode(false);
+  $("seats").onclick = () => mode(true);
   function reveal(state) {
-    if (state.checkbox.checked) return;
-    setVisible(state, true);
-    refreshBorders();
+    closePanel();
+    state.toggle.checked = true;
+    refresh();
   }
-  const legend = document.createDocumentFragment();
-  for (const geometry of regions.geometries) {
-    if (!geometry.properties?.name) continue; // uncoloured neighbouring land
-    const { name, color, note } = geometry.properties;
+  for (const geometry of atlas.objects.regions.geometries) {
+    if (!geometry.properties?.name) continue;
+    const { name, color, seat, note } = geometry.properties;
     const layer = L.GeoJSON.geometryToLayer(topojson.feature(atlas, geometry), {
       pane: "territories",
       smoothFactor: 0,
       stroke: false,
       fillColor: color,
-      fillOpacity: 0.62,
+      fillOpacity: +$("opacity").value,
     });
-    const group = L.layerGroup([layer]).addTo(map);
-    const popup = document.createElement("div");
-    const title = document.createElement("strong");
-    title.textContent = name;
-    popup.append(title);
-    if (note) popup.append(document.createElement("br"), note);
-    layer.bindTooltip(name, { sticky: true }).bindPopup(popup);
-    layer.on("click", () => choose(name, layer));
-    layers.push(layer);
-
-    const row = document.createElement("div");
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = true;
-    checkbox.setAttribute("aria-label", "Show " + name);
-    const state = { checkbox, group, layer };
+    const state = {
+      ...geometry.properties,
+      layer,
+      edges: borders(geometry),
+      cities: [],
+    };
     states.set(name, state);
-    checkbox.onchange = () => {
-      setVisible(state, checkbox.checked);
-      refreshBorders();
-    };
-    function focus() {
+    layer
+      .bindTooltip(name, { sticky: true })
+      .bindPopup(popup(name, "Seat · " + seat + (note ? " — " + note : "")));
+    layer.on("click", () => select(name, layer));
+    state.focus = () => {
+      if (seatsOnly) return state.capital.focus();
       reveal(state);
-      choose(name, layer);
       map.fitBounds(layer.getBounds(), { maxZoom: 10 });
+      select(name, layer);
       layer.openPopup();
-    }
-    entries.push([name, focus]);
-    const button = document.createElement("button");
-    const swatch = document.createElement("i");
-    swatch.style.background = color;
-    button.append(swatch, name);
-    button.onclick = focus;
-    row.append(checkbox, button);
-    legend.append(row);
-  }
-  document.getElementById("legend").append(legend);
-  refreshBorders();
-  for (const [id, show] of [
-    ["show-states", true],
-    ["hide-states", false],
-  ]) {
-    document.getElementById(id).onclick = () => {
-      for (const state of states.values()) setVisible(state, show);
-      refreshBorders();
     };
+    entries.push([name, state.focus]);
   }
-  for (const {
-    properties: { name, major, state },
-    geometry,
-  } of cities.features) {
+  const closePanel = setupPanel(map, states, refresh);
+  map.fitBounds(bounds());
+  for (const { properties, geometry } of cities.features) {
+    const { name, major, wikipedia } = properties;
+    const state = states.get(properties.state);
+    const capital = name === state.seat;
     const position = L.GeoJSON.coordsToLatLng(geometry.coordinates);
-    const owner = states.get(state);
-    const marker = L.circleMarker(position, {
-      pane: "places",
-      radius: major ? 4 : 2.5,
-      color: "#fff",
-      weight: 1,
-      fillColor: "#28251e",
-      fillOpacity: 1,
-    }).addTo(owner.group);
-    marker.bindPopup(name + " · historical settlement");
-    const select = () => choose(name + " · city", marker);
-    marker.on("click", select);
-    marks.push([name, marker, major]);
-    entries.push([
-      name,
-      () => {
-        reveal(owner);
+    const marker = capital
+      ? L.marker(position, {
+          pane: "places",
+          title: name,
+          icon: L.divIcon({
+            className: "capital",
+            iconSize: [22, 22],
+            html: '<span style="color:' + state.color + '">★</span>',
+          }),
+        })
+      : L.circleMarker(position, {
+          pane: "places",
+          radius: major ? 4 : 2.8,
+          color: "#15191f",
+          weight: 1,
+          fillColor: "#fff7df",
+          fillOpacity: 1,
+        });
+    marker.bindPopup(
+      popup(name, (capital ? "Seat of " : "") + state.name, wikipedia),
+    );
+    marker.bindTooltip(name, {
+      permanent: true,
+      direction: "right",
+      className: "citylabel",
+      offset: [capital ? 12 : 5, 0],
+    });
+    const choose = () => select(name + " · city", marker);
+    marker.on("click", choose);
+    const city = {
+      major,
+      marker,
+      capital,
+      focus() {
+        if (!capital && seatsOnly) mode(false);
+        reveal(state);
         map.setView(position, 10);
         marker.openPopup();
-        select();
+        choose();
       },
-    ]);
+    };
+    state.cities.push(city);
+    if (capital) state.capital = city;
+    entries.push([name, city.focus]);
   }
-  setupControls(map, bounds, layers, marks);
+  setupControls(map, bounds, states, relief, refresh);
   setupSearch(entries);
 }
 loadMap()

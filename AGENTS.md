@@ -1,6 +1,6 @@
 # CarteItalia development
 
-Build a reading companion for Renaissance Italian history. Preserve the v0.7.0 static GitHub Pages workflow and the 1454 view after the Peace of Lodi.
+Build a reading companion for Renaissance Italian history. Preserve the v0.8.0 static GitHub Pages workflow and the 1454 view after the Peace of Lodi.
 
 - Work in the existing isolated checkout. Create a worktree only on explicit request.
 - Keep archive/ and references/ intact. Modern geography is supplementary. Never infer historical frontiers from modern administrative divisions.
@@ -9,7 +9,7 @@ Build a reading companion for Renaissance Italian history. Preserve the v0.7.0 s
 - Follow README.md to serve the root and run the Python checks. For UI changes verify desktop and mobile controls, search, popups, zoom-dependent labels, reset and the uncompressed data fallback. Report any untested external services.
 
 # Version Housekeeping
-- Current version is _v0.7.0_
+- Current version is _v0.8.0_
 - Major changes will be dictated me and will update the first decimal point
 - Moderate changes will be dictated by you and will update the second decimal point
 - Minor changes will be dictate day you and will update the third decimal point.
