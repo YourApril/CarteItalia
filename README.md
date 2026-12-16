@@ -1,4 +1,4 @@
-# CarteItalia v0.8.0
+# CarteItalia v0.8.1
 
 Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 175 settlements on a local vector basemap.
 
@@ -29,7 +29,7 @@ The atlas uses one representative seat per region, including monarchies and grou
 
 The [supplied Peace of Lodi plate](references/Italy_1454_after_the_Peace_of_Lodi.jpg) and [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg) guide this reconstruction. The [source register](data/sources.json) records the evidence behind individual decisions. The additional maps of 1494 and 1499 help locate places, but political control changed in the intervening decades.
 
-### Reading the v0.8.0 layer
+### Reading the v0.8.1 layer
 
 **Solid lines** mark physical shorelines and the documented Milan–Venice frontier along a section of the Adda. **Dotted lines** mark other political frontiers with uncertain alignments. Even where the treaty names a river, its exact course in 1454 is uncertain. The Milan–Venice boundary follows a more detailed section of the Adda near Cassano. Changes to the Po delta, reclamation and coastal development limit how closely these shores represent 1454.
 
