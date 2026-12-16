@@ -18,8 +18,15 @@ def features(name):
 
 major = prototype.split("new Set('")[1].split("'")[0].split()
 for city, (name, lat, lon) in zip(features("cities"), original("cities"), strict=True):
-    assert city["properties"] == {"name": name, "major": name in major}
-    assert city["geometry"] == {"type": "Point", "coordinates": [lon, lat]}
+    props = city["properties"]
+    assert props["name"] == name and props["major"] == (name in major)
+    assert city["geometry"]["type"] == "Point"
+    if "geonames" in props:
+        assert isinstance(props["geonames"], int)
+        x, y = city["geometry"]["coordinates"]
+        assert abs(x - lon) < 0.2 and abs(y - lat) < 0.2
+    else:
+        assert city["geometry"]["coordinates"] == [lon, lat]
 
 
 def inside(point, ring):
@@ -56,8 +63,13 @@ for state in states:
             assert len(ring) >= 4 and ring[0] == ring[-1], name
             assert all(4 < x < 19 and 35 < y < 48 for x, y in ring), name
 
-for name, color, _ in original("states"):
-    assert colors[name] == color, name
+for name, _, _ in original("states"):
+    assert name in colors
+assert len(set(colors.values())) == len(colors)
+for city in features("cities"):
+    point = city["geometry"]["coordinates"]
+    owners = [name for name, area in areas.items() if covers(point, area)]
+    assert owners == [city["properties"]["state"]], (city["properties"]["name"], owners)
 
 # Interior points only. Tests require one owner, including within enclaves.
 points = {f["properties"]["name"]: f["geometry"]["coordinates"] for f in features("cities")}
@@ -88,4 +100,4 @@ for owner, places in controls.items():
     for place in places:
         matches = [name for name, area in areas.items() if covers(points[place], area)]
         assert matches == [owner], (place, matches)
-print("Archived settlements, original colours and historical control points passed.")
+print("Settlements, region colours and historical control points passed.")

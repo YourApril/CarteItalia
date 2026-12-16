@@ -103,3 +103,64 @@ button:focus-visible {
   font-size: 12px;
   pointer-events: none;
 }
+h2 {
+  font: bold 21px Georgia;
+  margin: 15px 0 8px;
+}
+.key {
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+  padding: 10px 0;
+  border-block: 1px solid #d7d1bf;
+}
+.key span:before {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  margin: 0 10px 4px 0;
+  border-top: 2px dotted #413627;
+}
+.key span:last-child:before {
+  border-top: 2px solid #355365;
+}
+.bulk,
+#legend div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bulk button {
+  flex: 1;
+  padding: 6px;
+  color: #3f3729;
+  background: #fffdf8;
+  border: 1px solid #b4ad99;
+  border-radius: 5px;
+}
+.help {
+  font-size: 13px;
+  color: #655b4f;
+}
+#legend input {
+  width: 17px;
+  height: 17px;
+  accent-color: #365d63;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+#legend input:not(:checked) + button {
+  opacity: 0.62;
+}
+#legend button {
+  display: flex;
+  align-items: baseline;
+}
+#legend i {
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.leaflet-territories-pane .selected {
+  filter: brightness(0.72) saturate(1.3);
+}
