@@ -3,13 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CarteItalia · 1454 · v0.6.0</title>
+    <title>CarteItalia · 1454 · v0.7.0</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="./data/1454/map.gz" as="fetch" crossorigin />
+    <link rel="modulepreload" href="./js/controls.js" />
+    <link rel="modulepreload" href="./js/search.js" />
     <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
     <aside>
-      <small>HISTORICAL ATLAS / v0.6.0</small>
+      <small>HISTORICAL ATLAS / v0.7.0</small>
       <h1>Italia · 1454</h1>
       <p>After the Peace of Lodi</p>
       <p id="info" aria-live="polite">Click a state or settlement.</p>
@@ -31,20 +35,32 @@
             min="0"
             max="0.85"
             step=".05"
-            value=".45"
+            value=".62"
         /></label>
+      </p>
+      <div class="key">
+        <span>Approximate frontier</span><span>Shoreline</span>
+      </div>
+      <h2>States</h2>
+      <div class="bulk">
+        <button id="show-states">Show all</button
+        ><button id="hide-states">Hide all</button>
+      </div>
+      <p class="help">
+        Tick to show a state and its cities. Select its name to zoom in.
       </p>
       <div id="legend"></div>
       <p>
         <small>
-          Approximate political borders after the Peace of Lodi. Some fiefs
-          show nominal authority. City positions are approximate. The modern
-          basemap and shoreline do not represent 1454.
+          Approximate political borders after the Peace of Lodi. Some fiefs show
+          nominal authority. City positions are approximate. The modern basemap
+          and shoreline do not represent 1454.
         </small>
       </p>
     </aside>
     <div id="map"><span hidden role="status" id="status"></span></div>
     <script src="./vendor/leaflet/leaflet.js"></script>
+    <script src="./vendor/topojson/topojson-client.min.js"></script>
     <script type="module" src="./js/map.js"></script>
   </body>
 </html>
