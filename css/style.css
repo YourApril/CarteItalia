@@ -1,1 +1,105 @@
-
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  display: flex;
+  height: 100dvh;
+  font: 15px system-ui;
+  color: #302e29;
+}
+aside {
+  width: 285px;
+  padding: 18px;
+  overflow: auto;
+  background: #faf7ef;
+}
+h1 {
+  font: bold 32px Georgia;
+  margin: 8px 0;
+}
+#map {
+  flex: 1;
+  background: #dbeaf0;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+#legend button,
+#results button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 7px;
+}
+i {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 8px;
+  border: 1px solid #777;
+}
+#q {
+  width: 100%;
+  padding: 8px;
+}
+.zoompanel {
+  background: white;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 1px 6px #777;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.zoompanel input {
+  width: 150px;
+}
+.leaflet-tooltip.citylabel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-weight: 600;
+  text-shadow:
+    0 0 3px white,
+    0 0 3px white;
+}
+.leaflet-tooltip.citylabel:before {
+  display: none;
+}
+@media (max-width: 650px) {
+  body {
+    flex-direction: column;
+  }
+  aside {
+    width: 100%;
+    height: 32%;
+  }
+  #map {
+    min-height: 0;
+  }
+}
+.zoompanel input {
+  max-width: 34vw;
+}
+button:hover,
+button:focus-visible {
+  color: #83552b;
+  text-decoration: underline;
+}
+#status {
+  position: absolute;
+  bottom: 24px;
+  left: 6px;
+  background: #fff;
+  padding: 4px;
+  z-index: 999;
+  font-size: 12px;
+  pointer-events: none;
+}
