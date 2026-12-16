@@ -1,12 +1,13 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js";
-import { setupSearch } from "./search.js";
-import { borderBuilder } from "./borders.js";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=0.8.1";
+import { setupSearch } from "./search.js?v=0.8.1";
+import { borderBuilder } from "./borders.js?v=0.8.1";
 
 const year = 1454;
+const releaseQuery = new URL(import.meta.url).search;
 const status = document.getElementById("status");
 
 async function load(file) {
-  const response = await fetch(`./data/${year}/${file}`);
+  const response = await fetch(`./data/${year}/${file}${releaseQuery}`);
   if (!response.ok) throw Error(`${file}: ${response.status}`);
   return response;
 }
@@ -73,7 +74,7 @@ function basemap(map, atlas) {
     map.createPane(name).style.zIndex = z;
   }
   const relief = L.imageOverlay(
-    "./data/relief.webp",
+    `./data/relief.webp${releaseQuery}`,
     [
       [29.53522956, -2.8125],
       [50.73645514, 28.125],
