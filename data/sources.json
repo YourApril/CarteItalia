@@ -6,14 +6,72 @@
       "references/Italy_location_map.png",
       "references/Italy_map_with_provinces.svg.webp"
     ],
-    "transcribedFrom": "archive/Italy_1454_v4.html",
     "territories": "data/1454/territories.geojson",
     "cities": "data/1454/cities.geojson",
     "limitations": [
-      "All boundaries are approximate. Individual vertices and political claims remain unverified.",
-      "Small northern states and Papal fiefs are schematic. Corsica is omitted.",
-      "Settlement positions and major-city classification are inherited from v4 without independent verification."
+      "Generalized political frontiers interpreted at atlas scale. No precise survey or historical shoreline is implied.",
+      "Small fiefs and divided jurisdictions are aggregated. Pontecorvo and Benevento follow the plate labels with conflicting effective control.",
+      "Coverage excludes much of the transalpine world, Venetian overseas territories and some smaller islands.",
+      "Settlement positions and major-city flags are inherited. Several coastal points fall offshore."
     ],
-    "referenceRights": "Authors and reuse terms unverified. Check original publications before redistribution."
+    "referenceRights": "Authors and reuse terms unverified. Check original publications before redistribution.",
+    "settlementsFrom": "archive/Italy_1454_v4.html",
+    "boundaryRevision": "v0.6.0",
+    "historicalSources": [
+      {
+        "url": "https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg",
+        "use": "Touring Club Italiano, Italy in 1454. Compared the Po valley, western Alps, Malaspina lands, Corsica and papal claims with the supplied plate."
+      },
+      {
+        "url": "https://www.bernardsmith.name/firenze_war/",
+        "use": "Milanese succession and chronology of the peace. Narrative context only."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Treaty_of_Lodi",
+        "use": "Adda frontier and the Venetian towns of Asola, Lonato and Peschiera."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Pace_di_Lodi",
+        "use": "Settlement terms and identification of the Touring Club map."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Crema,_Lombardy",
+        "use": "Venetian from 1449."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Ravenna",
+        "use": "Venetian annexation in 1441."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Polesine",
+        "use": "Venetian acquisition in 1484 postdates this view."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/History_of_Corsica",
+        "use": "Genoese sphere with administration by the Bank of Saint George."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Pontremoli",
+        "use": "Milanese possession by 1433."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Pontecorvo",
+        "use": "Dates submission to 1463, conflicting with the papal label in the two 1454 maps."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Storia_di_Benevento",
+        "use": "Alfonso held Benevento as papal vicar. The map shows nominal authority."
+      }
+    ],
+    "comparisonImages": [
+      "Undated supplied northern and central Italy map",
+      "Supplied Principali dominii delle grandi Casate Italiane nel 1499",
+      "Supplied Italy about 1494, Velhagen & Klasing"
+    ],
+    "coastline": {
+      "source": "https://www.npmjs.com/package/world-atlas/v/2.0.2",
+      "file": "land-10m.json",
+      "credit": "Natural Earth 4.1.0, public domain, 1:10 million. Modern land mask only."
+    }
   }
 }

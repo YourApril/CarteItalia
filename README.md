@@ -1,6 +1,6 @@
-# CarteItalia 5.0
+# CarteItalia v0.6.0
 
-Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 25 historical territories and 173 settlements on a modern OpenStreetMap basemap.
+Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 173 settlements on a modern OpenStreetMap basemap.
 
 ## Run locally
 
@@ -22,9 +22,16 @@ Open the server root on port 3001 in a modern browser. ES modules and GeoJSON fe
 
 ## Historical interpretation
 
-The [supplied Peace of Lodi plate](references/Italy_1454_after_the_Peace_of_Lodi.jpg) is the primary historical reference. Its insets show details that the simplified overlay cannot resolve. V5 preserves the [v4 transcription](archive/Italy_1454_v4.html), including the earlier approximate georeferencing. No new borders were traced. The location and province maps in [the source register](data/sources.json) provide geographic context only.
+The [supplied Peace of Lodi plate](references/Italy_1454_after_the_Peace_of_Lodi.jpg) and [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg) guide this reconstruction. The [source register](data/sources.json) records the evidence behind individual decisions. The additional maps of 1494 and 1499 help locate places, but political control changed in the intervening decades.
 
-All boundaries are approximate and individually unverified. Treat the outlines of small lordships such as Carpi and Mirandola as schematic. Labels for Papal fiefs and suzerainty simplify overlapping authority. Corsica is omitted. City positions and prominence follow v4. Modern roads, labels and borders on the basemap describe present geography. Use the plate and scholarly sources to check specific historical claims.
+### What changed in v0.6.0
+
+- The [v0.4.0 prototype](archive/Italy_1454_v4.html) and v0.5.0 release contained overlapping shapes, self-intersections and displaced fragments. The revised layer uses approximate control points interpreted from the atlases, rounds bends and clips adjacent territories against one another. Neighbours share the same vertices. Smoothing adds no historical precision.
+- The [Treaty of Lodi](https://en.wikipedia.org/wiki/Treaty_of_Lodi) places the Lombard frontier along the Adda and assigns Asola, Lonato and Peschiera to Venice. The line follows the general corridor, without tracing every river bend. Crema and Ravenna are Venetian. Rovigo remains with the Este domains until the later transfer in 1484. [Bernard Smith](https://www.bernardsmith.name/firenze_war/) provides context for the preceding war.
+- The two parts of Montferrat flank Asti. The small lordships of Carpi and Mirandola and the enclave of San Marino have separate outlines. Malaspina lands around Massa and Lunigiana are grouped schematically. Genoa includes Corsica under the Bank of Saint George, and Piombino includes Elba. Naples no longer has stray holdings in Liguria and Piedmont.
+- The Papal States layer follows the atlases’ nominal claims. Alfonso governed Benevento as papal vicar. Both plates identify Pontecorvo with the Church, although the [town history](https://en.wikipedia.org/wiki/Pontecorvo) dates submission to 1463. Treat that enclave as disputed. Some smaller fiefs are aggregated, and Venetian overseas possessions and minor islands are incomplete.
+
+These are regional approximations for reading history. The coastline uses the public-domain Natural Earth 1:10 million land mask distributed in world-atlas 2.0.2. Modern shorelines differ from 1454, particularly around the Po delta. Modern administrative lines played no role in reconstructing political frontiers. The 173 archived settlement points remain unchanged. Sixteen fall outside the revised land polygons, including Piombino and Alghero. Check precise city locations independently.
 
 ## Structure and extension
 
@@ -49,7 +56,7 @@ python3 tests/check_data.py
 python3 tests/smoke.py http://127.0.0.1:3001/
 ```
 
-The migration check compares every v4 coordinate, name, colour and major flag and verifies ring closure. The browser check exercises desktop and mobile layouts with external tiles blocked. Check live tile rendering and attribution separately when online.
+The data check preserves v0.4.0 settlement coordinates, names, major flags and territory colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts with external tiles blocked. Check live tile rendering and attribution separately when online.
 
 ## Publishing and credits
 
