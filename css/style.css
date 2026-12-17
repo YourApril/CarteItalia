@@ -3,10 +3,12 @@
 }
 :root {
   color-scheme: dark;
+  --panel-radius: 5px;
+  --control-radius: 2px;
   --ink: #f2f2f2;
   --muted: #b0b0b0;
   --line: #ffffff1c;
-  --gold: #ecca8d;
+  --accent: #56d998;
   --dot: radial-gradient(#ffffff12 0.85px, transparent 1px) 0 0/16px 16px;
 }
 body {
@@ -33,8 +35,8 @@ main {
 .surface {
   border: 1px solid var(--line);
   background: #191919f5;
-  border-radius: 16px;
-  box-shadow: 0 6px 28px #0004;
+  border-radius: var(--panel-radius);
+  box-shadow: 0 4px 16px #0004;
 }
 button,
 select,
@@ -43,7 +45,56 @@ summary {
   font: inherit;
   color: inherit;
   cursor: pointer;
-  accent-color: var(--gold);
+  accent-color: var(--accent);
+}
+input[type="range"] {
+  appearance: none;
+  height: 20px;
+  background: linear-gradient(var(--muted), var(--muted)) center / 100% 3px no-repeat;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 17px;
+  border-radius: 1px;
+  border: 1px solid #191919;
+  background: var(--accent);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 16px;
+  border-radius: 1px;
+  border: 1px solid #191919;
+  background: var(--accent);
+}
+input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--state, var(--accent));
+  border-radius: var(--control-radius);
+  display: grid;
+  place-content: center;
+}
+input[type="checkbox"]:checked {
+  background: var(--state, var(--accent));
+}
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 8px;
+  height: 4px;
+  transform: translateY(-1px) rotate(-45deg);
+  border-left: 2px solid #111;
+  border-bottom: 2px solid #111;
+}
+@media (forced-colors: active) {
+  input[type="checkbox"], input[type="range"] {
+    appearance: auto;
+  }
+  input[type="checkbox"]:checked::before {
+    content: none;
+  }
 }
 button,
 summary {
@@ -54,7 +105,7 @@ summary {
   justify-content: center;
   gap: 8px;
   padding: 8px;
-  border-radius: 10px;
+  border-radius: var(--control-radius);
 }
 button:hover,
 summary:hover,
@@ -63,7 +114,7 @@ select:hover {
   color: white;
 }
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 button svg,
@@ -71,8 +122,8 @@ summary svg,
 .search svg {
   fill: none;
   stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
   stroke-width: 1.7;
   width: 18px;
   height: 18px;
@@ -115,7 +166,7 @@ h1 {
   font:
     10px ui-monospace,
     monospace;
-  color: var(--gold);
+  color: var(--accent);
   letter-spacing: 1.5px;
 }
 nav {
@@ -130,9 +181,9 @@ nav button {
   font-weight: 550;
 }
 nav [aria-pressed="true"] {
-  background: #ecca8d1c;
-  box-shadow: inset 0 0 0 1px #ecca8d66;
-  color: var(--gold);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent);
 }
 #open {
   height: 46px;
@@ -149,7 +200,7 @@ aside {
   margin: 14px 14px 14px 0;
   background: var(--dot), #161616;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--panel-radius);
 }
 .panelhead,
 .bulk,
@@ -168,11 +219,11 @@ h2 {
   letter-spacing: -0.5px;
 }
 #count {
-  color: var(--gold);
+  color: var(--accent);
   font: 12px monospace;
-  background: #ecca8d14;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   padding: 4px 8px;
-  border-radius: 9px;
+  border-radius: var(--control-radius);
 }
 #close {
   margin-left: auto;
@@ -193,7 +244,7 @@ h2 {
   border: 1px solid var(--line);
   background: #0c0c0c88;
   padding: 11px 10px 11px 38px;
-  border-radius: 11px;
+  border-radius: var(--control-radius);
   cursor: text;
 }
 #results {
@@ -219,14 +270,14 @@ h2 {
 }
 .bulk button {
   padding: 6px 8px;
-  color: var(--gold);
+  color: var(--accent);
 }
 select {
   margin-right: auto;
   background: #262626;
   border: 1px solid var(--line);
   padding: 7px;
-  border-radius: 9px;
+  border-radius: var(--control-radius);
 }
 #legend {
   overflow: auto;
@@ -260,7 +311,7 @@ select {
   height: 16px;
   border: 1.6px solid var(--state);
   background: color-mix(in srgb, var(--state) 35%, transparent);
-  border-radius: 5px;
+  border-radius: var(--control-radius);
   flex: none;
   transform: rotate(45deg);
   margin: 0 3px;
@@ -268,7 +319,6 @@ select {
 #legend input {
   width: 17px;
   height: 17px;
-  accent-color: var(--state);
 }
 #legend div:has(:not(:checked)[type="checkbox"]) button {
   opacity: 0.55;
@@ -282,7 +332,7 @@ footer {
 }
 a,
 .leaflet-container a {
-  color: var(--gold);
+  color: var(--accent);
   text-decoration: none;
 }
 .dock {
@@ -350,7 +400,7 @@ summary::-webkit-details-marker {
   pointer-events: none;
 }
 .key span:first-child {
-  color: var(--gold);
+  color: var(--accent);
 }
 .key span + span:before {
   content: "";
@@ -380,9 +430,8 @@ summary::-webkit-details-marker {
   font-size: 10px;
   color: var(--muted);
 }
-.leaflet-tooltip,
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
+.leaflet-tooltip {
+  border-radius: var(--control-radius);
   background: #1c1c1c;
   color: var(--ink);
   border: 1px solid var(--line);
@@ -390,16 +439,36 @@ summary::-webkit-details-marker {
 .leaflet-tooltip:before {
   display: none;
 }
-.leaflet-popup-content {
-  line-height: 1.6;
-  font-size: 14px;
+#profile {
+  position: relative;
+  margin: 0 12px 12px;
+  border: 1px solid color-mix(in srgb, var(--state) 45%, transparent);
+  border-radius: var(--panel-radius);
+  --profile-bg: color-mix(in srgb, var(--state) 9%, #161616);
+  background: var(--profile-bg);
+  overflow: hidden;
+  flex: none;
 }
-.state-popup .leaflet-popup-content {
-  width: min(285px, 78vw) !important; /* Override Leaflet’s measured inline width. */
-  max-height: max(115px, calc(100dvh - 285px));
+#profile-content {
+  max-height: 32dvh;
   overflow: auto;
+  padding: 0 14px 12px;
+  scrollbar-width: thin;
+  font-size: 13px;
   line-height: 1.4;
-  font-family: system-ui, sans-serif;
+}
+#dismiss {
+  position: absolute;
+  z-index: 1;
+  right: 6px;
+  top: 6px;
+  background: #191919;
+}
+.profile-title {
+  position: sticky;
+  top: 0;
+  padding: 12px 28px 7px 0;
+  background: var(--profile-bg);
 }
 .profile-title,
 .profile-ruler {
@@ -407,11 +476,11 @@ summary::-webkit-details-marker {
   font-size: 16px;
 }
 .profile-office {
-  margin-top: 9px;
+  margin-top: 2px;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--gold);
+  color: var(--accent);
 }
 .profile-seat,
 .profile-note {
@@ -422,10 +491,12 @@ summary::-webkit-details-marker {
 .profile-note {
   margin-top: 8px;
 }
-.state-popup a.profile-link {
+.profile-link {
   display: inline-block;
-  margin: 10px 14px 0 0;
-  color: var(--gold);
+  margin: 9px 10px 0 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--accent);
   font-size: 12px;
 }
 .leaflet-tooltip.citylabel {
@@ -529,8 +600,16 @@ label:has(input:disabled) {
   opacity: 0.6;
   cursor: default;
 }
-.leaflet-container .leaflet-popup-close-button {
-  color: var(--ink);
+@media (max-height: 470px) {
+  #panel {
+    overflow-y: auto;
+  }
+  #panel > * {
+    flex-shrink: 0;
+  }
+  #legend {
+    min-height: 100px;
+  }
 }
 
 #basemap {
@@ -543,7 +622,7 @@ label:has(input:disabled) {
   text-shadow: 0 0 5px white;
 }
 .light-base .brand small {
-  color: #653e11;
+  color: #005435;
 }
 .light-base .citylabel {
   color: #191919;
