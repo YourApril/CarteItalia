@@ -1,4 +1,4 @@
-# Carte Italia v1.0.0
+# Carte Italia v1.1.0
 
 Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 175 settlements on a local vector basemap.
 
@@ -11,6 +11,8 @@ python3 -m http.server 3001 --bind 127.0.0.1
 ```
 
 Open the server root on port 3001 in a modern browser. ES modules and GeoJSON fetches need HTTP. Opening index.html directly from disk can fail. The site has no build, backend, account or API key. Leaflet is included locally. The default terrain and coastline maps work without external requests. Optional street maps request vector tiles from OpenFreeMap only when selected.
+
+The atlas draws beyond the visible map so short pans can reuse existing paths. The browser loads the street renderer on demand and uses a worker to draw tiles when OffscreenCanvas is available.
 
 ## Explore the map
 
@@ -30,7 +32,7 @@ The atlas uses one representative seat per region, including monarchies and grou
 
 The Peace of Lodi atlas plate (68) and [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg) guide this reconstruction. The [source register](data/sources.json) records the evidence behind individual decisions. The additional maps of 1494 and 1499 help locate places, but political control changed in the intervening decades.
 
-### Reading the v1.0.0 layer
+### Reading the v1.1.0 layer
 
 **Solid lines** mark physical shorelines and the documented Milan–Venice frontier along a section of the Adda. **Dotted lines** mark other political frontiers with uncertain alignments. Even where the treaty names a river, its exact course in 1454 is uncertain. The Milan–Venice boundary follows a more detailed section of the Adda near Cassano. Changes to the Po delta, reclamation and coastal development limit how closely these shores represent 1454.
 
@@ -83,7 +85,7 @@ python3 tests/check_data.py
 python3 tests/smoke.py http://127.0.0.1:3001/
 ```
 
-The data check checks settlement names, major flags and coordinates against a reviewed digest. It also verifies city membership and distinct region colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts, both loading paths, offline default rendering, simulated street tiles and failure recovery, both map modes, links, sorting and filters.
+The data check compares settlement names, major flags and coordinates against a reviewed digest. It also verifies city membership and distinct region colours. It checks ring closure and unique ownership at historical control points. For boundary edits also run `python3 tests/check_borders.py` with Shapely 2.1+ and GEOS 3.12+ to detect self-intersections, overlap, winding errors, narrow gaps and unmatched shared edges. The browser check exercises desktop and mobile layouts, both loading paths, offline default rendering, simulated street tiles and failure recovery, both map modes, links, sorting and filters.
 
 ## Publishing and credits
 

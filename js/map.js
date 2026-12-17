@@ -1,7 +1,6 @@
-import { streets } from "./streets.js?v=1.0.0";
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.0.0";
-import { setupSearch } from "./search.js?v=1.0.0";
-import { borderBuilder } from "./borders.js?v=1.0.0";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.1.0";
+import { setupSearch } from "./search.js?v=1.1.0";
+import { borderBuilder } from "./borders.js?v=1.1.0";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -18,11 +17,9 @@ async function loadMap() {
     try {
       const response = await load("map.gz");
       // A static host can also send this file with Content-Encoding: gzip.
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      if (bytes[0] !== 0x1f) return JSON.parse(new TextDecoder().decode(bytes));
-      const stream = new Blob([bytes])
-        .stream()
-        .pipeThrough(new DecompressionStream("gzip"));
+      if (response.headers.get("content-encoding") === "gzip")
+        return await response.json();
+      const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
       return await new Response(stream).json();
     } catch (error) {
       console.warn("Loading uncompressed atlas instead", error);
@@ -53,12 +50,40 @@ function popup(title, description, article) {
   return content;
 }
 
+// Leaflet normally clips every path again on each moveend. Reuse an oversized
+// drawing until the viewport approaches its edge, including during long drags.
+const BufferedSVG = L.SVG.extend({
+  options: { padding: 0.45 },
+  getEvents() {
+    const events = L.SVG.prototype.getEvents.call(this);
+    const redraw = events.moveend;
+    events.move = events.moveend = function () {
+      const origin = this._map.containerPointToLayerPoint([0, 0]);
+      const size = this._map.getSize();
+      const margin = size.multiplyBy(0.1);
+      if (
+        !this._bounds ||
+        this._zoom !== this._map.getZoom() ||
+        !this._bounds.contains(origin.subtract(margin)) ||
+        !this._bounds.contains(origin.add(size).add(margin))
+      ) {
+        redraw.call(this);
+      }
+    };
+    return events;
+  },
+});
+function renderer(pane) {
+  return new BufferedSVG({ pane });
+}
+
 function basemap(map, atlas) {
   map.attributionControl.setPrefix(false);
   L.geoJSON(topojson.feature(atlas, atlas.objects.land), {
     interactive: false,
     smoothFactor: 0,
     className: "coast",
+    renderer: renderer("overlayPane"),
     color: "#727272",
     weight: 1,
     fillColor: "#292929",
@@ -90,7 +115,7 @@ function basemap(map, atlas) {
   const selector = $("basemap");
   const message = $("base-message");
   let active;
-  function switchBase(value, warning = "") {
+  async function switchBase(value, warning = "") {
     active?.remove();
     active = null;
     selector.value = value;
@@ -103,6 +128,15 @@ function basemap(map, atlas) {
       return;
     }
 
+    let streets;
+    try {
+      ({ streets } = await import("./streets.js?v=1.1.0"));
+    } catch {
+      if (selector.value === value)
+        switchBase("terrain", "Street maps unavailable.");
+      return;
+    }
+    if (selector.value !== value || active) return;
     const tiles = streets(value);
     tiles.on("tileerror", () => {
       if (active === tiles)
@@ -124,6 +158,7 @@ function render([atlas, cities]) {
     maxZoom: 16,
     zoomSnap: 0.25,
     zoomAnimation: false,
+    fadeAnimation: false,
     zoomControl: false,
   });
   const states = new Map(),
@@ -150,7 +185,8 @@ function render([atlas, cities]) {
         ];
   }
   basemap(map, atlas);
-  const borders = borderBuilder(atlas);
+  const borders = borderBuilder(atlas, renderer("edges"));
+  const fills = renderer("territories");
   function select(label, layer) {
     selected?.layer.getElement()?.classList.remove("selected");
     selected = { layer };
@@ -207,6 +243,7 @@ function render([atlas, cities]) {
     const { name, color, seat, note } = geometry.properties;
     const layer = L.GeoJSON.geometryToLayer(topojson.feature(atlas, geometry), {
       pane: "territories",
+      renderer: fills,
       smoothFactor: 0,
       stroke: false,
       fillColor: color,

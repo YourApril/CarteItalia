@@ -10,6 +10,7 @@ def check(browser, width, height):
     page.on("request", lambda r: remote.append(r.url) if not r.url.startswith(sys.argv[1]) else None)
     if width < 650:
         page.add_init_script("window.DecompressionStream = undefined")
+        page.add_init_script("window.OffscreenCanvas = undefined")
     assets = []
     page.on("request", lambda request: assets.append(request.url))
     page.goto(sys.argv[1])
@@ -135,6 +136,22 @@ def check(browser, width, height):
     page.mouse.up()
     assert pane.get_attribute("style") != before
     assert not remote, remote
+    assert not any("streets.js" in url or "decoder.js" in url for url in assets)
+    # Move beyond the original SVG buffer without releasing the pointer.
+    page.mouse.move(45, 300)
+    page.mouse.down()
+    page.mouse.move(width - 45, 300, steps=18)
+    page.wait_for_function("""() => {
+        const view = document.querySelector("#map").getBoundingClientRect();
+        return ["territories", "edges", "overlay"].every(name => {
+            const box = document.querySelector(".leaflet-" + name + "-pane svg")
+                .getBoundingClientRect();
+            return box.left <= view.left && box.right >= view.right &&
+                   box.top <= view.top && box.bottom >= view.bottom;
+        });
+    }""")
+    page.mouse.up()
+    find("#reset").click()
     # Exercise optional network layers deterministically, including provider failure.
     tiles = "https://tiles.openfreemap.org/**"
 

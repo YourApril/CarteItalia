@@ -1,4 +1,4 @@
-import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.0.0";
+import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.1.0";
 
 const palettes = {
   dark: {
@@ -84,23 +84,81 @@ export function streets(style) {
   const layer = L.gridLayer({
     pane: "streets",
     maxNativeZoom: 14,
+    keepBuffer: 4,
+    updateWhenIdle: false,
+    updateInterval: 100,
     noWrap: true,
     attribution:
       '<a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
   });
+  const requests = new Map();
+  let worker;
+  if (window.OffscreenCanvas && window.Worker) {
+    try {
+      worker = new Worker(import.meta.url, { type: "module" });
+    } catch {
+      // Some browser policies allow scripts but block worker creation.
+      // Use the same local drawing path as browsers without OffscreenCanvas.
+    }
+  }
+  if (worker) {
+    worker.onmessage = ({ data: { id, bitmap } }) => {
+      const job = requests.get(id);
+      if (job && bitmap) {
+        job.tile.getContext("2d").drawImage(bitmap, 0, 0);
+        job.done(null, job.tile);
+        requests.delete(id);
+      } else if (job) job.done(new Error("Invalid tile"), job.tile);
+      bitmap?.close();
+    };
+    worker.onerror = () => layer.fire("tileerror");
+  }
+  let nextId = 0;
+  layer.on("tileunload", ({ tile }) => {
+    requests.get(tile.jobId)?.controller.abort();
+    requests.delete(tile.jobId);
+  });
+  layer.on("remove", () => {
+    worker?.terminate();
+    for (const job of requests.values()) job.controller.abort();
+    requests.clear();
+  });
   layer.createTile = (coords, done) => {
     const tile = document.createElement("canvas");
     tile.width = tile.height = 512;
+    const id = (tile.jobId = ++nextId);
+    const controller = new AbortController();
+    requests.set(id, { tile, done, controller });
     template
       .then(async (url) => {
-        if (!tile.isConnected) return;
-        const response = await fetch(L.Util.template(url, coords));
+        if (!requests.has(id)) return;
+        const response = await fetch(L.Util.template(url, coords), {
+          signal: controller.signal,
+        });
         if (!response.ok) throw Error("Street tile unavailable");
-        draw(tile, await response.arrayBuffer(), palettes[style]);
-        done(null, tile);
+        const bytes = await response.arrayBuffer();
+        if (!requests.has(id)) return;
+        if (worker) worker.postMessage({ id, bytes, style }, [bytes]);
+        else {
+          draw(tile, bytes, palettes[style]);
+          requests.delete(id);
+          done(null, tile);
+        }
       })
-      .catch((error) => done(error, tile));
+      .catch((error) => {
+        if (requests.delete(id)) done(error, tile);
+      });
     return tile;
   };
   return layer;
+}
+
+// Decode and paint away from the UI thread when the browser supports it.
+if (typeof window === "undefined") {
+  const canvas = new OffscreenCanvas(512, 512);
+  self.onmessage = ({ data: { id, bytes, style } }) => {
+    draw(canvas, bytes, palettes[style]);
+    const bitmap = canvas.transferToImageBitmap();
+    self.postMessage({ id, bitmap }, [bitmap]);
+  };
 }
