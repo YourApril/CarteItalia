@@ -71,6 +71,11 @@ def check(browser, width, height):
     assert find(".leaflet-relief-pane img").evaluate("img => img.naturalWidth > 0")
     expect(find(".approximate").first).to_have_attribute("stroke-dasharray", "0.4 5.6")
     assert find(".confident").first.get_attribute("stroke-dasharray") is None
+    # Only decorative coastal strokes receive curves, never political lines.
+    expect(find(".shoreline")).not_to_have_count(0)
+    assert find(".shoreline").evaluate_all("paths => paths.some(p => p.getAttribute('d').includes('Q'))")
+    assert find(".approximate, .confident:not(.shoreline)").evaluate_all(
+        "paths => paths.every(p => !p.getAttribute('d').includes('Q'))")
     initial = find("#level").inner_text()
     panel(True)
     expect(find("#legend button").first).to_contain_text("Asti")

@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.2";
-import { setupSearch } from "./search.js?v=1.3.2";
-import { borderBuilder } from "./borders.js?v=1.3.2";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.3";
+import { setupSearch } from "./search.js?v=1.3.3";
+import { borderBuilder, coastlinePath } from "./borders.js?v=1.3.3";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -70,6 +70,13 @@ function profileContent(state, city, article) {
 // drawing until the viewport approaches its edge, including during long drags.
 const BufferedSVG = L.SVG.extend({
   options: { padding: 0.45 },
+  _updatePoly(layer, closed) {
+    if (layer.options.shoreline) {
+      this._setPath(layer, coastlinePath(layer._parts));
+      return;
+    }
+    L.SVG.prototype._updatePoly.call(this, layer, closed);
+  },
   getEvents() {
     const events = L.SVG.prototype.getEvents.call(this);
     const redraw = events.moveend;
@@ -97,7 +104,7 @@ function basemap(map, atlas) {
   map.attributionControl.setPrefix(false);
   L.geoJSON(topojson.feature(atlas, atlas.objects.land), {
     interactive: false,
-    smoothFactor: 0,
+    smoothFactor: 0.85,
     className: "coast",
     renderer: renderer("overlayPane"),
     color: "#727272",
@@ -146,7 +153,7 @@ function basemap(map, atlas) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.3.2"));
+      ({ streets } = await import("./streets.js?v=1.3.3"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "Street maps unavailable.");
