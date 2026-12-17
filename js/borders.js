@@ -1,7 +1,7 @@
 // TopoJSON represents a reversed arc by the bitwise complement of its index.
 const index = (arc) => (arc < 0 ? ~arc : arc);
 
-export function borderBuilder(atlas) {
+export function borderBuilder(atlas, renderer) {
   const { regions, supported } = atlas.objects;
   const owners = new Map();
   for (const geometry of regions.geometries) {
@@ -30,6 +30,7 @@ export function borderBuilder(atlas) {
       });
       L.geoJSON(feature, {
         pane: "edges",
+        renderer,
         interactive: false,
         smoothFactor: 0,
         className: i ? "approximate" : "confident",

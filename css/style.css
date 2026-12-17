@@ -504,9 +504,6 @@ label:has(input:disabled) {
   margin-top: -6px;
   font-size: 14px;
 }
-.leaflet-relief-pane {
-  filter: grayscale(1);
-}
 .light-base .brand {
   color: #222;
   text-shadow: 0 0 5px white;
@@ -520,3 +517,5 @@ label:has(input:disabled) {
     0 0 4px white,
     0 0 2px white;
 }
+/* Pan already painted layers together instead of filtering a giant relief image. */
+.leaflet-map-pane { will-change: transform; }

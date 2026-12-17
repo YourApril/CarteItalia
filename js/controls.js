@@ -102,6 +102,15 @@ export function placeLabels(map, states, forceAll) {
       const label = marker.getTooltip().getElement();
       if (!label) continue;
       const { x, y } = map.latLngToContainerPoint(marker.getLatLng());
+      if (forceAll) {
+        label.style.translate = "";
+        label.style.visibility = "visible";
+        continue;
+      }
+      if (x < -12 || x > width + 12 || y < -12 || y > height + 12) {
+        label.style.visibility = "hidden";
+        continue;
+      }
       const r = capital ? 7 : 4;
       occupied.push([x - r, y - r, x + r, y + r]);
       visible.push({
@@ -127,29 +136,29 @@ export function placeLabels(map, states, forceAll) {
       [offset, h],
       [-offset - w, h],
     ];
-    label.style.visibility = "hidden";
+    let placed = false;
     for (const [dx, dy] of candidates) {
       const left = x + dx,
         top = y + dy - h / 2,
         right = left + w,
         bottom = top + h;
       if (
-        !forceAll &&
-        (left < 0 ||
-          right > width ||
-          top < 0 ||
-          bottom > height ||
-          occupied.some(
-            ([a, b, c, d]) =>
-              left < c + 1 && right > a - 1 && top < d + 1 && bottom > b - 1,
-          ))
+        left < 0 ||
+        right > width ||
+        top < 0 ||
+        bottom > height ||
+        occupied.some(
+          ([a, b, c, d]) =>
+            left < c + 1 && right > a - 1 && top < d + 1 && bottom > b - 1,
+        )
       )
         continue;
       label.style.translate =
         Math.round(dx - offset) + "px " + Math.round(dy) + "px";
-      label.style.visibility = "visible";
+      placed = true;
       occupied.push([left, top, right, bottom]);
       break;
     }
+    label.style.visibility = placed ? "visible" : "hidden";
   }
 }
