@@ -1,4 +1,4 @@
-import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.1.0";
+import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.2.0";
 
 const palettes = {
   dark: {

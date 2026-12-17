@@ -11,10 +11,12 @@
       "Generalized political frontiers interpreted at atlas scale. No precise survey or historical shoreline is implied.",
       "Small fiefs and divided jurisdictions are aggregated. Pontecorvo and Benevento follow the plate labels with conflicting effective control.",
       "Coverage excludes much of the transalpine world, Venetian overseas territories and some smaller islands.",
-      "City points mark approximate present-day centres and do not reconstruct historical urban extent. Minor island affiliations and delta channels are uncertain."
+      "City points mark approximate present-day centres and do not reconstruct historical urban extent. Minor island affiliations and delta channels are uncertain.",
+      "Finale and Pordenone are shown as uncoloured land. Other small jurisdictions remain grouped, including Pesaro under nominal Church authority, and parts of the Po plain and Maremma. The distinct Malatesta line of Cesena is not shown separately.",
+      "The outer limits of Savoy, Tyrol, Trent and Friuli, the Istrian interior, the Polesine and the papal-Neapolitan frontier are especially uncertain. The northern Tyrol outline is partial. Castiglione della Pescaia had divided control and its castle is not separately mapped."
     ],
     "settlementsFrom": "Carte Italia v0.4.0, with corrections listed below",
-    "boundaryRevision": "v0.8.0",
+    "boundaryRevision": "v1.2.0",
     "historicalSources": [
       {
         "url": "https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg",
@@ -71,6 +73,114 @@
       {
         "url": "https://en.wikipedia.org/wiki/Marquisate_of_Montferrat",
         "use": "Casale Monferrato represents the marquisate."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Territorio_di_Crema",
+        "use": "Venetian government of the Cremasco in 1449. The detached outline is inferred from neighbouring Milanese holdings."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Treviglio",
+        "use": "Venetian occupation ended in 1453."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Caravaggio_(Italia)",
+        "use": "Return of the Gera d’Adda to Milan in 1452."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Castel_Goffredo",
+        "use": "Gonzaga fief from 1444, grouped with Mantua."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Valeggio_sul_Mincio",
+        "use": "Venetian acquisition in 1405."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Bormio",
+        "use": "Sforza confirmation of privileges in 1450."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Bellinzona",
+        "use": "Milanese control of Bellinzona and a separate chronology for the Leventina."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Marquisate_of_Finale",
+        "use": "Giovanni I del Carretto recovered Finale in 1450. Left outside Genoa."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Pordenone",
+        "use": "Habsburg enclave before the Venetian seizure in 1508."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Monfalcone",
+        "use": "Submission to Venice in July 1420."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Aquileia",
+        "use": "Venetian acquisition in 1420. Patriarchal rights and small enclaves are simplified."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Castelnuovo_di_Garfagnana",
+        "use": "Submission to Niccolò d’Este and the surrounding Este province."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Castiglione_di_Garfagnana",
+        "use": "Luccan enclave and neighbouring Florentine Barga."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Montecarlo_(Italia)",
+        "use": "Florentine control from 1437."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Romagna_toscana",
+        "use": "Dated acquisitions across the Apennines. Santa Sofia entered in 1548 and is excluded from Florence."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Badia_Tedalda",
+        "use": "Florentine after Anghiari in 1440."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Sansepolcro",
+        "use": "Florentine control under Eugene IV."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Lucignano",
+        "use": "Sienese until the sixteenth century."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Castiglione_della_Pescaia",
+        "use": "Divided control between the town and castle after 1449."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/San_Marino",
+        "use": "Chiesanuova joined in 1320. Faetano, Fiorentino, Montegiardino and Serravalle were added in 1463."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Chiesanuova",
+        "use": "Locality position south-west of Monte Titano."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Forte_di_San_Leo",
+        "use": "Federico da Montefeltro took San Leo in 1441."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Fano",
+        "use": "Malatesta rule ended in 1463."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Senigallia",
+        "use": "Fortification by Sigismondo Malatesta in 1450–55."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Pesaro",
+        "use": "Sforza from 1445, separating the Malatesta holdings."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Amatrice",
+        "use": "Neapolitan allegiance on the Apennine frontier."
+      },
+      {
+        "url": "https://it.wikipedia.org/wiki/Terracina",
+        "use": "Contested papal and Aragonese control. Plate 68 guides the coastal limit."
       }
     ],
     "comparisonImages": [
@@ -107,6 +217,15 @@
       "attribution": "data/terrain.txt",
       "file": "data/relief.webp",
       "processing": "Local shaded relief derived from elevation gradients of Terrarium tiles in Web Mercator. It illustrates modern topography without administrative boundaries or labels."
+    },
+    "frontiers": {
+      "file": "data/1454/frontiers.geojson",
+      "method": "Manual WGS84 reconstruction by relative settlement position, watercourse and terrain. The 1454 main map of Plate 68 takes priority for regional relationships. Its Florentine inset spans multiple dates, and its Church inset depicts c. 1430. Neither inset is an independent snapshot of 1454. No historical raster is included.",
+      "atlas": "Interpreted links between town, pass and shoreline anchors. Junctions and exact outlines of small fiefs are estimates.",
+      "ridge": "Between selected mountain anchors, sampled nearby high ground using modern Terrarium elevation tiles at zoom 7. Intermediate points favour higher elevations within up to seven raster cells of the guide. This is a terrain hypothesis, not historical evidence of title or a surveyed watershed.",
+      "river": "Contains GSHHG river segments along the Po near Casale, the Adda or the Adige. Solid political styling is limited to the existing supported Adda segment. Flooding and diversions limit the relevance of modern channel positions.",
+      "coverage": "Rebuilt mainland only. Physical shores and existing offshore affiliations retained. Neither town centres nor the locations of individual buildings establish the precise surrounding limits.",
+      "checks": "tests/check_borders.py contains locality and separation checks. Several localities were also used when drawing the lines, so these checks cannot measure independent positional error."
     }
   }
 }

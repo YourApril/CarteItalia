@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.1.0";
-import { setupSearch } from "./search.js?v=1.1.0";
-import { borderBuilder } from "./borders.js?v=1.1.0";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.2.0";
+import { setupSearch } from "./search.js?v=1.2.0";
+import { borderBuilder } from "./borders.js?v=1.2.0";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -130,7 +130,7 @@ function basemap(map, atlas) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.1.0"));
+      ({ streets } = await import("./streets.js?v=1.2.0"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "Street maps unavailable.");

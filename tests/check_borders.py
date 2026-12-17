@@ -37,3 +37,62 @@ for island in [(13.90, 40.73), (14.02, 40.76), (14.23, 40.55)]:
     assert naples.contains(shapely.Point(island)), island
 for sea in [(14.1, 40.7), (14.3, 40.72), (18.12, 38.7)]:
     assert not naples.intersects(shapely.Point(sea)), sea
+
+# Interior locality checks supplement the atlas markers. These are tests of
+# political affiliation, not surveyed coordinates of boundary monuments.
+by_region = {f["properties"]["region"]: regions[f["properties"]["name"]] for f in features}
+checks = {
+    "Savoy": {"Nice": (7.264, 43.71)},
+    "Milan": {
+        "Treviglio": (9.59, 45.52), "Caravaggio": (9.64, 45.50),
+        "Bellinzona": (8.96, 46.19), "Bormio": (10.37, 46.47),
+        "Sondrio": (9.87, 46.17), "Domodossola": (8.29, 46.11),
+    },
+    "Venice": {
+        "Valeggio": (10.78, 45.35), "Monfalcone": (13.54, 45.807),
+        "Pola": (13.85, 44.87), "Capodistria": (13.76, 45.55),
+    },
+    "Mantua": {"Castel Goffredo": (10.47, 45.297)},
+    "Florence": {
+        "Sansepolcro": (12.14, 43.57), "Montecarlo": (10.67, 43.85),
+        "Barga": (10.485, 44.074), "Modigliana": (11.793, 44.15),
+        "Castrocaro": (11.95, 44.17), "Galeata": (11.91, 43.995),
+        "Badia Tedalda": (12.19, 43.714), "Premilcuore": (11.84, 43.98),
+    },
+    "Siena": {"Lucignano": (11.747, 43.275), "Chiusi": (11.95, 43.018)},
+    "Lucca": {"Castiglione di Garfagnana": (10.412, 44.15)},
+    "Ferrara, Modena and Reggio": {"Castelnuovo di Garfagnana": (10.41, 44.11)},
+    "Urbino": {"San Leo": (12.343, 43.895)},
+    "Rimini": {"Fano": (12.984, 43.843), "Senigallia": (13.216, 43.716)},
+    "San Marino": {"Chiesanuova": (12.42085, 43.90447)},
+    "Papal States": {
+        "Ceprano": (13.53, 41.546), "Arquata del Tronto": (13.293, 42.773),
+        "Santa Sofia": (11.91, 43.95), "Pesaro": (12.875, 43.914),
+    },
+    "Naples": {
+        "Amatrice": (13.288, 42.63), "Cittaducale": (13.027, 42.388),
+        "Leonessa": (12.96, 42.565), "Fondi": (13.426, 41.355),
+    },
+    None: {
+        "Finalborgo": (8.292, 44.17), "Pordenone": (12.66, 45.957),
+        "Pazin": (13.86, 45.24), "Gorizia": (13.62, 45.94),
+        "Trieste": (13.78, 45.64),
+    },
+}
+for region, places in checks.items():
+    area = context if region is None else by_region[region]
+    for place, point in places.items():
+        assert area.contains(shapely.Point(point)), (place, region)
+for addition in [(12.45556, 43.91056), (12.49833, 43.92556), (12.48444, 43.90889), (12.48, 43.97)]:
+    assert not by_region["San Marino"].covers(shapely.Point(addition))
+for region, a, b in [
+    ("Venice", (9.687, 45.363), (9.695, 45.7)),
+    ("Florence", (10.485, 44.074), (11.25, 43.77)),
+    ("Rimini", (12.984, 43.843), (12.541, 44.067)),
+]:
+    # Both points must be held, in separate connected components.
+    def component(point):
+        return next(i for i, g in enumerate(by_region[region].geoms)
+                    if g.contains(shapely.Point(point)))
+    assert component(a) != component(b), region
+print(f"Checked {sum(map(len, checks.values()))} localities, pre-1463 San Marino and detached holdings.")

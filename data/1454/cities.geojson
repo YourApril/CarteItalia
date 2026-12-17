@@ -83,7 +83,7 @@
     {"type": "Feature", "properties": {"name": "San Marino", "major": false, "state": "Republic of San Marino", "wikipedia": "City_of_San_Marino"}, "geometry": {"type": "Point", "coordinates": [12.42898, 43.94658]}},
     {"type": "Feature", "properties": {"name": "Urbino", "major": false, "state": "County of Urbino · Papal fief", "wikipedia": "Urbino"}, "geometry": {"type": "Point", "coordinates": [12.61976, 43.73442]}},
     {"type": "Feature", "properties": {"name": "Pesaro", "major": false, "state": "Papal States"}, "geometry": {"type": "Point", "coordinates": [12.87529, 43.91385]}},
-    {"type": "Feature", "properties": {"name": "Fano", "major": false, "state": "Papal States"}, "geometry": {"type": "Point", "coordinates": [12.98435, 43.84271]}},
+    {"type": "Feature", "properties": {"name": "Fano", "major": false, "state": "Rimini · Papal fief"}, "geometry": {"type": "Point", "coordinates": [12.98435, 43.84271]}},
     {"type": "Feature", "properties": {"name": "Ancona", "major": false, "geonames": 3183089, "state": "Papal States"}, "geometry": {"type": "Point", "coordinates": [13.50337, 43.5942]}},
     {"type": "Feature", "properties": {"name": "Jesi", "major": false, "state": "Papal States"}, "geometry": {"type": "Point", "coordinates": [13.2089, 43.51962]}},
     {"type": "Feature", "properties": {"name": "Fabriano", "major": false, "state": "Papal States"}, "geometry": {"type": "Point", "coordinates": [12.88458, 43.34099]}},
