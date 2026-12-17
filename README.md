@@ -2,7 +2,7 @@
 
 An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**. Explore 26 political regions and 175 settlements, see who governed each state and follow the evidence behind its borders.
 
-**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.3
+**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.4
 
 ## Start with Milan and Florence
 

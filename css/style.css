@@ -3,6 +3,8 @@
 }
 :root {
   color-scheme: dark;
+  --panel-radius: 5px;
+  --control-radius: 2px;
   --ink: #f2f2f2;
   --muted: #b0b0b0;
   --line: #ffffff1c;
@@ -33,8 +35,8 @@ main {
 .surface {
   border: 1px solid var(--line);
   background: #191919f5;
-  border-radius: 16px;
-  box-shadow: 0 6px 28px #0004;
+  border-radius: var(--panel-radius);
+  box-shadow: 0 4px 16px #0004;
 }
 button,
 select,
@@ -45,6 +47,55 @@ summary {
   cursor: pointer;
   accent-color: var(--gold);
 }
+input[type="range"] {
+  appearance: none;
+  height: 20px;
+  background: linear-gradient(var(--muted), var(--muted)) center / 100% 3px no-repeat;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 17px;
+  border-radius: 1px;
+  border: 1px solid #191919;
+  background: var(--gold);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 16px;
+  border-radius: 1px;
+  border: 1px solid #191919;
+  background: var(--gold);
+}
+input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--state, var(--gold));
+  border-radius: var(--control-radius);
+  display: grid;
+  place-content: center;
+}
+input[type="checkbox"]:checked {
+  background: var(--state, var(--gold));
+}
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 8px;
+  height: 4px;
+  transform: translateY(-1px) rotate(-45deg);
+  border-left: 2px solid #111;
+  border-bottom: 2px solid #111;
+}
+@media (forced-colors: active) {
+  input[type="checkbox"], input[type="range"] {
+    appearance: auto;
+  }
+  input[type="checkbox"]:checked::before {
+    content: none;
+  }
+}
 button,
 summary {
   border: 0;
@@ -54,7 +105,7 @@ summary {
   justify-content: center;
   gap: 8px;
   padding: 8px;
-  border-radius: 10px;
+  border-radius: var(--control-radius);
 }
 button:hover,
 summary:hover,
@@ -71,8 +122,8 @@ summary svg,
 .search svg {
   fill: none;
   stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
   stroke-width: 1.7;
   width: 18px;
   height: 18px;
@@ -149,7 +200,7 @@ aside {
   margin: 14px 14px 14px 0;
   background: var(--dot), #161616;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--panel-radius);
 }
 .panelhead,
 .bulk,
@@ -172,7 +223,7 @@ h2 {
   font: 12px monospace;
   background: #ecca8d14;
   padding: 4px 8px;
-  border-radius: 9px;
+  border-radius: var(--control-radius);
 }
 #close {
   margin-left: auto;
@@ -193,7 +244,7 @@ h2 {
   border: 1px solid var(--line);
   background: #0c0c0c88;
   padding: 11px 10px 11px 38px;
-  border-radius: 11px;
+  border-radius: var(--control-radius);
   cursor: text;
 }
 #results {
@@ -226,7 +277,7 @@ select {
   background: #262626;
   border: 1px solid var(--line);
   padding: 7px;
-  border-radius: 9px;
+  border-radius: var(--control-radius);
 }
 #legend {
   overflow: auto;
@@ -260,7 +311,7 @@ select {
   height: 16px;
   border: 1.6px solid var(--state);
   background: color-mix(in srgb, var(--state) 35%, transparent);
-  border-radius: 5px;
+  border-radius: var(--control-radius);
   flex: none;
   transform: rotate(45deg);
   margin: 0 3px;
@@ -268,7 +319,6 @@ select {
 #legend input {
   width: 17px;
   height: 17px;
-  accent-color: var(--state);
 }
 #legend div:has(:not(:checked)[type="checkbox"]) button {
   opacity: 0.55;
@@ -381,6 +431,7 @@ summary::-webkit-details-marker {
   color: var(--muted);
 }
 .leaflet-tooltip {
+  border-radius: var(--control-radius);
   background: #1c1c1c;
   color: var(--ink);
   border: 1px solid var(--line);
@@ -392,7 +443,7 @@ summary::-webkit-details-marker {
   position: relative;
   margin: 0 12px 12px;
   border: 1px solid color-mix(in srgb, var(--state) 45%, transparent);
-  border-radius: 13px;
+  border-radius: var(--panel-radius);
   --profile-bg: color-mix(in srgb, var(--state) 9%, #161616);
   background: var(--profile-bg);
   overflow: hidden;
