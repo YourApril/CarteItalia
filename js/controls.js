@@ -55,13 +55,14 @@ export function setupPanel(map, states, refresh) {
     };
   }
   return () => {
-    if (narrow.matches) panel(false);
+    if ($("panel").hidden) panel(true);
+    $("panel").scrollTop = 0;
     $("results").replaceChildren();
     $("q").value = "";
   };
 }
 
-export function setupControls(map, bounds, states, refresh) {
+export function setupControls(map, bounds, states, refresh, clearSelection) {
   function sync() {
     $("zoom").value = map.getZoom();
     $("level").textContent = map.getZoom().toFixed(2);
@@ -70,7 +71,10 @@ export function setupControls(map, bounds, states, refresh) {
   $("zoom").oninput = (e) => map.setZoom(+e.target.value, { animate: false });
   $("plus").onclick = () => map.zoomIn();
   $("minus").onclick = () => map.zoomOut();
-  $("reset").onclick = () => map.closePopup().fitBounds(bounds());
+  $("reset").onclick = () => {
+    clearSelection();
+    map.fitBounds(bounds());
+  };
   map.on("zoomend", sync);
   for (const [id, other] of [
     ["all", "capitals"],

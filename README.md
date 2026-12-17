@@ -2,7 +2,7 @@
 
 An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**. Explore 26 political regions and 175 settlements, see who governed each state and follow the evidence behind its borders.
 
-**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.1
+**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.2
 
 ## Start with Milan and Florence
 
@@ -16,10 +16,12 @@ An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**.
 | --- | --- |
 | Find a place | Search **States** for part of a city or state name. Selecting a result reveals the state even if you previously hid it. |
 | Browse the list | Sort by **Name A–Z** or **State type**. The Republic of Venice appears under V. Select a name to focus the map or use its checkbox to change visibility. |
-| See who governed | Click a territory, star or city marker. Each profile gives the office, ruler or governing body, governing seat and a historical source. Major cities and seats also link to Wikipedia. |
+| See who governed | Click a territory, star or city marker to open its profile at the top of **States**. Each profile gives the office, ruler or governing body, governing seat and a historical source. Major cities and seats also link to Wikipedia. |
 | Control city labels | In **Territories**, cities appear at zoom 8. Under **Layers**, choose **Show only capital cities** or **Show all city names** to override automatic labels. Both respect hidden states. |
 | See the landscape | Adjust **Territory opacity** in **Layers**. Choose terrain relief, coastlines only or a light or dark OpenStreetMap layer without labels. |
 | Move around | Drag to pan. Pinch, scroll or use the zoom slider and buttons. **Reset view** restores the starting extent for the current mode and keeps your filters. |
+
+Scroll inside the profile for longer notes. Use **×** to dismiss it, or collapse the sidebar to keep your selection while viewing the map.
 
 Terrain and coastlines load from the site itself. The optional street maps fetch modern roads and buildings from OpenFreeMap. If those tiles fail, the atlas returns to terrain.
 

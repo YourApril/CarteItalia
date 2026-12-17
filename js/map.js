@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.1";
-import { setupSearch } from "./search.js?v=1.3.1";
-import { borderBuilder } from "./borders.js?v=1.3.1";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.2";
+import { setupSearch } from "./search.js?v=1.3.2";
+import { borderBuilder } from "./borders.js?v=1.3.2";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -34,17 +34,9 @@ async function loadMap() {
 
 const $ = (id) => document.getElementById(id);
 
-const popupOptions = {
-  className: "state-popup",
-  maxWidth: 305,
-  autoPanPaddingTopLeft: [10, 112],
-  autoPanPaddingBottomRight: [10, 94],
-};
-
-function popup(state, city, article) {
+function profileContent(state, city, article) {
   const { name, seat, profile, note } = state;
-  const content = document.createElement("div");
-  content.setAttribute("role", "status");
+  const content = document.createDocumentFragment();
   function row(tag, text, className) {
     const element = document.createElement(tag);
     element.className = className;
@@ -67,7 +59,10 @@ function popup(state, city, article) {
   if (note) row("div", note, "profile-note");
   link("Historical source", profile.source);
   if (article)
-    link("City on Wikipedia", "https://en.wikipedia.org/wiki/" + encodeURIComponent(article));
+    link(
+      "City on Wikipedia",
+      "https://en.wikipedia.org/wiki/" + encodeURIComponent(article),
+    );
   return content;
 }
 
@@ -151,7 +146,7 @@ function basemap(map, atlas) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.3.1"));
+      ({ streets } = await import("./streets.js?v=1.3.2"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "Street maps unavailable.");
@@ -208,11 +203,24 @@ function render([atlas, cities]) {
   basemap(map, atlas);
   const borders = borderBuilder(atlas, renderer("edges"));
   const fills = renderer("territories");
-  function select(label, layer) {
-    selected?.layer.getElement()?.classList.remove("selected");
-    selected = { layer };
+  function clearSelection() {
+    selected?.getElement()?.classList.remove("selected");
+    selected = undefined;
+    $("profile").hidden = true;
+    $("profile-content").replaceChildren();
+    $("info").textContent = "";
+  }
+  $("dismiss").onclick = clearSelection;
+  function select(state, layer, city, article) {
+    selected?.getElement()?.classList.remove("selected");
+    selected = layer;
     layer.getElement()?.classList.add("selected");
-    $("info").textContent = label;
+    showPanel();
+    $("profile").style.setProperty("--state", state.color);
+    $("profile-content").replaceChildren(profileContent(state, city, article));
+    $("profile").hidden = false;
+    $("profile-content").scrollTop = 0;
+    $("info").textContent = (city || state.name) + " · " + state.profile.ruler;
   }
   function show(layer, visible) {
     if (visible && !map.hasLayer(layer)) layer.addTo(map);
@@ -234,11 +242,7 @@ function render([atlas, cities]) {
         );
       }
     }
-    if (selected && !map.hasLayer(selected.layer)) {
-      selected = undefined;
-      $("info").textContent = "";
-      map.closePopup();
-    }
+    if (selected && !map.hasLayer(selected)) clearSelection();
     arrange();
     $("count").textContent = count + " / " + states.size;
   }
@@ -249,13 +253,12 @@ function render([atlas, cities]) {
     $("opacity").disabled = value;
     $("all").disabled = value;
     $("capitals").disabled = value;
-    map.closePopup();
+    clearSelection();
     refresh();
   }
   $("territories").onclick = () => mode(false);
   $("seats").onclick = () => mode(true);
   function reveal(state) {
-    closePanel();
     state.toggle.checked = true;
     refresh();
   }
@@ -277,20 +280,21 @@ function render([atlas, cities]) {
       cities: [],
     };
     states.set(name, state);
-    layer
-      .bindTooltip(name, { sticky: true })
-      .bindPopup(() => popup(state), popupOptions);
-    layer.on("click", () => select(name, layer));
+    layer.bindTooltip(name, { sticky: true });
+    layer.on("click", (event) => {
+      layer.closeTooltip();
+      select(state, layer);
+      map.panInside(event.latlng, { padding: [24, 24], animate: false });
+    });
     state.focus = () => {
       if (seatsOnly) return state.capital.focus();
       reveal(state);
+      select(state, layer);
       map.fitBounds(layer.getBounds(), { maxZoom: 10 });
-      select(name, layer);
-      layer.openPopup();
     };
     entries.push([name, state.focus]);
   }
-  const closePanel = setupPanel(map, states, refresh);
+  const showPanel = setupPanel(map, states, refresh);
   map.fitBounds(bounds());
   for (const { properties, geometry } of cities.features) {
     const { name, major, wikipedia } = properties;
@@ -315,15 +319,17 @@ function render([atlas, cities]) {
           fillColor: "#fff7df",
           fillOpacity: 1,
         });
-    marker.bindPopup(() => popup(state, name, wikipedia), popupOptions);
     marker.bindTooltip(name, {
       permanent: true,
       direction: "right",
       className: "citylabel",
       offset: [capital ? 12 : 5, 0],
     });
-    const choose = () => select(name + " · city", marker);
-    marker.on("click", choose);
+    const choose = () => select(state, marker, name, wikipedia);
+    marker.on("click", () => {
+      choose();
+      map.panInside(position, { padding: [24, 24], animate: false });
+    });
     const city = {
       major,
       marker,
@@ -335,7 +341,6 @@ function render([atlas, cities]) {
         }
         reveal(state);
         map.setView(position, 10);
-        marker.openPopup();
         choose();
       },
     };
@@ -343,7 +348,7 @@ function render([atlas, cities]) {
     if (capital) state.capital = city;
     entries.push([name, city.focus]);
   }
-  setupControls(map, bounds, states, refresh);
+  setupControls(map, bounds, states, refresh, clearSelection);
   setupSearch(entries);
 }
 loadMap()

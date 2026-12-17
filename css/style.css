@@ -380,9 +380,7 @@ summary::-webkit-details-marker {
   font-size: 10px;
   color: var(--muted);
 }
-.leaflet-tooltip,
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
+.leaflet-tooltip {
   background: #1c1c1c;
   color: var(--ink);
   border: 1px solid var(--line);
@@ -390,16 +388,36 @@ summary::-webkit-details-marker {
 .leaflet-tooltip:before {
   display: none;
 }
-.leaflet-popup-content {
-  line-height: 1.6;
-  font-size: 14px;
+#profile {
+  position: relative;
+  margin: 0 12px 12px;
+  border: 1px solid color-mix(in srgb, var(--state) 45%, transparent);
+  border-radius: 13px;
+  --profile-bg: color-mix(in srgb, var(--state) 9%, #161616);
+  background: var(--profile-bg);
+  overflow: hidden;
+  flex: none;
 }
-.state-popup .leaflet-popup-content {
-  width: min(285px, 78vw) !important; /* Override Leaflet’s measured inline width. */
-  max-height: max(115px, calc(100dvh - 285px));
+#profile-content {
+  max-height: 32dvh;
   overflow: auto;
+  padding: 0 14px 12px;
+  scrollbar-width: thin;
+  font-size: 13px;
   line-height: 1.4;
-  font-family: system-ui, sans-serif;
+}
+#dismiss {
+  position: absolute;
+  z-index: 1;
+  right: 6px;
+  top: 6px;
+  background: #191919;
+}
+.profile-title {
+  position: sticky;
+  top: 0;
+  padding: 12px 28px 7px 0;
+  background: var(--profile-bg);
 }
 .profile-title,
 .profile-ruler {
@@ -407,7 +425,7 @@ summary::-webkit-details-marker {
   font-size: 16px;
 }
 .profile-office {
-  margin-top: 9px;
+  margin-top: 2px;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -422,9 +440,11 @@ summary::-webkit-details-marker {
 .profile-note {
   margin-top: 8px;
 }
-.state-popup a.profile-link {
+.profile-link {
   display: inline-block;
-  margin: 10px 14px 0 0;
+  margin: 9px 10px 0 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   color: var(--gold);
   font-size: 12px;
 }
@@ -529,8 +549,16 @@ label:has(input:disabled) {
   opacity: 0.6;
   cursor: default;
 }
-.leaflet-container .leaflet-popup-close-button {
-  color: var(--ink);
+@media (max-height: 470px) {
+  #panel {
+    overflow-y: auto;
+  }
+  #panel > * {
+    flex-shrink: 0;
+  }
+  #legend {
+    min-height: 100px;
+  }
 }
 
 #basemap {
