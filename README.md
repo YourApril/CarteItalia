@@ -1,4 +1,4 @@
-# Carte Italia v1.1.0
+# Carte Italia v1.2.0
 
 Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 175 settlements on a local vector basemap.
 
@@ -32,7 +32,21 @@ The atlas uses one representative seat per region, including monarchies and grou
 
 The Peace of Lodi atlas plate (68) and [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg) guide this reconstruction. The [source register](data/sources.json) records the evidence behind individual decisions. The additional maps of 1494 and 1499 help locate places, but political control changed in the intervening decades.
 
-### Reading the v1.1.0 layer
+### Reconstructing the mainland in v1.2.0
+
+The new layer replaces the previous mainland political polygons. It uses 69 named frontier lines. The main map on Plate 68 shows Italy in 1454. The inset about the Church depicts **c. 1430**, and the Florentine inset combines acquisitions across centuries. The reconstruction uses dated local histories to check which places belonged together in 1454. The [source register](data/sources.json) records those decisions.
+
+| Area | Interpretation |
+| --- | --- |
+| Lombardy | Milan holds Treviglio and Caravaggio between Venetian Bergamo and detached Crema. Castel Goffredo is grouped with Mantua, while nearby Asola is Venetian. |
+| Liguria and Friuli | Finale and Pordenone remain uncoloured. Finale had regained independence from Genoa, and Pordenone was a Habsburg enclave. |
+| Tuscany | Florentine Barga and Luccan Castiglione sit in the Este lands around Castelnuovo. Florence extends across the Apennines to Castrocaro and Galeata. Santa Sofia is excluded. Lucignano is Sienese. |
+| Romagna and the Marche | San Marino includes Chiesanuova and excludes the 1463 additions. San Leo is with Urbino. Rimini includes detached Fano and Senigallia. Sforza Pesaro remains in the broader papal grouping. |
+| Southern frontier | Amatrice, Leonessa and Cittaducale are on the Neapolitan side. The coastal limit near Terracina and both papal claims within Naples remain uncertain. |
+
+**Limits of precision.** The atlases establish regional relationships. They cannot resolve field boundaries or every overlapping right. The linework is a manual interpretation in geographic coordinates. In mountain corridors, selected passes and settlement anchors constrain traces that favour high ground in the terrain data. River sections use modern hydrography as a guide. The uncoloured exterior includes areas beyond the scope of the plate. Offshore island assignments and the physical land mask carry forward from v1.1.0. No modern administrative boundaries were used.
+
+### Reading the v1.2.0 layer
 
 **Solid lines** mark physical shorelines and the documented Milan–Venice frontier along a section of the Adda. **Dotted lines** mark other political frontiers with uncertain alignments. Even where the treaty names a river, its exact course in 1454 is uncertain. The Milan–Venice boundary follows a more detailed section of the Adda near Cassano. Changes to the Po delta, reclamation and coastal development limit how closely these shores represent 1454.
 
@@ -42,7 +56,7 @@ The basemap combines the state polygons and surrounding land using the same shor
 
 ### What changed in v0.6.0
 
-- The v0.4.0 prototype and v0.5.0 release contained overlapping shapes, self-intersections and displaced fragments. The revised layer uses approximate control points interpreted from the atlases, rounds bends and clips adjacent territories against one another. Neighbours share the same vertices. Smoothing adds no historical precision.
+- The v0.4.0 prototype and v0.5.0 release contained overlapping shapes, self-intersections and displaced fragments. The v0.6.0 layer rounded bends between approximate atlas control points and clipped adjacent territories against one another. The v1.2.0 reconstruction supersedes that method. Neighbours share the same vertices. Smoothing adds no historical precision.
 - The [Treaty of Lodi](https://en.wikipedia.org/wiki/Treaty_of_Lodi) places the Lombard frontier along the Adda and assigns Asola, Lonato and Peschiera to Venice. The line follows the general corridor, without tracing every river bend. Crema and Ravenna are Venetian. Rovigo remains with the Este domains until the later transfer in 1484. [Bernard Smith](https://www.bernardsmith.name/firenze_war/) provides context for the preceding war.
 - The two parts of Montferrat flank Asti. The small lordships of Carpi and Mirandola and the enclave of San Marino have separate outlines. Malaspina lands around Massa and Lunigiana are grouped schematically. Genoa includes Corsica under the Bank of Saint George, and Piombino includes Elba. Naples no longer has stray holdings in Liguria and Piedmont.
 - The Papal States layer follows the atlases’ nominal claims. Alfonso governed Benevento as papal vicar. Both plates identify Pontecorvo with the Church, although the [town history](https://en.wikipedia.org/wiki/Pontecorvo) dates submission to 1463. Treat that enclave as disputed. Some smaller fiefs are aggregated, and Venetian overseas possessions and minor islands are incomplete.
@@ -58,6 +72,7 @@ Modern administrative lines played no role in reconstructing political frontiers
 | js/controls.js and js/search.js | State panel, sorting, zoom, label placement, layers and search |
 | js/borders.js and data/1454/supported.geojson | Classify shared edges by confidence |
 | data/relief.webp and data/terrain.txt | Label-free regional relief and provider credits |
+| data/1454/frontiers.geojson | Editable mainland linework by sector and method, used only for maintenance |
 | data/1454/territories.geojson | MultiPolygon features with region, type, seat, colour and accuracy |
 | data/1454/cities.geojson | Point features with name, major, state and optional GeoNames ID |
 | data/1454/context.geojson | Surrounding land outside selectable states |
@@ -68,7 +83,17 @@ Coordinates use WGS84 longitude followed by latitude. The browser unpacks the lo
 
 ### Updating geographic files
 
-Edit the GeoJSON sources in a GIS such as QGIS. Neighbours must share vertices, including the edges of uncoloured land. Keep city state names synchronized with territory names. A seat must match one settlement in its state. Keep supported.geojson aligned with vertices on both sides of the Adda. After changing any source GeoJSON run the maintainer commands below from the repository root. They require Node.js and regenerate both committed browser files. Running the website needs no compilation.
+Edit mainland political edges once in `data/1454/frontiers.geojson` using a GIS such as QGIS. Endpoints must meet at common junctions or extend into water. Run these commands with Shapely 2.1+ and GEOS 3.12+ before packing.
+
+```sh
+python3 tools/rebuild-1454.py
+python3 tools/rebuild-1454.py --check
+python3 tests/check_borders.py
+```
+
+The tool dissolves existing political polygons to recover the physical land mask, preserves islands and metadata, and partitions the mainland with the new lines. Settlement memberships and explicit points in the tool assign the resulting areas. Review these points for new enclaves. The check compares regenerated geometry with the stored data. Locality tests guard against regressions at specific places, including places used for reconstruction. They cannot measure error between those places.
+
+Edit shorelines and island assignments in the territory and context files together. Neighbours must share vertices, including the edges of uncoloured land. Keep city state names synchronized with territory names. A seat must match one settlement in its state. Keep supported.geojson aligned with vertices on both sides of the Adda. After changing any source GeoJSON run the maintainer commands below from the repository root. They require Node.js and regenerate both committed browser files. Running the website needs no compilation.
 
 ```sh
 npm install --prefix .local-gis --no-save --ignore-scripts topojson-server@3.0.1 topojson-client@3.1.0
