@@ -43,6 +43,11 @@ def covers(point, polygons):
 
 states = features("territories")
 assert len(states) == 26
+profiles = json.loads((root / "data/1454/profiles.json").read_text())
+assert set(profiles) == {f["properties"]["region"] for f in states}
+for region, profile in profiles.items():
+    assert all(profile[key].strip() for key in ("office", "ruler", "summary")), region
+    assert profile["source"].startswith("https://"), region
 areas = {}
 colors = {}
 for state in states:

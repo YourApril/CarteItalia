@@ -1,4 +1,4 @@
-# Carte Italia v1.2.0
+# Carte Italia v1.3.0
 
 Explore the political geography of Italy after the Peace of Lodi in 1454 while reading Renaissance history. The atlas overlays 26 historical regions and 175 settlements on a local vector basemap.
 
@@ -16,6 +16,7 @@ The atlas draws beyond the visible map so short pans can reuse existing paths. T
 
 ## Explore the map
 
+- Click any coloured territory or city to see who governed on **9 April 1454**, the governing seat and a short state history. The historical source link opens the supporting ruler or government entry. State search and the States list open the same profile.
 - Drag to pan. Use the wheel, pinch, zoom buttons or slider to change scale. Reset restores the current mode’s starting extent.
 - Open **States** on the right. Sort by region name or political type. Venice appears under V. Select a name to focus the map, or use the checkbox to control visibility. The panel starts collapsed on smaller screens.
 - Choose **Hide all**, then tick Milan and Florence to compare them. Hidden states and their cities stay hidden when changing modes or showing all labels. Selecting a search result or focusing a state explicitly reveals it.
@@ -23,6 +24,12 @@ The atlas draws beyond the visible map so short pans can reuse existing paths. T
 - **Layers → Base map** offers terrain, plain coastlines and two label-free OpenStreetMap styles. These show modern geography and roads for context. The historical overlays keep their own shoreline geometry and may differ at high zoom. If a street tile fails the atlas returns to local terrain.
 - **City states** removes the polygons and shows only each enabled region’s governing seat. Stars identify seats in both modes. Crowded labels yield to nearby markers until you zoom in. Click a marker for details. Major cities and seats link to Wikipedia.
 - Search by part of a city or state name. Selecting a non-seat settlement in City states switches to Territories.
+
+### Rulers on the day of the peace
+
+The [state profiles](data/1454/profiles.json) distinguish hereditary rulers, elected officeholders and effective political leaders. Florence identifies Cosimo de’ Medici and explains the Signoria’s formal authority. Lucca and Siena list the governing bodies because the individual magistrates serving that day have not been verified. The Malaspina profile identifies the lord of Massa within a region of separate fiefs.
+
+The Italian biographies of [Francesco III](https://it.wikipedia.org/wiki/Francesco_III_Pico) and [Gianfrancesco I](https://it.wikipedia.org/wiki/Gianfrancesco_I_Pico) describe shared rule at Mirandola in 1451–56. The [English dynastic list](https://en.wikipedia.org/wiki/Duchy_of_Mirandola) instead lists Francesco alone. The profile follows the biographies.
 
 ### Governing seats
 
@@ -74,6 +81,7 @@ Modern administrative lines played no role in reconstructing political frontiers
 | data/relief.webp and data/terrain.txt | Label-free regional relief and provider credits |
 | data/1454/frontiers.geojson | Editable mainland linework by sector and method, used only for maintenance |
 | data/1454/territories.geojson | MultiPolygon features with region, type, seat, colour and accuracy |
+| data/1454/profiles.json | Rulers, offices, brief histories and source links keyed by region |
 | data/1454/cities.geojson | Point features with name, major, state and optional GeoNames ID |
 | data/1454/context.geojson | Surrounding land outside selectable states |
 | data/1454/atlas.topojson and map.gz | Generated shared geometry and compressed map bundle |
@@ -93,7 +101,7 @@ python3 tests/check_borders.py
 
 The tool dissolves existing political polygons to recover the physical land mask, preserves islands and metadata, and partitions the mainland with the new lines. Settlement memberships and explicit points in the tool assign the resulting areas. Review these points for new enclaves. The check compares regenerated geometry with the stored data. Locality tests guard against regressions at specific places, including places used for reconstruction. They cannot measure error between those places.
 
-Edit shorelines and island assignments in the territory and context files together. Neighbours must share vertices, including the edges of uncoloured land. Keep city state names synchronized with territory names. A seat must match one settlement in its state. Keep supported.geojson aligned with vertices on both sides of the Adda. After changing any source GeoJSON run the maintainer commands below from the repository root. They require Node.js and regenerate both committed browser files. Running the website needs no compilation.
+Edit shorelines and island assignments in the territory and context files together. Neighbours must share vertices, including the edges of uncoloured land. Keep city state names synchronized with territory names. A seat must match one settlement in its state. Keep supported.geojson aligned with vertices on both sides of the Adda. After editing profiles.json or any source GeoJSON, run the maintainer commands below from the repository root. They require Node.js and regenerate both committed browser files. The packer embeds profiles in both files so selection needs no extra request. Running the website needs no compilation.
 
 ```sh
 npm install --prefix .local-gis --no-save --ignore-scripts topojson-server@3.0.1 topojson-client@3.1.0

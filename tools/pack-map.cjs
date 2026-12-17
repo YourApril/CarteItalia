@@ -7,6 +7,13 @@ const dir = "data/1454";
 const read = (name) =>
   JSON.parse(fs.readFileSync(`${dir}/${name}.geojson`, "utf8"));
 const features = read("territories").features;
+// Embed the profiles in both loading paths so opening a popup needs no fetch.
+const profiles = JSON.parse(fs.readFileSync(`${dir}/profiles.json`, "utf8"));
+for (const { properties } of features) {
+  const profile = profiles[properties.region];
+  if (!profile) throw Error(`Missing profile for ${properties.region}`);
+  properties.profile = profile;
+}
 features.push({ type: "Feature", properties: {}, geometry: read("context") });
 const atlas = topology(
   {

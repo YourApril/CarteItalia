@@ -1,0 +1,158 @@
+{
+  "Carpi": {
+    "office": "Co-lords",
+    "ruler": "Alberto II and Galasso II Pio",
+    "summary": "The brothers shared authority with their young nephews Marco II and Ludovico. The family divided military and diplomatic duties between them.",
+    "source": "https://it.wikipedia.org/wiki/Signoria_di_Carpi"
+  },
+  "Mirandola": {
+    "office": "Co-lords",
+    "ruler": "Francesco III and Gianfrancesco I Pico",
+    "summary": "Francesco shared power with his nephew Gianfrancesco after 1451, according to their biographies. The family also held the county of Concordia.",
+    "source": "https://it.wikipedia.org/wiki/Francesco_III_Pico"
+  },
+  "San Marino": {
+    "office": "Captains Regent",
+    "ruler": "Bartolo di Antonio Tegna and Girolamo di Francesco Belluzzi",
+    "summary": "Two captains governed together for six months. This pair began its term in April 1454.",
+    "source": "https://en.wikipedia.org/wiki/List_of_captains_regent_of_San_Marino,_1243%E2%80%931500"
+  },
+  "Rimini": {
+    "office": "Lord and papal vicar",
+    "ruler": "Sigismondo Pandolfo Malatesta",
+    "summary": "A military commander as well as a ruler, Sigismondo governed Adriatic towns under the pope’s formal authority.",
+    "source": "https://en.wikipedia.org/wiki/Sigismondo_Pandolfo_Malatesta"
+  },
+  "Urbino": {
+    "office": "Count",
+    "ruler": "Federico da Montefeltro",
+    "summary": "Federico took power in 1444 and built his wealth as a military commander. Urbino became a duchy only in 1474.",
+    "source": "https://it.wikipedia.org/wiki/Federico_da_Montefeltro"
+  },
+  "Bologna": {
+    "office": "De facto leader",
+    "ruler": "Sante Bentivoglio",
+    "summary": "Bologna recognised Pope Nicholas V as its overlord. Bentivoglio secured local autonomy and governed alongside a senate of nobles and papal representatives.",
+    "source": "https://it.wikipedia.org/wiki/Sante_Bentivoglio"
+  },
+  "Piombino": {
+    "office": "Lord",
+    "ruler": "Emanuele Appiani",
+    "summary": "The Council of Elders proclaimed Emanuele lord in 1451. His coastal domain included Elba and its valuable iron deposits.",
+    "source": "https://en.wikipedia.org/wiki/Principality_of_Piombino"
+  },
+  "Lucca": {
+    "office": "Republican government",
+    "ruler": "Gonfaloniere and Council of Elders",
+    "summary": "Lucca restored its republic in 1430 after the fall of Paolo Guinigi. Its silk merchants traded across Europe.",
+    "source": "https://it.wikipedia.org/wiki/Repubblica_di_Lucca"
+  },
+  "Saluzzo": {
+    "office": "Marquis",
+    "ruler": "Ludovico I del Vasto",
+    "summary": "The marquisate occupied valleys below Monte Viso. Its rulers balanced ties to France against pressure from neighbouring Savoy.",
+    "source": "https://it.wikipedia.org/wiki/Ludovico_I_di_Saluzzo"
+  },
+  "Asti": {
+    "office": "Count",
+    "ruler": "Charles, Duke of Orléans",
+    "summary": "Asti passed into the French house of Orléans through the marriage of Charles’s mother, Valentina Visconti, to Louis of Orléans.",
+    "source": "https://it.wikipedia.org/wiki/Carlo_di_Valois-Orl%C3%A9ans"
+  },
+  "Montferrat": {
+    "office": "Marquis",
+    "ruler": "Giovanni IV Paleologo",
+    "summary": "The Italian branch of the Byzantine Palaiologos dynasty ruled lands on both sides of Asti. Casale was the centre of the northern holdings.",
+    "source": "https://it.wikipedia.org/wiki/Giovanni_IV_del_Monferrato"
+  },
+  "Trent": {
+    "office": "Prince-bishop",
+    "ruler": "Georg Hack",
+    "summary": "The bishop held secular power as a prince of the Holy Roman Empire. His territory lay along the Adige route between Italy and the Alps.",
+    "source": "https://it.wikipedia.org/wiki/Arcidiocesi_di_Trento"
+  },
+  "Tyrol": {
+    "office": "Count",
+    "ruler": "Sigismund of Habsburg",
+    "summary": "Sigismund took personal control in 1446 after a regency. The county controlled the Alpine route over the Brenner Pass.",
+    "source": "https://it.wikipedia.org/wiki/Sigismondo_d%27Austria"
+  },
+  "Mantua": {
+    "office": "Marquis",
+    "ruler": "Ludovico III Gonzaga",
+    "summary": "Ludovico succeeded his father in 1444. His court at Mantua stood on lakes formed by the Mincio, between Milanese and Venetian lands.",
+    "source": "https://it.wikipedia.org/wiki/Ludovico_III_Gonzaga"
+  },
+  "Ferrara, Modena and Reggio": {
+    "office": "Ruler",
+    "ruler": "Borso d’Este",
+    "summary": "Borso ruled Ferrara as marquis under the pope. The emperor made him duke of Modena and Reggio in 1452. Ferrara became a duchy in 1471.",
+    "source": "https://it.wikipedia.org/wiki/Borso_d%27Este"
+  },
+  "Venice": {
+    "office": "Doge",
+    "ruler": "Francesco Foscari",
+    "summary": "Elected in 1423, Foscari governed with the republic’s councils. At Lodi, Venice secured its mainland possessions east of the Adda.",
+    "source": "https://it.wikipedia.org/wiki/Francesco_Foscari"
+  },
+  "Milan": {
+    "office": "Duke",
+    "ruler": "Francesco Sforza",
+    "summary": "A former mercenary commander, Sforza became duke in 1450. The Peace of Lodi secured Venetian recognition of his rule in Milan.",
+    "source": "https://it.wikipedia.org/wiki/Francesco_Sforza"
+  },
+  "Savoy": {
+    "office": "Duke",
+    "ruler": "Louis of Savoy",
+    "summary": "Louis ruled lands on both sides of the western Alps. His duchy linked Savoy and Piedmont with the Mediterranean port of Nice.",
+    "source": "https://it.wikipedia.org/wiki/Ludovico_di_Savoia"
+  },
+  "Genoa": {
+    "office": "Doge",
+    "ruler": "Pietro di Campofregoso",
+    "summary": "Pietro became doge in 1450. Genoese merchants connected the Ligurian coast with trading colonies across the Mediterranean and Black Sea.",
+    "source": "https://it.wikipedia.org/wiki/Pietro_Fregoso_(1412-1459)"
+  },
+  "Siena": {
+    "office": "Republican government",
+    "ruler": "The Priors of Siena",
+    "summary": "The city’s magistrates shared power among political groupings called monti. Sienese territory extended south through the Maremma to the coast.",
+    "source": "https://it.wikipedia.org/wiki/Repubblica_di_Siena"
+  },
+  "Florence": {
+    "office": "De facto leader",
+    "ruler": "Cosimo de’ Medici",
+    "summary": "The Signoria, a council of magistrates chosen by lot, formally governed the republic. Cosimo used his banking wealth and political alliances to guide policy and backed Sforza in Milan.",
+    "source": "https://it.wikipedia.org/wiki/Cosimo_de%27_Medici"
+  },
+  "Papal States": {
+    "office": "Pope",
+    "ruler": "Nicholas V",
+    "summary": "Elected in 1447, Nicholas ruled central Italian territories as well as leading the Church. Local dynasties governed many towns as papal vicars.",
+    "source": "https://it.wikipedia.org/wiki/Papa_Niccol%C3%B2_V"
+  },
+  "Sardinia": {
+    "office": "King",
+    "ruler": "Alfonso V of Aragon",
+    "summary": "Sardinia was a distinct kingdom within the Crown of Aragon. A viceroy represented Alfonso on the island while he held court in Naples.",
+    "source": "https://en.wikipedia.org/wiki/Alfonso_V_of_Aragon"
+  },
+  "Sicily": {
+    "office": "King",
+    "ruler": "Alfonso V of Aragon",
+    "summary": "Sicily shared its monarch with Naples but retained its own parliament and administration. A viceroy governed the island for Alfonso.",
+    "source": "https://en.wikipedia.org/wiki/Alfonso_V_of_Aragon"
+  },
+  "Naples": {
+    "office": "King",
+    "ruler": "Alfonso I of Naples",
+    "summary": "Known elsewhere as Alfonso V of Aragon, he took Naples in 1442 and made it his royal court. He also ruled Sicily and Sardinia.",
+    "source": "https://en.wikipedia.org/wiki/Alfonso_V_of_Aragon"
+  },
+  "Lunigiana and Massa": {
+    "office": "Lord of Massa",
+    "ruler": "Giacomo I Malaspina",
+    "summary": "Giacomo governed Massa and Fosdinovo for his family. Other branches of the Malaspina held separate fiefs along the Magra valley.",
+    "source": "https://it.wikipedia.org/wiki/Giacomo_I_Malaspina"
+  }
+}

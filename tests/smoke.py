@@ -42,6 +42,20 @@ def check(browser, width, height):
             assert relative.endswith("?v=" + release), relative
     expect(cities).to_have_count(0)
     expect(find("#status")).to_be_hidden()
+    # Click a filled territory away from the controls, without using the legend.
+    panel(False)
+    point = page.evaluate("""() => {
+        for (let y = 130; y < innerHeight - 130; y += 8)
+            for (let x = 40; x < innerWidth - 40; x += 8)
+                if (document.elementFromPoint(x, y)?.matches(".leaflet-territories-pane path"))
+                    return {x, y};
+    }""")
+    assert point
+    page.mouse.click(point["x"], point["y"])
+    expect(find(".profile-office")).to_contain_text("9 April 1454")
+    expect(find(".profile-ruler")).to_be_visible()
+    expect(find(".profile-summary")).to_be_visible()
+    find("#reset").click()
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     assert find(".leaflet-relief-pane img").evaluate("img => img.naturalWidth > 0")
     expect(find(".approximate").first).to_have_attribute("stroke-dasharray", "0.4 5.6")
@@ -68,6 +82,8 @@ def check(browser, width, height):
     expect(find(".capital")).to_have_count(2)
     expect(find(".capital[title=Florence]")).to_have_count(1)
     find(".capital[title=Florence]").click()
+    expect(find(".profile-ruler")).to_have_text("Cosimo de’ Medici")
+    expect(find(".profile-summary")).to_contain_text("Signoria")
     expect(find(".leaflet-popup-content a").last).to_have_attribute(
         "href", "https://en.wikipedia.org/wiki/Florence")
     find("#territories").click()
@@ -111,8 +127,11 @@ def check(browser, width, height):
     panel(True)
     find("#legend").get_by_role("button", name="Duchy of Milan").click()
     expect(find("#info")).to_have_text("Duchy of Milan")
+    expect(find(".profile-ruler")).to_have_text("Francesco Sforza")
+    expect(find(".profile-seat")).to_contain_text("Milan")
     search("papal states", "Papal States")
     expect(find(".leaflet-popup-content").last).to_contain_text("Pontecorvo")
+    expect(find(".profile-ruler")).to_have_text("Nicholas V")
     search("rome", "Rome")
     expect(find("#info")).to_have_text("Rome · city")
     find("#reset").click()
