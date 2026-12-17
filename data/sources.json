@@ -226,6 +226,16 @@
       "river": "Contains GSHHG river segments along the Po near Casale, the Adda or the Adige. Solid political styling is limited to the existing supported Adda segment. Flooding and diversions limit the relevance of modern channel positions.",
       "coverage": "Rebuilt mainland only. Physical shores and existing offshore affiliations retained. Neither town centres nor the locations of individual buildings establish the precise surrounding limits.",
       "checks": "tests/check_borders.py contains locality and separation checks. Several localities were also used when drawing the lines, so these checks cannot measure independent positional error."
+    },
+    "government": {
+      "date": "1454-04-09",
+      "profiles": "data/1454/profiles.json",
+      "method": "Each profile links its ruler or government to a secondary reference. The office field distinguishes formal authority from effective leadership. City popups describe the mapped state, which may encompass smaller jurisdictions.",
+      "limits": "Lucca and Siena show collective governments. The Malaspina office applies to Massa. Mirandola follows the individual biographies on shared power, which differs from the English succession list.",
+      "mirandolaComparison": [
+        "https://it.wikipedia.org/wiki/Gianfrancesco_I_Pico",
+        "https://en.wikipedia.org/wiki/Duchy_of_Mirandola"
+      ]
     }
   }
 }

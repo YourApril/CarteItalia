@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.2.0";
-import { setupSearch } from "./search.js?v=1.2.0";
-import { borderBuilder } from "./borders.js?v=1.2.0";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.0";
+import { setupSearch } from "./search.js?v=1.3.0";
+import { borderBuilder } from "./borders.js?v=1.3.0";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -34,19 +34,40 @@ async function loadMap() {
 
 const $ = (id) => document.getElementById(id);
 
-function popup(title, description, article) {
+const popupOptions = {
+  className: "state-popup",
+  maxWidth: 305,
+  autoPanPaddingTopLeft: [10, 112],
+  autoPanPaddingBottomRight: [10, 94],
+};
+
+function popup(state, city, article) {
+  const { name, seat, profile, note } = state;
   const content = document.createElement("div");
-  const heading = document.createElement("strong");
-  heading.textContent = title;
-  content.append(heading, document.createElement("br"), description);
-  if (article) {
-    const link = document.createElement("a");
-    link.textContent = "Wikipedia ↗";
-    link.href = "https://en.wikipedia.org/wiki/" + encodeURIComponent(article);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    content.append(document.createElement("br"), link);
+  content.setAttribute("role", "status");
+  function row(tag, text, className) {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
+    content.append(element);
+    return element;
   }
+  function link(text, href) {
+    const anchor = row("a", text, "profile-link");
+    anchor.href = href;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+  }
+
+  row("strong", city ? city + " · " + name : name, "profile-title");
+  row("div", profile.office + " · 9 April " + year, "profile-office");
+  row("strong", profile.ruler, "profile-ruler");
+  row("div", "Governing seat · " + seat, "profile-seat");
+  row("div", profile.summary, "profile-summary");
+  if (note) row("div", note, "profile-note");
+  link("Historical source", profile.source);
+  if (article)
+    link("City on Wikipedia", "https://en.wikipedia.org/wiki/" + encodeURIComponent(article));
   return content;
 }
 
@@ -130,7 +151,7 @@ function basemap(map, atlas) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.2.0"));
+      ({ streets } = await import("./streets.js?v=1.3.0"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "Street maps unavailable.");
@@ -240,7 +261,7 @@ function render([atlas, cities]) {
   }
   for (const geometry of atlas.objects.regions.geometries) {
     if (!geometry.properties?.name) continue;
-    const { name, color, seat, note } = geometry.properties;
+    const { name, color } = geometry.properties;
     const layer = L.GeoJSON.geometryToLayer(topojson.feature(atlas, geometry), {
       pane: "territories",
       renderer: fills,
@@ -258,7 +279,7 @@ function render([atlas, cities]) {
     states.set(name, state);
     layer
       .bindTooltip(name, { sticky: true })
-      .bindPopup(popup(name, "Seat · " + seat + (note ? " — " + note : "")));
+      .bindPopup(() => popup(state), popupOptions);
     layer.on("click", () => select(name, layer));
     state.focus = () => {
       if (seatsOnly) return state.capital.focus();
@@ -294,9 +315,7 @@ function render([atlas, cities]) {
           fillColor: "#fff7df",
           fillOpacity: 1,
         });
-    marker.bindPopup(
-      popup(name, (capital ? "Seat of " : "") + state.name, wikipedia),
-    );
+    marker.bindPopup(() => popup(state, name, wikipedia), popupOptions);
     marker.bindTooltip(name, {
       permanent: true,
       direction: "right",

@@ -394,6 +394,40 @@ summary::-webkit-details-marker {
   line-height: 1.6;
   font-size: 14px;
 }
+.state-popup .leaflet-popup-content {
+  width: min(285px, 78vw) !important; /* Override Leaflet’s measured inline width. */
+  max-height: max(115px, calc(100dvh - 285px));
+  overflow: auto;
+  line-height: 1.4;
+  font-family: system-ui, sans-serif;
+}
+.profile-title,
+.profile-ruler {
+  display: block;
+  font-size: 16px;
+}
+.profile-office {
+  margin-top: 9px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.profile-seat,
+.profile-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+.profile-summary,
+.profile-note {
+  margin-top: 8px;
+}
+.state-popup a.profile-link {
+  display: inline-block;
+  margin: 10px 14px 0 0;
+  color: var(--gold);
+  font-size: 12px;
+}
 .leaflet-tooltip.citylabel {
   background: none;
   border: 0;
