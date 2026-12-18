@@ -45,13 +45,10 @@ def check(browser, width, height):
         relative = url.removeprefix(sys.argv[1])
         if relative.startswith(("css/", "js/", "data/")):
             assert relative.endswith("?v=" + release), relative
-    expect(find("#capitals")).to_be_checked()
+    expect(find("#capitals")).not_to_be_checked()
     expect(cities).to_have_count(26)
     expect(find(".capital")).to_have_count(26)
-    find("summary").click()
-    find("#capitals").uncheck()
-    find("summary").click()
-    expect(cities).to_have_count(0)
+    expect(find(".citylabel").get_by_text("Rome", exact=True)).to_be_visible()
     expect(find("#status")).to_be_hidden()
     # Click a filled territory away from the controls, without using the legend.
     panel(False)
@@ -131,7 +128,7 @@ def check(browser, width, height):
     panel(False)
     find("#territories").click()
     find("#reset").click()
-    expect(cities).to_have_count(0)
+    expect(cities).to_have_count(2)
     find("summary").click()
     find("#basemap").select_option("plain")
     expect(find(".leaflet-relief-pane img")).to_have_count(0)
@@ -159,7 +156,7 @@ def check(browser, width, height):
     find("summary").click()
     find("#all").uncheck()
     find("summary").click()
-    expect(cities).to_have_count(0)
+    expect(cities).to_have_count(26)
     find("#seats").click()
     expect(cities).to_have_count(26)
     expect(find(".capital")).to_have_count(26)

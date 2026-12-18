@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Carte Italia · 1454 · v1.3.14</title>
+    <title>Carte Italia · 1454 · v1.3.15</title>
     <link rel="icon" href="data:," />
     <link
       rel="preload"
-      href="./data/1454/map.gz?v=1.3.14"
+      href="./data/1454/map.gz?v=1.3.15"
       as="fetch"
       crossorigin
     />
-    <link rel="preload" href="./data/relief.webp?v=1.3.14" as="image" fetchpriority="low" />
-    <link rel="modulepreload" href="./js/map.js?v=1.3.14" />
-    <link rel="modulepreload" href="./js/borders.js?v=1.3.14" />
-    <link rel="modulepreload" href="./js/controls.js?v=1.3.14" />
-    <link rel="modulepreload" href="./js/search.js?v=1.3.14" />
+    <link rel="preload" href="./data/relief.webp?v=1.3.15" as="image" fetchpriority="low" />
+    <link rel="modulepreload" href="./js/map.js?v=1.3.15" />
+    <link rel="modulepreload" href="./js/borders.js?v=1.3.15" />
+    <link rel="modulepreload" href="./js/controls.js?v=1.3.15" />
+    <link rel="modulepreload" href="./js/search.js?v=1.3.15" />
     <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="./css/style.css?v=1.3.14" />
+    <link rel="stylesheet" href="./css/style.css?v=1.3.15" />
   </head>
   <body>
     <main>
@@ -80,7 +80,7 @@
             </select>
             <small id="base-message" role="status" hidden></small>
             <label
-              ><input id="capitals" type="checkbox" checked />Show only capital
+              ><input id="capitals" type="checkbox" />Show only capital
               cities</label
             >
             <label><input id="all" type="checkbox" />Show all city names</label>
@@ -94,7 +94,7 @@
               value=".38"
             />
             <small
-              >With the capital filter off, cities appear at zoom 8. City states always shows
+              >Capital names appear at every zoom. Other cities appear at zoom 8. City states shows
               governing seats only.</small
             >
           </div>
@@ -160,14 +160,14 @@
       </div>
       <div id="legend"></div>
       <footer>
-        <span>Carte Italia · v1.3.14</span
-        ><a href="./data/sources.json?v=1.3.14" target="_blank" rel="noopener"
+        <span>Carte Italia · v1.3.15</span
+        ><a href="./data/sources.json?v=1.3.15" target="_blank" rel="noopener"
           >Sources</a
         >
       </footer>
     </aside>
     <script src="./vendor/leaflet/leaflet.js"></script>
     <script src="./vendor/topojson/topojson-client.min.js"></script>
-    <script type="module" src="./js/map.js?v=1.3.14"></script>
+    <script type="module" src="./js/map.js?v=1.3.15"></script>
   </body>
 </html>

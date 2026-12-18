@@ -100,7 +100,7 @@ export function setupControls(map, bounds, states, refresh, clearSelection) {
   sync();
 }
 
-// Keep the symbol visible when none of the nearby positions can fit a label.
+// Place capital names first and keep them visible in crowded areas.
 export function placeLabels(map, states, forceAll) {
   const visible = [];
   const occupied = [];
@@ -128,13 +128,14 @@ export function placeLabels(map, states, forceAll) {
         label,
         w: label.offsetWidth,
         h: label.offsetHeight,
-        priority: 2 * major + Number(capital),
+        capital,
+        priority: 2 * Number(capital) + Number(major),
         offset: capital ? 12 : 5,
       });
     }
   }
   visible.sort((a, b) => b.priority - a.priority || b.w - a.w);
-  for (const { label, x, y, w, h, offset } of visible) {
+  for (const { label, x, y, w, h, offset, capital } of visible) {
     const candidates = [
       [offset, 0],
       [-w - offset, 0],
@@ -168,6 +169,10 @@ export function placeLabels(map, states, forceAll) {
       occupied.push([left, top, right, bottom]);
       break;
     }
-    label.style.visibility = placed ? "visible" : "hidden";
+    if (!placed && capital) {
+      label.style.translate = "";
+      occupied.push([x + offset, y - h / 2, x + offset + w, y + h / 2]);
+    }
+    label.style.visibility = placed || capital ? "visible" : "hidden";
   }
 }
