@@ -75,7 +75,12 @@ export function setupControls(map, bounds, states, refresh, clearSelection) {
     clearSelection();
     map.fitBounds(bounds());
   };
+  function syncZoomMinimum() {
+    $("zoom").min = map.getMinZoom();
+  }
+  map.on("zoomlevelschange", syncZoomMinimum);
   map.on("zoomend", sync);
+  syncZoomMinimum();
   for (const [id, other] of [
     ["all", "capitals"],
     ["capitals", "all"],

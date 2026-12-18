@@ -1,4 +1,4 @@
-import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.3.11";
+import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.3.12";
 
 const palettes = {
   "osm-terrain": {
@@ -81,7 +81,7 @@ function draw(canvas, bytes, style) {
   }
 }
 
-export function streets(style) {
+export function streets(style, bounds) {
   // OpenFreeMap rotates the tile path when new planet data is released.
   const template = fetch("https://tiles.openfreemap.org/planet").then(
     async (response) => {
@@ -91,6 +91,7 @@ export function streets(style) {
   );
   const layer = L.gridLayer({
     pane: "streets",
+    bounds,
     maxNativeZoom: 14,
     keepBuffer: 4,
     updateWhenIdle: false,

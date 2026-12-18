@@ -2,7 +2,7 @@
 
 An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**. Explore 26 political regions and 175 settlements, see who governed each state and follow the evidence behind its borders.
 
-**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.11
+**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.12
 
 ## Start with Milan and Florence
 
@@ -16,7 +16,7 @@ An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**.
 | --- | --- |
 | Find a place | Search **States** for part of a city or state name. Selecting a result reveals the state even if you previously hid it. |
 | Browse the list | Sort by **Name A–Z** or **State type**. The Republic of Venice appears under V. Select a name to focus the map or use its checkbox to change visibility. |
-| See who governed | Click a territory, star or city marker to open its profile at the top of **States**. Each profile gives the office, ruler or governing body, governing seat and a historical source. Major cities and seats also link to Wikipedia. |
+| See who governed | Click a territory, capital square or city marker to open its profile at the top of **States**. Each profile gives the office, ruler or governing body, governing seat and a historical source. Major cities and seats also link to Wikipedia. |
 | Control city labels | In **Territories**, cities appear at zoom 8. Under **Layers**, choose **Show only capital cities** or **Show all city names** to override automatic labels. Both respect hidden states. |
 | See the landscape | Adjust **Territory opacity** in **Layers**. Choose **OpenStreetMap · terrain without roads** for water and land cover. Shaded relief, coastlines only, label-free satellite imagery, and two label-free street styles are also available. |
 | Move around | Drag to pan. Pinch, scroll or use the zoom slider and buttons. **Reset view** restores the starting extent for the current mode and keeps your filters. |
@@ -25,6 +25,8 @@ Scroll inside the profile for longer notes. Use **×** to dismiss it, or collaps
 
 The OpenStreetMap terrain style draws water, waterways and land cover from OpenFreeMap vector tiles. It omits transportation, buildings and labels. The default shaded relief and coastline layers load from the site itself. The satellite layer uses Esri World Imagery and loads only when selected. If either provider’s tiles fail, the atlas returns to shaded relief.
 
+The map opens over Italy. You can pan across Europe, North Africa and western Asia, roughly 18°–72° N and 32° W–62° E. OpenStreetMap and satellite imagery cover this wider view. The local shaded relief and coastlines cover Italy and parts of the surrounding region.
+
 ## Read the historical evidence
 
 The atlas covers one date. The main map of *Italy 1454 after the Peace of Lodi* (Plate 68) guides the reconstruction alongside the [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg). Plate 68’s Church inset depicts about 1430, and its Florentine inset spans several centuries. Dated local histories help resolve which holdings belong in 1454.
@@ -32,7 +34,7 @@ The atlas covers one date. The main map of *Italy 1454 after the Peace of Lodi* 
 | Map symbol | Meaning |
 | --- | --- |
 | Black line with a white centre | A political border or shoreline. Solid styling applies regardless of historical certainty. |
-| ★ | The selected governing seat. Some rulers travelled or held several territories. Innsbruck represents Tyrol even though it lies outside the partial outline shown. |
+| ■ | The selected governing seat. Some rulers travelled or held several territories. Innsbruck represents Tyrol even though it lies outside the partial outline shown. |
 | Uncoloured land | Areas outside the selectable states. These include independent Finale and Habsburg Pordenone. |
 
 Coastal strokes smooth small bends at screen scale. The Venetian Lagoon is shown as a continuous political area with a generalized edge along its seaward barrier. Inland lakes wholly enclosed by one state are included in its selectable area. Lesina and Varano in Naples are treated similarly across their narrow sea inlets. Water remains visible on the basemaps. The source GeoJSON retains the physical shores and lake outlines. Town records can establish who held neighbouring settlements while leaving the route between them uncertain. The source register records those limits.

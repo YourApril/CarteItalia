@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.11";
-import { setupSearch } from "./search.js?v=1.3.11";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.11";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.12";
+import { setupSearch } from "./search.js?v=1.3.12";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.12";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -100,7 +100,7 @@ function renderer(pane) {
   return new BufferedSVG({ pane });
 }
 
-function basemap(map, atlas) {
+function basemap(map, atlas, coverage) {
   map.attributionControl.setPrefix(false);
   L.geoJSON(topojson.feature(atlas, atlas.objects.land), {
     interactive: false,
@@ -140,6 +140,8 @@ function basemap(map, atlas) {
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     {
       pane: "satellite",
+      bounds: coverage,
+      noWrap: true,
       attribution: 'Imagery © <a href="https://www.esri.com/en-us/arcgis/products/arcgis-living-atlas/imagery">Esri</a>, Vantor, Earthstar Geographics, and the GIS User Community',
     },
   );
@@ -166,14 +168,14 @@ function basemap(map, atlas) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.3.11"));
+      ({ streets } = await import("./streets.js?v=1.3.12"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
       return;
     }
     if (selector.value !== value || active) return;
-    const tiles = streets(value);
+    const tiles = streets(value, coverage);
     tiles.on("tileerror", () => {
       if (active === tiles)
         switchBase("terrain", "OpenStreetMap tiles unavailable. Showing shaded relief.");
@@ -193,14 +195,32 @@ function basemap(map, atlas) {
 }
 
 function render([atlas, cities]) {
+  const coverage = L.latLngBounds([18, -32], [72, 62]);
+  const minimumZoom = 4;
+  const zoomStep = 0.25;
   const map = L.map("map", {
-    minZoom: 4,
+    minZoom: minimumZoom,
+    maxBounds: coverage,
+    maxBoundsViscosity: 1,
     maxZoom: 16,
-    zoomSnap: 0.25,
+    zoomSnap: zoomStep,
     zoomAnimation: false,
     fadeAnimation: false,
     zoomControl: false,
   });
+  const regionalSize = map.project(coverage.getSouthEast(), 0)
+    .subtract(map.project(coverage.getNorthWest(), 0));
+  function fitViewportInsideRegion() {
+    const size = map.getSize();
+    const scale = Math.max(size.x / regionalSize.x, size.y / regionalSize.y);
+    const requiredZoom = Math.ceil(map.getScaleZoom(scale, 0) / zoomStep) * zoomStep;
+    map.setMinZoom(Math.max(minimumZoom, requiredZoom));
+  }
+  map.on("resize", () => {
+    fitViewportInsideRegion();
+    map.panInsideBounds(coverage, { animate: false });
+  });
+
   const states = new Map(),
     entries = [];
   let placement;
@@ -225,7 +245,7 @@ function render([atlas, cities]) {
         ];
   }
   generalizeVenetianCoast(atlas);
-  basemap(map, atlas);
+  basemap(map, atlas, coverage);
   const borders = borderBuilder(atlas, renderer("edge-casing"), renderer("edges"));
   const fills = renderer("territories");
   function clearSelection() {
@@ -320,6 +340,7 @@ function render([atlas, cities]) {
     entries.push([name, state.focus]);
   }
   const showPanel = setupPanel(map, states, refresh);
+  fitViewportInsideRegion();
   map.fitBounds(bounds());
   for (const { properties, geometry } of cities.features) {
     const { name, major, wikipedia } = properties;
@@ -333,7 +354,7 @@ function render([atlas, cities]) {
           icon: L.divIcon({
             className: "capital",
             iconSize: [22, 22],
-            html: '<span style="color:' + state.color + '">★</span>',
+            html: '<span aria-hidden="true" style="background-color:' + state.color + '"></span>',
           }),
         })
       : L.circleMarker(position, {

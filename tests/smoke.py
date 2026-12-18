@@ -13,6 +13,11 @@ def check(browser, width, height):
         page.add_init_script("window.OffscreenCanvas = undefined")
     assets = []
     page.on("request", lambda request: assets.append(request.url))
+    page.add_init_script("""
+        document.addEventListener("DOMContentLoaded", () => {
+            L.Map.addInitHook(function () { window.testMap = this; });
+        });
+    """)
     page.goto(sys.argv[1])
     find = page.locator
 
@@ -109,6 +114,9 @@ def check(browser, width, height):
     expect(regions).to_have_count(0)
     expect(find(".capital")).to_have_count(2)
     expect(find(".capital[title=Florence]")).to_have_count(1)
+    square = find(".capital[title=Florence] span")
+    expect(square).to_have_css("width", "12px")
+    expect(square).to_have_css("height", "12px")
     find(".capital[title=Florence]").click()
     expect(find(".profile-ruler")).to_have_text("Cosimo de’ Medici")
     expect(find(".profile-summary")).to_contain_text("Signoria")
@@ -253,6 +261,21 @@ def check(browser, width, height):
     find("#basemap").select_option("satellite")
     find("#plus").click()  # Request fresh tiles beyond the browser image cache.
     expect(find("#basemap")).to_have_value("terrain")
+    # At minimum zoom, a long pan must stop inside the regional extent.
+    if width >= 650:
+        page.set_viewport_size({"width": 2400, "height": 1000})
+        page.wait_for_function("Number(document.querySelector('#zoom').min) > 4")
+    for dx, dy in [(15000, -15000), (-15000, 15000)]:
+        result = page.evaluate("""([dx, dy]) => {
+            const map = window.testMap;
+            map.setZoom(map.getMinZoom(), { animate: false });
+            map.panBy([dx, dy], { animate: false });
+            const bounds = map.getBounds();
+            return [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()];
+        }""", [dx, dy])
+        west, south, east, north = result
+        # Leaflet rounds projected bounds to the nearest pixel.
+        assert -32.1 <= west < east <= 62.1 and 17.9 <= south < north <= 72.1, result
     assert not errors, errors
     print(f"Passed at {width} x {height}")
     page.close()

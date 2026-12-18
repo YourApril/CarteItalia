@@ -515,12 +515,14 @@ summary::-webkit-details-marker {
   pointer-events: none;
 }
 .capital {
-  font: 22px/22px system-ui;
-  text-align: center;
-  text-shadow:
-    0 0 2px #111,
-    0 1px 3px #000;
-  -webkit-text-stroke: 0.6px #201c17;
+  display: grid;
+  place-items: center;
+}
+.capital span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #fff7df;
+  box-shadow: 0 0 0 1px #15191f;
 }
 @media (max-width: 1080px) {
   .key {
@@ -593,9 +595,9 @@ summary::-webkit-details-marker {
 .leaflet-territories-pane .selected {
   filter: brightness(1.35) saturate(1.2);
 }
-.capital.selected,
-.capital:hover {
-  text-shadow: 0 0 7px white;
+.capital.selected span,
+.capital:hover span {
+  box-shadow: 0 0 0 1px #15191f, 0 0 6px #fff7df;
 }
 input:disabled,
 label:has(input:disabled) {
