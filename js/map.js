@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.12";
-import { setupSearch } from "./search.js?v=1.3.12";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.12";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.13";
+import { setupSearch } from "./search.js?v=1.3.13";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.13";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -57,7 +57,10 @@ function profileContent(state, city, article) {
   row("div", "Governing seat · " + seat, "profile-seat");
   row("div", profile.summary, "profile-summary");
   if (note) row("div", note, "profile-note");
-  link("Historical source", profile.source);
+  const sourceLabel = profile.sourceLanguage
+    ? `Historical source (${profile.sourceLanguage})`
+    : "Historical source";
+  link(sourceLabel, profile.source);
   if (article)
     link(
       "City on Wikipedia",
@@ -168,7 +171,7 @@ function basemap(map, atlas, coverage) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.3.12"));
+      ({ streets } = await import("./streets.js?v=1.3.13"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");

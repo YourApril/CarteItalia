@@ -31,12 +31,8 @@
         "use": "Adda frontier and the Venetian towns of Asola, Lonato and Peschiera."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Pace_di_Lodi",
-        "use": "Settlement terms and identification of the Touring Club map."
-      },
-      {
         "url": "https://en.wikipedia.org/wiki/Crema,_Lombardy",
-        "use": "Venetian from 1449."
+        "use": "Venetian from 1449. The detached outline is inferred from neighbouring Milanese holdings."
       },
       {
         "url": "https://en.wikipedia.org/wiki/Ravenna",
@@ -59,7 +55,7 @@
         "use": "Dates submission to 1463, conflicting with the papal label in the two 1454 maps."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Storia_di_Benevento",
+        "url": "https://en.wikipedia.org/wiki/History_of_Benevento",
         "use": "Alfonso held Benevento as papal vicar. The map shows nominal authority."
       },
       {
@@ -75,28 +71,30 @@
         "use": "Casale Monferrato represents the marquisate."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Territorio_di_Crema",
-        "use": "Venetian government of the Cremasco in 1449. The detached outline is inferred from neighbouring Milanese holdings."
-      },
-      {
-        "url": "https://it.wikipedia.org/wiki/Treviglio",
+        "url": "https://en.wikipedia.org/wiki/Treviglio",
         "use": "Venetian occupation ended in 1453."
       },
       {
         "url": "https://it.wikipedia.org/wiki/Caravaggio_(Italia)",
-        "use": "Return of the Gera d’Adda to Milan in 1452."
+        "use": "Return of the Gera d’Adda to Milan in 1452.",
+        "language": "Italian",
+        "reason": "Retained for the specific local chronology."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Castel_Goffredo",
+        "url": "https://en.wikipedia.org/wiki/History_of_Castel_Goffredo",
         "use": "Gonzaga fief from 1444, grouped with Mantua."
       },
       {
         "url": "https://it.wikipedia.org/wiki/Valeggio_sul_Mincio",
-        "use": "Venetian acquisition in 1405."
+        "use": "Venetian acquisition in 1405.",
+        "language": "Italian",
+        "reason": "Retained for the specific local chronology."
       },
       {
         "url": "https://it.wikipedia.org/wiki/Bormio",
-        "use": "Sforza confirmation of privileges in 1450."
+        "use": "Sforza confirmation of privileges in 1450.",
+        "language": "Italian",
+        "reason": "Retained for the specific local chronology."
       },
       {
         "url": "https://en.wikipedia.org/wiki/Bellinzona",
@@ -111,32 +109,36 @@
         "use": "Habsburg enclave before the Venetian seizure in 1508."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Monfalcone",
-        "use": "Submission to Venice in July 1420."
+        "url": "https://en.wikipedia.org/wiki/Monfalcone",
+        "use": "Venetian conquest in 1420."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Aquileia",
-        "use": "Venetian acquisition in 1420. Patriarchal rights and small enclaves are simplified."
+        "url": "https://en.wikipedia.org/wiki/Patria_del_Friuli",
+        "use": "Venetian acquisition of the core territories of the Patriarchate in 1420. Patriarchal rights and small enclaves are simplified."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Castelnuovo_di_Garfagnana",
-        "use": "Submission to Niccolò d’Este and the surrounding Este province."
+        "url": "https://en.wikipedia.org/wiki/Castelnuovo_di_Garfagnana",
+        "use": "Castelnuovo came under Este protection and became the seat of their Garfagnana province."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Castiglione_di_Garfagnana",
-        "use": "Luccan enclave and neighbouring Florentine Barga."
+        "url": "https://en.wikipedia.org/wiki/Castiglione_di_Garfagnana",
+        "use": "Castiglione remained loyal to Lucca while much of the surrounding Garfagnana passed to the Este."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Montecarlo_(Italia)",
+        "url": "https://en.wikipedia.org/wiki/Montecarlo,_Tuscany",
         "use": "Florentine control from 1437."
       },
       {
         "url": "https://it.wikipedia.org/wiki/Romagna_toscana",
-        "use": "Dated acquisitions across the Apennines. Santa Sofia entered in 1548 and is excluded from Florence."
+        "use": "Dated acquisitions across the Apennines. Santa Sofia entered in 1548 and is excluded from Florence.",
+        "language": "Italian",
+        "reason": "Retained for the specific local chronology."
       },
       {
         "url": "https://it.wikipedia.org/wiki/Badia_Tedalda",
-        "use": "Florentine after Anghiari in 1440."
+        "use": "Florentine after Anghiari in 1440.",
+        "language": "Italian",
+        "reason": "Retained for the specific local chronology."
       },
       {
         "url": "https://en.wikipedia.org/wiki/Sansepolcro",
@@ -144,11 +146,15 @@
       },
       {
         "url": "https://it.wikipedia.org/wiki/Lucignano",
-        "use": "Sienese until the sixteenth century."
+        "use": "Sienese until the sixteenth century.",
+        "language": "Italian",
+        "reason": "Retained for the specific local chronology."
       },
       {
         "url": "https://it.wikipedia.org/wiki/Castiglione_della_Pescaia",
-        "use": "Divided control between the town and castle after 1449."
+        "use": "Divided control between the town and castle after 1449.",
+        "language": "Italian",
+        "reason": "Retained for the specific local chronology."
       },
       {
         "url": "https://en.wikipedia.org/wiki/San_Marino",
@@ -159,11 +165,11 @@
         "use": "Locality position south-west of Monte Titano."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Forte_di_San_Leo",
+        "url": "https://en.wikipedia.org/wiki/Fortress_of_San_Leo",
         "use": "Federico da Montefeltro took San Leo in 1441."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Fano",
+        "url": "https://en.wikipedia.org/wiki/Fano",
         "use": "Malatesta rule ended in 1463."
       },
       {
@@ -171,7 +177,7 @@
         "use": "Fortification by Sigismondo Malatesta in 1450–55."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Pesaro",
+        "url": "https://en.wikipedia.org/wiki/Pesaro",
         "use": "Sforza from 1445, separating the Malatesta holdings."
       },
       {
@@ -179,8 +185,21 @@
         "use": "Neapolitan allegiance on the Apennine frontier."
       },
       {
-        "url": "https://it.wikipedia.org/wiki/Terracina",
-        "use": "Contested papal and Aragonese control. Plate 68 guides the coastal limit."
+        "url": "https://en.wikipedia.org/wiki/Terracina",
+        "use": "Papal and Neapolitan competition for influence. Plate 68 guides the coastal limit."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Barga,_Tuscany",
+        "use": "Florentine jurisdiction for Barga, near the Luccan holding of Castiglione."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Carpi,_Emilia-Romagna",
+        "use": "English overview of Pio rule in Carpi. The profile’s more detailed account of its co-lords uses the Italian source."
+      },
+      {
+        "url": "https://www.gutenberg.org/files/15400/15400-h/15400-h.htm#CHAPTER_IV",
+        "citation": "John Addington Symonds, Renaissance in Italy: The Age of the Despots, Henry Holt and Company, 1888 edition, chapter IV, “The Republics.”",
+        "use": "Historical context for the Sienese monti and the institutions of the Italian republics."
       }
     ],
     "comparisonImages": [
@@ -237,7 +256,7 @@
     "government": {
       "date": "1454-04-09",
       "profiles": "data/1454/profiles.json",
-      "method": "Each profile links its ruler or government to a secondary reference. The office field distinguishes formal authority from effective leadership. City popups describe the mapped state, which may encompass smaller jurisdictions.",
+      "method": "Profiles prefer English Wikipedia and other English references. A profile labels the language when its detailed evidence is in Italian. The office field distinguishes formal authority from effective leadership. City profiles describe the mapped state, which may encompass smaller jurisdictions.",
       "limits": "Lucca and Siena show collective governments. The Malaspina office applies to Massa. Mirandola follows the individual biographies on shared power, which differs from the English succession list.",
       "mirandolaComparison": [
         "https://it.wikipedia.org/wiki/Gianfrancesco_I_Pico",

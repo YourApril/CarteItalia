@@ -21,7 +21,7 @@ The political palette uses deep blue, burgundy, antique gold, forest green and i
 - **Lucca and Siena** list the governing institutions because the individual magistrates serving that day remain unverified. **Massa** represents several Malaspina fiefs with different rulers.
 - **Mirandola** follows the biographies of [Francesco III](https://it.wikipedia.org/wiki/Francesco_III_Pico) and [Gianfrancesco I](https://it.wikipedia.org/wiki/Gianfrancesco_I_Pico), which describe shared rule. The [English succession list](https://en.wikipedia.org/wiki/Duchy_of_Mirandola) lists Francesco alone.
 
-The [source register](data/sources.json) records regional uncertainties, omitted holdings and the use of terrain and rivers. Modern administrative boundaries played no part in drawing the historical frontiers.
+The source register records regional uncertainties, omitted holdings and the use of terrain and rivers. It identifies Italian sources retained for specific dates or details. [Source register](data/sources.json) Modern administrative boundaries played no part in drawing the historical frontiers.
 
 ## Maintain the atlas
 
