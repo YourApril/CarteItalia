@@ -206,6 +206,14 @@
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "use": "17 offshore markers corrected with GeoNames, plus two governing seats added in v0.8.0. The geonames property gives the record ID. State membership normally follows containment. Innsbruck is outside the partial Tyrol outline."
     },
+    "politicalWater": {
+      "source": "data/1454/lagoon-areas.geojson",
+      "use": "The political view includes enclosed water and uses approximate closures at the Venetian Lagoon and lakes Lesina and Varano. The physical basemap retains water."
+    },
+    "satellite": {
+      "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "use": "Optional modern satellite and aerial imagery without labels."
+    },
     "symbology": {
       "solid": "All political borders and shorelines use solid lines regardless of historical certainty. The Adda corridor in supported.geojson remains documented using an approximate modern river course.",
       "colors": "Interpretive palette based on deep blue, burgundy, antique gold, forest green and ivory. Nearby shades distinguish bordering states."

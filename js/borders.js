@@ -41,7 +41,7 @@ function shorelineArcs(atlas) {
   return new Set([...uses].filter(([, count]) => count === 1).map(([id]) => id));
 }
 
-// Generalize arcs in the lagoon and delta in geographic space so fine
+// Generalize arcs in the Po delta in geographic space so fine
 // shoreline zigzags do not reappear at close zoom. All display layers use
 // these same arcs. Keep inland edges, junctions and small islands intact.
 export function generalizeVenetianCoast(atlas) {
@@ -57,7 +57,7 @@ export function generalizeVenetianCoast(atlas) {
     const isLocal = (point) => {
       const lon = point.x * scale[0] + translate[0];
       const lat = point.y * scale[1] + translate[1];
-      return lon >= 12 && lon <= 13.2 && lat >= 44.7 && lat <= 45.75;
+      return lon >= 12 && lon <= 13.2 && lat >= 44.7 && lat <= 45.14;
     };
     if (points.length < 5) continue;
 

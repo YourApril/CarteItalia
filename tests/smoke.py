@@ -239,6 +239,20 @@ def check(browser, width, height):
     find("#basemap").select_option("light")
     expect(find("#basemap")).to_have_value("terrain")
     expect(find("#base-message")).to_be_visible()
+    imagery = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/**"
+    tile_image = page.screenshot(clip={"x": 0, "y": 0, "width": 1, "height": 1})
+    page.route(imagery, lambda route: route.fulfill(body=tile_image, content_type="image/png"))
+    find("#basemap").select_option("satellite")
+    expect(find(".leaflet-satellite-pane img.leaflet-tile-loaded").first).to_be_attached()
+    expect(find(".leaflet-control-attribution")).to_contain_text("Esri")
+    expect(regions).to_have_count(26)
+    find("#basemap").select_option("plain")
+    expect(find(".leaflet-satellite-pane img")).to_have_count(0)
+    page.unroute(imagery)
+    page.route(imagery, lambda route: route.abort())
+    find("#basemap").select_option("satellite")
+    find("#plus").click()  # Request fresh tiles beyond the browser image cache.
+    expect(find("#basemap")).to_have_value("terrain")
     assert not errors, errors
     print(f"Passed at {width} x {height}")
     page.close()

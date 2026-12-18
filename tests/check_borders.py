@@ -1,5 +1,7 @@
 """Validate geometry and shared edges with Shapely 2.1+ and GEOS 3.12+."""
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import shapely
@@ -96,3 +98,29 @@ for region, a, b in [
                     if g.contains(shapely.Point(point)))
     assert component(a) != component(b), region
 print(f"Checked {sum(map(len, checks.values()))} localities, pre-1463 San Marino and detached holdings.")
+
+
+# The politically assigned water must still be water on the physical basemap.
+project = path.parents[2]
+display = json.loads(subprocess.check_output([
+    sys.executable, project / "tools/political-water.py", path.parent,
+]))
+political = {
+    f["properties"].get("region"): shape(f["geometry"]) for f in display["features"]
+}
+physical = shape(display["land"])
+for region, coords in [
+    ("Venice", (12.30, 45.335)),
+    ("Naples", (15.40, 41.887)),   # Lesina
+    ("Naples", (15.73, 41.88)),    # Varano
+    ("Milan", (9.27, 46.0)),      # Como
+    ("Papal States", (12.11, 43.13)),  # Trasimeno
+]:
+    point = shapely.Point(coords)
+    assert political[region].contains(point) and not physical.covers(point), coords
+
+for coords in [(10.67, 45.65), (12.44, 45.30)]:  # Shared Garda and open Adriatic
+    assert not any(area.covers(shapely.Point(coords)) for area in political.values())
+for coords in [(14.795, 41.13), (13.66, 41.45)]:  # Benevento and Pontecorvo
+    point = shapely.Point(coords)
+    assert political["Papal States"].contains(point) and not political["Naples"].covers(point)

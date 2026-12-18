@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.10";
-import { setupSearch } from "./search.js?v=1.3.10";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.10";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.11";
+import { setupSearch } from "./search.js?v=1.3.11";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.11";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -107,8 +107,7 @@ function basemap(map, atlas) {
     smoothFactor: 1.4,
     className: "coast",
     renderer: renderer("overlayPane"),
-    color: "#727272",
-    weight: 1,
+    stroke: false,
     fillColor: "#292929",
     fillOpacity: 1,
     attribution:
@@ -117,6 +116,7 @@ function basemap(map, atlas) {
   for (const [name, z] of [
     ["relief", 405],
     ["streets", 406],
+    ["satellite", 406],
     ["territories", 410],
     ["edge-casing", 414],
     ["edges", 415],
@@ -136,6 +136,13 @@ function basemap(map, atlas) {
       attribution: '<a href="./data/terrain.txt">Terrain credits</a>',
     },
   );
+  const satellite = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {
+      pane: "satellite",
+      attribution: 'Imagery © <a href="https://www.esri.com/en-us/arcgis/products/arcgis-living-atlas/imagery">Esri</a>, Vantor, Earthstar Geographics, and the GIS User Community',
+    },
+  );
   const selector = $("basemap");
   const message = $("base-message");
   let active;
@@ -152,9 +159,14 @@ function basemap(map, atlas) {
       return;
     }
 
+    if (value === "satellite") {
+      active = satellite.addTo(map);
+      return;
+    }
+
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.3.10"));
+      ({ streets } = await import("./streets.js?v=1.3.11"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
@@ -168,6 +180,10 @@ function basemap(map, atlas) {
     });
     active = tiles.addTo(map);
   }
+  satellite.on("tileerror", () => {
+    if (active === satellite)
+      switchBase("terrain", "Satellite imagery unavailable. Showing shaded relief.");
+  });
   relief.on("error", () => {
     if (active === relief)
       switchBase("plain", "Terrain unavailable. Showing coastlines.");
