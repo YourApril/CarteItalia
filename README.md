@@ -2,7 +2,7 @@
 
 An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**. Explore 26 political regions and 175 settlements, see who governed each state and follow the evidence behind its borders.
 
-**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.6
+**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.7
 
 ## Start with Milan and Florence
 
@@ -18,12 +18,12 @@ An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**.
 | Browse the list | Sort by **Name A–Z** or **State type**. The Republic of Venice appears under V. Select a name to focus the map or use its checkbox to change visibility. |
 | See who governed | Click a territory, star or city marker to open its profile at the top of **States**. Each profile gives the office, ruler or governing body, governing seat and a historical source. Major cities and seats also link to Wikipedia. |
 | Control city labels | In **Territories**, cities appear at zoom 8. Under **Layers**, choose **Show only capital cities** or **Show all city names** to override automatic labels. Both respect hidden states. |
-| See the landscape | Adjust **Territory opacity** in **Layers**. Choose **Terrain relief · no roads**, coastlines only or a light or dark OpenStreetMap layer without labels. |
+| See the landscape | Adjust **Territory opacity** in **Layers**. Choose **OpenStreetMap · terrain without roads** for water and land cover. Shaded relief, coastlines only, and two label-free street styles are also available. |
 | Move around | Drag to pan. Pinch, scroll or use the zoom slider and buttons. **Reset view** restores the starting extent for the current mode and keeps your filters. |
 
 Scroll inside the profile for longer notes. Use **×** to dismiss it, or collapse the sidebar to keep your selection while viewing the map.
 
-The default terrain layer uses shaded elevation with no modern roads, buildings or basemap labels. Terrain and coastlines load from the site itself. The optional street maps fetch modern roads and buildings from OpenFreeMap. If those tiles fail, the atlas returns to terrain.
+The OpenStreetMap terrain style draws water, waterways and land cover from OpenFreeMap vector tiles. It omits transportation, buildings and labels. The default shaded relief and coastline layers load from the site itself. If OpenFreeMap tiles fail, the atlas returns to shaded relief.
 
 ## Read the historical evidence
 
@@ -110,5 +110,5 @@ Keep geographic attribution visible and retain the notices for redistributed cod
 - **Shorelines and rivers** come from [GSHHG 2.3.6](https://www.soest.hawaii.edu/pwessel/gshhg/) by Paul Wessel and Walter H. F. Smith, via basemap-data-hires 2.0.0. Modified GIS layers and their packed equivalents are provided under [LGPL-3.0-or-later](vendor/gshhg/COPYING.LESSER). See the [GPL terms](vendor/gshhg/COPYING) and the editable GeoJSON above.
 - **Settlement corrections** use [GeoNames](https://www.geonames.org/) via all-the-cities 3.1.0 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Terrain** derives from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). See the [terrain provider credits](data/terrain.txt).
-- **Optional street maps** use [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+- **OpenStreetMap basemaps** use [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 - **Bundled software** includes [Leaflet 1.9.4](vendor/leaflet/LICENSE), [TopoJSON client 3.1.0](vendor/topojson/LICENSE) and the [vector tile decoder](vendor/vector/LICENSES.txt).

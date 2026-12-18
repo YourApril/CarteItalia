@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.6";
-import { setupSearch } from "./search.js?v=1.3.6";
-import { borderBuilder, coastlinePath } from "./borders.js?v=1.3.6";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.7";
+import { setupSearch } from "./search.js?v=1.3.7";
+import { borderBuilder, coastlinePath } from "./borders.js?v=1.3.7";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -153,17 +153,17 @@ function basemap(map, atlas) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.3.6"));
+      ({ streets } = await import("./streets.js?v=1.3.7"));
     } catch {
       if (selector.value === value)
-        switchBase("terrain", "Street maps unavailable.");
+        switchBase("terrain", "OpenStreetMap unavailable.");
       return;
     }
     if (selector.value !== value || active) return;
     const tiles = streets(value);
     tiles.on("tileerror", () => {
       if (active === tiles)
-        switchBase("terrain", "Street tiles unavailable. Showing terrain.");
+        switchBase("terrain", "OpenStreetMap tiles unavailable. Showing shaded relief.");
     });
     active = tiles.addTo(map);
   }

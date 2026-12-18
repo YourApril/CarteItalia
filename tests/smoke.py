@@ -199,22 +199,32 @@ def check(browser, width, height):
     # Exercise optional network layers deterministically, including provider failure.
     tiles = "https://tiles.openfreemap.org/**"
 
+    # A synthetic tile with a road at y=256 and a river at y=128.
+    tile = bytes.fromhex("1a210a0e7472616e73706f72746174696f6e120d1802220909800480200a80380078021a1b0a087761746572776179120d1802220909800480100a8038007802")
+
     def tile_response(route):
         if route.request.url.endswith("/planet"):
             route.fulfill(json={"tiles": ["https://tiles.openfreemap.org/{z}/{x}/{y}.pbf"]})
         else:
-            route.fulfill(body=b"", content_type="application/x-protobuf")
+            route.fulfill(body=tile, content_type="application/x-protobuf")
 
     page.route(tiles, tile_response)
     find("summary").click()
-    for style in ["dark", "light"]:
+    for style in ["dark", "light", "osm-terrain"]:
         find("#basemap").select_option(style)
-        expect(find("canvas.leaflet-tile-loaded").first).to_be_attached()
+        canvas = find("canvas.leaflet-tile-loaded").first
+        expect(canvas).to_be_attached()
+        road, river = canvas.evaluate("""canvas => {
+            const ctx = canvas.getContext("2d");
+            const pixel = y => ctx.getImageData(256, y, 1, 1).data.join();
+            return [pixel(256) !== pixel(384), pixel(128) !== pixel(384)];
+        }""")
+        assert road == (style != "osm-terrain") and river, style
         expect(find(".leaflet-control-attribution")).to_contain_text("OpenStreetMap")
         expect(regions).to_have_count(26)
     page.unroute(tiles)
     page.route(tiles, lambda route: route.abort())
-    find("#basemap").select_option("dark")
+    find("#basemap").select_option("light")
     expect(find("#basemap")).to_have_value("terrain")
     expect(find("#base-message")).to_be_visible()
     assert not errors, errors
