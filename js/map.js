@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.9";
-import { setupSearch } from "./search.js?v=1.3.9";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.9";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.10";
+import { setupSearch } from "./search.js?v=1.3.10";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.10";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -118,6 +118,7 @@ function basemap(map, atlas) {
     ["relief", 405],
     ["streets", 406],
     ["territories", 410],
+    ["edge-casing", 414],
     ["edges", 415],
     ["places", 420],
   ]) {
@@ -153,7 +154,7 @@ function basemap(map, atlas) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.3.9"));
+      ({ streets } = await import("./streets.js?v=1.3.10"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
@@ -209,7 +210,7 @@ function render([atlas, cities]) {
   }
   generalizeVenetianCoast(atlas);
   basemap(map, atlas);
-  const borders = borderBuilder(atlas, renderer("edges"));
+  const borders = borderBuilder(atlas, renderer("edge-casing"), renderer("edges"));
   const fills = renderer("territories");
   function clearSelection() {
     selected?.getElement()?.classList.remove("selected");

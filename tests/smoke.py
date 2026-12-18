@@ -72,6 +72,19 @@ def check(browser, width, height):
     borders = find(".state-border")
     expect(borders).not_to_have_count(0)
     assert borders.evaluate_all("paths => paths.every(p => !p.hasAttribute('stroke-dasharray'))")
+    assert page.evaluate("""() => {
+        const casing = document.querySelector(".leaflet-edge-casing-pane");
+        const core = document.querySelector(".leaflet-edges-pane");
+        const strokes = (pane, color, weight) => [...pane.querySelectorAll(".state-border")]
+            .filter(path => path.getAttribute("stroke") === color &&
+                            path.getAttribute("stroke-width") === weight)
+            .map(path => path.getAttribute("d")).sort();
+        const black = strokes(casing, "#000000", "3");
+        const white = strokes(core, "#ffffff", "1");
+        return black.length > 0 && JSON.stringify(black) === JSON.stringify(white) &&
+            black.length + white.length === document.querySelectorAll(".state-border").length &&
+            Number(core.style.zIndex) > Number(casing.style.zIndex);
+    }""")
     assert find(".shoreline").evaluate_all("paths => paths.some(p => p.getAttribute('d').includes('Q'))")
     assert find(".state-border:not(.shoreline)").evaluate_all(
         "paths => paths.every(p => !p.getAttribute('d').includes('Q'))")

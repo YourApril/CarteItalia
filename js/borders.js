@@ -83,7 +83,12 @@ export function generalizeVenetianCoast(atlas) {
   }
 }
 
-export function borderBuilder(atlas, renderer) {
+export function borderBuilder(atlas, casingRenderer, coreRenderer) {
+  // Separate panes keep every white core above every black casing at junctions.
+  const strokes = [
+    { pane: "edge-casing", renderer: casingRenderer, color: "#000000", weight: 3 },
+    { pane: "edges", renderer: coreRenderer, color: "#ffffff", weight: 1 },
+  ];
   const shores = shorelineArcs(atlas);
   return (geometry) => {
     const group = L.layerGroup();
@@ -95,16 +100,15 @@ export function borderBuilder(atlas, renderer) {
     for (const [arcs, shoreline] of [[inland, false], [coast, true]]) {
       if (!arcs.length) continue;
       const feature = topojson.feature(atlas, { type: "MultiLineString", arcs });
-      L.geoJSON(feature, {
-        pane: "edges",
-        renderer,
-        interactive: false,
-        shoreline,
-        smoothFactor: shoreline ? 2.5 : 0,
-        className: shoreline ? "state-border shoreline" : "state-border",
-        color: shoreline ? geometry.properties.color : "#b5a58b",
-        weight: shoreline ? 1.45 : 1.25,
-      }).addTo(group);
+      for (const stroke of strokes) {
+        L.geoJSON(feature, {
+          ...stroke,
+          interactive: false,
+          shoreline,
+          smoothFactor: shoreline ? 2.5 : 0,
+          className: shoreline ? "state-border shoreline" : "state-border",
+        }).addTo(group);
+      }
     }
     return group;
   };

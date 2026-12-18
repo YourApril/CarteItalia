@@ -2,7 +2,7 @@
 
 An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**. Explore 26 political regions and 175 settlements, see who governed each state and follow the evidence behind its borders.
 
-**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.9
+**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.10
 
 ## Start with Milan and Florence
 
@@ -31,7 +31,7 @@ The atlas covers one date. The main map of *Italy 1454 after the Peace of Lodi* 
 
 | Map symbol | Meaning |
 | --- | --- |
-| Solid line | A political border or shoreline. Solid styling applies regardless of historical certainty. |
+| Black line with a white centre | A political border or shoreline. Solid styling applies regardless of historical certainty. |
 | ★ | The selected governing seat. Some rulers travelled or held several territories. Innsbruck represents Tyrol even though it lies outside the partial outline shown. |
 | Uncoloured land | Areas outside the selectable states. These include independent Finale and Habsburg Pordenone. |
 
