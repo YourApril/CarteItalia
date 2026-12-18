@@ -309,7 +309,7 @@ select {
 #legend i {
   width: 16px;
   height: 16px;
-  border: 1.6px solid var(--state);
+  border: 1.6px solid color-mix(in srgb, var(--state) 70%, var(--ink));
   background: color-mix(in srgb, var(--state) 35%, transparent);
   border-radius: var(--control-radius);
   flex: none;
@@ -319,6 +319,10 @@ select {
 #legend input {
   width: 17px;
   height: 17px;
+  border-color: color-mix(in srgb, var(--state) 65%, var(--ink));
+}
+#legend input:checked {
+  background-color: color-mix(in srgb, var(--state) 65%, var(--ink));
 }
 #legend div:has(:not(:checked)[type="checkbox"]) button {
   opacity: 0.55;

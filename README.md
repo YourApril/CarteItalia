@@ -2,7 +2,7 @@
 
 An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**. Explore 26 political regions and 175 settlements, see who governed each state and follow the evidence behind its borders.
 
-**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.7
+**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.8
 
 ## Start with Milan and Florence
 
@@ -38,7 +38,7 @@ The atlas covers one date. The main map of *Italy 1454 after the Peace of Lodi* 
 
 Coastal strokes smooth out small bends at screen scale. Zoom in to see finer detail. The original geographic coordinates still determine which territory you select.
 
-The muted colours draw on heraldry, including Milan’s Visconti serpent and Florence’s red lily. They help distinguish neighbours and do not reproduce official flags.
+The political palette uses deep blue, burgundy, antique gold, forest green and ivory. Nearby shades distinguish neighbouring states.
 
 ### Where authority was divided
 

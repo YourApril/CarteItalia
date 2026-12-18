@@ -1,4 +1,4 @@
-import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.3.7";
+import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.3.8";
 
 const palettes = {
   "osm-terrain": {

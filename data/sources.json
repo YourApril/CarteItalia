@@ -209,7 +209,7 @@
     "symbology": {
       "solid": "Generalized land and lake shorelines, plus the Milan–Venice frontier along the documented Adda corridor in supported.geojson. The river course is modern and approximate.",
       "dotted": "Other political frontiers where precise alignments remain unverified.",
-      "colors": "Interpretive palette inspired by heraldic motifs. See README.md for the associations."
+      "colors": "Interpretive palette based on deep blue, burgundy, antique gold, forest green and ivory. Nearby shades distinguish bordering states."
     },
     "seats": "One representative governing centre per displayed region. Ferrara stands for the combined Este lands and Massa for the grouped Malaspina holdings. This simplifies divided authority and itinerant courts.",
     "terrain": {
