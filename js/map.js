@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.13";
-import { setupSearch } from "./search.js?v=1.3.13";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.13";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.15";
+import { setupSearch } from "./search.js?v=1.3.15";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.15";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -171,7 +171,7 @@ function basemap(map, atlas, coverage) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.3.13"));
+      ({ streets } = await import("./streets.js?v=1.3.15"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
@@ -286,7 +286,7 @@ function render([atlas, cities]) {
       for (const { marker, capital } of state.cities) {
         show(
           marker,
-          enabled && (capitalsOnly ? capital : all || map.getZoom() >= 8),
+          enabled && (capital || (!capitalsOnly && (all || map.getZoom() >= 8))),
         );
       }
     }
