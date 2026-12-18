@@ -45,6 +45,12 @@ def check(browser, width, height):
         relative = url.removeprefix(sys.argv[1])
         if relative.startswith(("css/", "js/", "data/")):
             assert relative.endswith("?v=" + release), relative
+    expect(find("#capitals")).to_be_checked()
+    expect(cities).to_have_count(26)
+    expect(find(".capital")).to_have_count(26)
+    find("summary").click()
+    find("#capitals").uncheck()
+    find("summary").click()
     expect(cities).to_have_count(0)
     expect(find("#status")).to_be_hidden()
     # Click a filled territory away from the controls, without using the legend.
