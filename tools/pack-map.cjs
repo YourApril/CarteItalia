@@ -1,30 +1,30 @@
 // Maintainer tool only. Run from the repository root after changing any GeoJSON file.
 const fs = require("node:fs");
 const { topology } = require("topojson-server");
-const { mergeArcs } = require("topojson-client");
+const { execFileSync } = require("node:child_process");
 
 const dir = "data/1454";
 const read = (name) =>
   JSON.parse(fs.readFileSync(`${dir}/${name}.geojson`, "utf8"));
-const features = read("territories").features;
+const { features, land } = JSON.parse(
+  execFileSync("python3", ["tools/political-water.py", dir], { maxBuffer: 4 * 1024 * 1024 }),
+);
 // Embed the profiles in both loading paths so opening a popup needs no fetch.
 const profiles = JSON.parse(fs.readFileSync(`${dir}/profiles.json`, "utf8"));
 for (const { properties } of features) {
+  if (!properties.region) continue;
   const profile = profiles[properties.region];
   if (!profile) throw Error(`Missing profile for ${properties.region}`);
   properties.profile = profile;
 }
-features.push({ type: "Feature", properties: {}, geometry: read("context") });
 const atlas = topology(
   {
     regions: { type: "FeatureCollection", features },
     supported: read("supported"),
+    land,
   },
   3300001,
 );
-const regions = atlas.objects.regions;
-// Dissolve political boundaries without duplicating any coastline coordinates.
-atlas.objects.land = mergeArcs(atlas, regions.geometries);
 const output = JSON.stringify(atlas) + "\n";
 const path = `${dir}/atlas.topojson`;
 if (process.argv.includes("--check")) {

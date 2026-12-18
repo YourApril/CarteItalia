@@ -13,6 +13,11 @@ def check(browser, width, height):
         page.add_init_script("window.OffscreenCanvas = undefined")
     assets = []
     page.on("request", lambda request: assets.append(request.url))
+    page.add_init_script("""
+        document.addEventListener("DOMContentLoaded", () => {
+            L.Map.addInitHook(function () { window.testMap = this; });
+        });
+    """)
     page.goto(sys.argv[1])
     find = page.locator
 
@@ -69,12 +74,24 @@ def check(browser, width, height):
     find("#reset").click()
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     assert find(".leaflet-relief-pane img").evaluate("img => img.naturalWidth > 0")
-    expect(find(".approximate").first).to_have_attribute("stroke-dasharray", "0.4 5.6")
-    assert find(".confident").first.get_attribute("stroke-dasharray") is None
-    # Only decorative coastal strokes receive curves, never political lines.
-    expect(find(".shoreline")).not_to_have_count(0)
+    borders = find(".state-border")
+    expect(borders).not_to_have_count(0)
+    assert borders.evaluate_all("paths => paths.every(p => !p.hasAttribute('stroke-dasharray'))")
+    assert page.evaluate("""() => {
+        const casing = document.querySelector(".leaflet-edge-casing-pane");
+        const core = document.querySelector(".leaflet-edges-pane");
+        const strokes = (pane, color, weight) => [...pane.querySelectorAll(".state-border")]
+            .filter(path => path.getAttribute("stroke") === color &&
+                            path.getAttribute("stroke-width") === weight)
+            .map(path => path.getAttribute("d")).sort();
+        const black = strokes(casing, "#000000", "3");
+        const white = strokes(core, "#ffffff", "1");
+        return black.length > 0 && JSON.stringify(black) === JSON.stringify(white) &&
+            black.length + white.length === document.querySelectorAll(".state-border").length &&
+            Number(core.style.zIndex) > Number(casing.style.zIndex);
+    }""")
     assert find(".shoreline").evaluate_all("paths => paths.some(p => p.getAttribute('d').includes('Q'))")
-    assert find(".approximate, .confident:not(.shoreline)").evaluate_all(
+    assert find(".state-border:not(.shoreline)").evaluate_all(
         "paths => paths.every(p => !p.getAttribute('d').includes('Q'))")
     initial = find("#level").inner_text()
     panel(True)
@@ -86,7 +103,7 @@ def check(browser, width, height):
     find("#hide-states").click()
     expect(regions).to_have_count(0)
     expect(find(".coast")).to_have_count(1)
-    expect(find(".approximate")).to_have_count(0)
+    expect(borders).to_have_count(0)
     for label in ["Duchy of Milan", "Republic of Florence"]:
         page.get_by_label("Show " + label, exact=True).check()
     find("#sort").select_option("region")
@@ -97,6 +114,9 @@ def check(browser, width, height):
     expect(regions).to_have_count(0)
     expect(find(".capital")).to_have_count(2)
     expect(find(".capital[title=Florence]")).to_have_count(1)
+    square = find(".capital[title=Florence] span")
+    expect(square).to_have_css("width", "12px")
+    expect(square).to_have_css("height", "12px")
     find(".capital[title=Florence]").click()
     expect(find(".profile-ruler")).to_have_text("Cosimo de’ Medici")
     expect(find(".profile-summary")).to_contain_text("Signoria")
@@ -199,24 +219,63 @@ def check(browser, width, height):
     # Exercise optional network layers deterministically, including provider failure.
     tiles = "https://tiles.openfreemap.org/**"
 
+    # A synthetic tile with a road at y=256 and a river at y=128.
+    tile = bytes.fromhex("1a210a0e7472616e73706f72746174696f6e120d1802220909800480200a80380078021a1b0a087761746572776179120d1802220909800480100a8038007802")
+
     def tile_response(route):
         if route.request.url.endswith("/planet"):
             route.fulfill(json={"tiles": ["https://tiles.openfreemap.org/{z}/{x}/{y}.pbf"]})
         else:
-            route.fulfill(body=b"", content_type="application/x-protobuf")
+            route.fulfill(body=tile, content_type="application/x-protobuf")
 
     page.route(tiles, tile_response)
     find("summary").click()
-    for style in ["dark", "light"]:
+    for style in ["dark", "light", "osm-terrain"]:
         find("#basemap").select_option(style)
-        expect(find("canvas.leaflet-tile-loaded").first).to_be_attached()
+        canvas = find("canvas.leaflet-tile-loaded").first
+        expect(canvas).to_be_attached()
+        road, river = canvas.evaluate("""canvas => {
+            const ctx = canvas.getContext("2d");
+            const pixel = y => ctx.getImageData(256, y, 1, 1).data.join();
+            return [pixel(256) !== pixel(384), pixel(128) !== pixel(384)];
+        }""")
+        assert road == (style != "osm-terrain") and river, style
         expect(find(".leaflet-control-attribution")).to_contain_text("OpenStreetMap")
         expect(regions).to_have_count(26)
     page.unroute(tiles)
     page.route(tiles, lambda route: route.abort())
-    find("#basemap").select_option("dark")
+    find("#basemap").select_option("light")
     expect(find("#basemap")).to_have_value("terrain")
     expect(find("#base-message")).to_be_visible()
+    imagery = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/**"
+    tile_image = page.screenshot(clip={"x": 0, "y": 0, "width": 1, "height": 1})
+    page.route(imagery, lambda route: route.fulfill(body=tile_image, content_type="image/png"))
+    find("#basemap").select_option("satellite")
+    expect(find(".leaflet-satellite-pane img.leaflet-tile-loaded").first).to_be_attached()
+    expect(find(".leaflet-control-attribution")).to_contain_text("Esri")
+    expect(regions).to_have_count(26)
+    find("#basemap").select_option("plain")
+    expect(find(".leaflet-satellite-pane img")).to_have_count(0)
+    page.unroute(imagery)
+    page.route(imagery, lambda route: route.abort())
+    find("#basemap").select_option("satellite")
+    find("#plus").click()  # Request fresh tiles beyond the browser image cache.
+    expect(find("#basemap")).to_have_value("terrain")
+    # At minimum zoom, a long pan must stop inside the regional extent.
+    if width >= 650:
+        page.set_viewport_size({"width": 2400, "height": 1000})
+        page.wait_for_function("Number(document.querySelector('#zoom').min) > 4")
+    for dx, dy in [(15000, -15000), (-15000, 15000)]:
+        result = page.evaluate("""([dx, dy]) => {
+            const map = window.testMap;
+            map.setZoom(map.getMinZoom(), { animate: false });
+            map.panBy([dx, dy], { animate: false });
+            const bounds = map.getBounds();
+            return [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()];
+        }""", [dx, dy])
+        west, south, east, north = result
+        # Leaflet rounds projected bounds to the nearest pixel.
+        assert -32.1 <= west < east <= 62.1 and 17.9 <= south < north <= 72.1, result
     assert not errors, errors
     print(f"Passed at {width} x {height}")
     page.close()

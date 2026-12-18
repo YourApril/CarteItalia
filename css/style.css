@@ -309,7 +309,7 @@ select {
 #legend i {
   width: 16px;
   height: 16px;
-  border: 1.6px solid var(--state);
+  border: 1.6px solid color-mix(in srgb, var(--state) 70%, var(--ink));
   background: color-mix(in srgb, var(--state) 35%, transparent);
   border-radius: var(--control-radius);
   flex: none;
@@ -319,6 +319,10 @@ select {
 #legend input {
   width: 17px;
   height: 17px;
+  border-color: color-mix(in srgb, var(--state) 65%, var(--ink));
+}
+#legend input:checked {
+  background-color: color-mix(in srgb, var(--state) 65%, var(--ink));
 }
 #legend div:has(:not(:checked)[type="checkbox"]) button {
   opacity: 0.55;
@@ -406,11 +410,9 @@ summary::-webkit-details-marker {
   content: "";
   display: inline-block;
   width: 20px;
-  border-top: 2px solid;
+  height: 3px;
+  background: linear-gradient(#000 1px, #fff 1px 2px, #000 2px);
   margin: 0 6px 3px 0;
-}
-.key span:last-child:before {
-  border-top-style: dotted;
 }
 #status {
   bottom: 100px;
@@ -513,12 +515,14 @@ summary::-webkit-details-marker {
   pointer-events: none;
 }
 .capital {
-  font: 22px/22px system-ui;
-  text-align: center;
-  text-shadow:
-    0 0 2px #111,
-    0 1px 3px #000;
-  -webkit-text-stroke: 0.6px #201c17;
+  display: grid;
+  place-items: center;
+}
+.capital span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #fff7df;
+  box-shadow: 0 0 0 1px #15191f;
 }
 @media (max-width: 1080px) {
   .key {
@@ -591,9 +595,9 @@ summary::-webkit-details-marker {
 .leaflet-territories-pane .selected {
   filter: brightness(1.35) saturate(1.2);
 }
-.capital.selected,
-.capital:hover {
-  text-shadow: 0 0 7px white;
+.capital.selected span,
+.capital:hover span {
+  box-shadow: 0 0 0 1px #15191f, 0 0 6px #fff7df;
 }
 input:disabled,
 label:has(input:disabled) {

@@ -2,7 +2,7 @@
 
 An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**. Explore 26 political regions and 175 settlements, see who governed each state and follow the evidence behind its borders.
 
-**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.5
+**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.12
 
 ## Start with Milan and Florence
 
@@ -16,14 +16,16 @@ An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**.
 | --- | --- |
 | Find a place | Search **States** for part of a city or state name. Selecting a result reveals the state even if you previously hid it. |
 | Browse the list | Sort by **Name A–Z** or **State type**. The Republic of Venice appears under V. Select a name to focus the map or use its checkbox to change visibility. |
-| See who governed | Click a territory, star or city marker to open its profile at the top of **States**. Each profile gives the office, ruler or governing body, governing seat and a historical source. Major cities and seats also link to Wikipedia. |
+| See who governed | Click a territory, capital square or city marker to open its profile at the top of **States**. Each profile gives the office, ruler or governing body, governing seat and a historical source. Major cities and seats also link to Wikipedia. |
 | Control city labels | In **Territories**, cities appear at zoom 8. Under **Layers**, choose **Show only capital cities** or **Show all city names** to override automatic labels. Both respect hidden states. |
-| See the landscape | Adjust **Territory opacity** in **Layers**. Choose terrain relief, coastlines only or a light or dark OpenStreetMap layer without labels. |
+| See the landscape | Adjust **Territory opacity** in **Layers**. Choose **OpenStreetMap · terrain without roads** for water and land cover. Shaded relief, coastlines only, label-free satellite imagery, and two label-free street styles are also available. |
 | Move around | Drag to pan. Pinch, scroll or use the zoom slider and buttons. **Reset view** restores the starting extent for the current mode and keeps your filters. |
 
 Scroll inside the profile for longer notes. Use **×** to dismiss it, or collapse the sidebar to keep your selection while viewing the map.
 
-Terrain and coastlines load from the site itself. The optional street maps fetch modern roads and buildings from OpenFreeMap. If those tiles fail, the atlas returns to terrain.
+The OpenStreetMap terrain style draws water, waterways and land cover from OpenFreeMap vector tiles. It omits transportation, buildings and labels. The default shaded relief and coastline layers load from the site itself. The satellite layer uses Esri World Imagery and loads only when selected. If either provider’s tiles fail, the atlas returns to shaded relief.
+
+The map opens over Italy. You can pan across Europe, North Africa and western Asia, roughly 18°–72° N and 32° W–62° E. OpenStreetMap and satellite imagery cover this wider view. The local shaded relief and coastlines cover Italy and parts of the surrounding region.
 
 ## Read the historical evidence
 
@@ -31,14 +33,13 @@ The atlas covers one date. The main map of *Italy 1454 after the Peace of Lodi* 
 
 | Map symbol | Meaning |
 | --- | --- |
-| Solid line | A physical shoreline or the documented Milan–Venice frontier along part of the Adda near Cassano. Modern river courses and coastlines can differ from their fifteenth-century positions. |
-| Dotted line | An estimated political frontier. Town records can establish who held two neighbouring towns while leaving the route between them uncertain. |
-| ★ | The selected governing seat. Some rulers travelled or held several territories. Innsbruck represents Tyrol even though it lies outside the partial outline shown. |
+| Black line with a white centre | A political border or shoreline. Solid styling applies regardless of historical certainty. |
+| ■ | The selected governing seat. Some rulers travelled or held several territories. Innsbruck represents Tyrol even though it lies outside the partial outline shown. |
 | Uncoloured land | Areas outside the selectable states. These include independent Finale and Habsburg Pordenone. |
 
-Coastal strokes smooth out small bends at screen scale. Zoom in to see finer detail. The original geographic coordinates still determine which territory you select.
+Coastal strokes smooth small bends at screen scale. The Venetian Lagoon is shown as a continuous political area with a generalized edge along its seaward barrier. Inland lakes wholly enclosed by one state are included in its selectable area. Lesina and Varano in Naples are treated similarly across their narrow sea inlets. Water remains visible on the basemaps. The source GeoJSON retains the physical shores and lake outlines. Town records can establish who held neighbouring settlements while leaving the route between them uncertain. The source register records those limits.
 
-The colours draw on heraldry, including Milan’s Visconti serpent and Florence’s red lily. They help distinguish neighbours and do not reproduce official flags.
+The political palette uses deep blue, burgundy, antique gold, forest green and ivory. Nearby shades distinguish neighbouring states.
 
 ### Where authority was divided
 
@@ -76,7 +77,7 @@ The original v0.4.0 map had overlapping polygons, displaced islands and offshore
 
 1. Record evidence and uncertainties in [data/sources.json](data/sources.json). Keep each governing seat linked to a settlement in its state.
 2. For mainland changes, edit each shared line once. Join endpoints at common junctions or extend them into water. Review the assignment points in [the rebuild tool](tools/rebuild-1454.py) for new enclaves. Run `python3 tools/rebuild-1454.py` with Shapely 2.1+ and GEOS 3.12+. This regenerates territorial and surrounding polygons while retaining physical shores and offshore holdings.
-3. After changing profiles or geographic data, regenerate both browser files with Node.js.
+3. After changing profiles or geographic data, regenerate both browser files with Node.js and the Shapely and GEOS versions above. The packer uses [lagoon-areas.geojson](data/1454/lagoon-areas.geojson) and encloses eligible lakes in the political coverage.
 
 ```sh
 npm install --prefix .local-gis --no-save --ignore-scripts topojson-server@3.0.1 topojson-client@3.1.0
@@ -110,5 +111,6 @@ Keep geographic attribution visible and retain the notices for redistributed cod
 - **Shorelines and rivers** come from [GSHHG 2.3.6](https://www.soest.hawaii.edu/pwessel/gshhg/) by Paul Wessel and Walter H. F. Smith, via basemap-data-hires 2.0.0. Modified GIS layers and their packed equivalents are provided under [LGPL-3.0-or-later](vendor/gshhg/COPYING.LESSER). See the [GPL terms](vendor/gshhg/COPYING) and the editable GeoJSON above.
 - **Settlement corrections** use [GeoNames](https://www.geonames.org/) via all-the-cities 3.1.0 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Terrain** derives from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). See the [terrain provider credits](data/terrain.txt).
-- **Optional street maps** use [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+- **OpenStreetMap basemaps** use [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+- **Satellite imagery** uses Esri World Imagery with provider credits on the map. See the [World Imagery service](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer).
 - **Bundled software** includes [Leaflet 1.9.4](vendor/leaflet/LICENSE), [TopoJSON client 3.1.0](vendor/topojson/LICENSE) and the [vector tile decoder](vendor/vector/LICENSES.txt).

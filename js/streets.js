@@ -1,6 +1,12 @@
-import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.3.5";
+import { VectorTile, Pbf } from "../vendor/vector/decoder.js?v=1.3.12";
 
 const palettes = {
+  "osm-terrain": {
+    land: "#30352c",
+    water: "#17272d",
+    green: "#3d513d",
+    fields: "#494933",
+  },
   dark: {
     land: "#282828",
     water: "#111",
@@ -19,20 +25,21 @@ const palettes = {
   },
 };
 
+const naturalLayers = ["landuse", "landcover", "water", "waterway"];
+const streetLayers = [...naturalLayers, "building", "transportation"];
+const terrainLandUses = new Set([
+  "allotments", "farmland", "forest", "grass", "meadow", "orchard", "vineyard",
+]);
+
 // Only draw geographic features. Ignore names, symbols and modern political lines.
-function draw(canvas, bytes, colors) {
+function draw(canvas, bytes, style) {
+  const colors = palettes[style];
+  const terrain = style === "osm-terrain";
   const { layers } = new VectorTile(new Pbf(new Uint8Array(bytes)));
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = colors.land;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  for (const name of [
-    "landuse",
-    "landcover",
-    "water",
-    "waterway",
-    "building",
-    "transportation",
-  ]) {
+  for (const name of terrain ? naturalLayers : streetLayers) {
     const layer = layers[name];
     if (!layer) continue;
     for (let i = 0; i < layer.length; i++) {
@@ -40,6 +47,7 @@ function draw(canvas, bytes, colors) {
       if (feature.type !== 2 && feature.type !== 3) continue;
       const kind = feature.properties.class;
       if (kind === "ferry") continue;
+      if (terrain && name === "landuse" && !terrainLandUses.has(kind)) continue;
       const color =
         name === "transportation"
           ? colors.road
@@ -48,7 +56,7 @@ function draw(canvas, bytes, colors) {
             : name === "building"
               ? colors.building
               : name === "landuse"
-                ? colors.urban
+                ? terrain ? colors.fields : colors.urban
                 : colors.green;
       const scale = canvas.width / feature.extent;
       ctx.beginPath();
@@ -73,7 +81,7 @@ function draw(canvas, bytes, colors) {
   }
 }
 
-export function streets(style) {
+export function streets(style, bounds) {
   // OpenFreeMap rotates the tile path when new planet data is released.
   const template = fetch("https://tiles.openfreemap.org/planet").then(
     async (response) => {
@@ -83,6 +91,7 @@ export function streets(style) {
   );
   const layer = L.gridLayer({
     pane: "streets",
+    bounds,
     maxNativeZoom: 14,
     keepBuffer: 4,
     updateWhenIdle: false,
@@ -140,7 +149,7 @@ export function streets(style) {
         if (!requests.has(id)) return;
         if (worker) worker.postMessage({ id, bytes, style }, [bytes]);
         else {
-          draw(tile, bytes, palettes[style]);
+          draw(tile, bytes, style);
           requests.delete(id);
           done(null, tile);
         }
@@ -157,7 +166,7 @@ export function streets(style) {
 if (typeof window === "undefined") {
   const canvas = new OffscreenCanvas(512, 512);
   self.onmessage = ({ data: { id, bytes, style } }) => {
-    draw(canvas, bytes, palettes[style]);
+    draw(canvas, bytes, style);
     const bitmap = canvas.transferToImageBitmap();
     self.postMessage({ id, bitmap }, [bitmap]);
   };
