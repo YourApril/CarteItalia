@@ -29,49 +29,83 @@ export function coastlinePath(parts) {
   return path.join(" ") || "M0 0";
 }
 
-export function borderBuilder(atlas, renderer) {
-  const { regions, supported } = atlas.objects;
-  const owners = new Map();
-  for (const geometry of regions.geometries) {
+// Count context land too, so borders against uncoloured territory stay inland.
+function shorelineArcs(atlas) {
+  const uses = new Map();
+  for (const geometry of atlas.objects.regions.geometries) {
     for (const arc of geometry.arcs.flat(2)) {
       const id = index(arc);
-      if (!owners.has(id)) owners.set(id, []);
-      owners.get(id).push(geometry);
+      uses.set(id, (uses.get(id) || 0) + 1);
     }
   }
-  const confident = new Set(supported.arcs.map(index));
+  return new Set([...uses].filter(([, count]) => count === 1).map(([id]) => id));
+}
+
+// Generalize arcs in the lagoon and delta in geographic space so fine
+// shoreline zigzags do not reappear at close zoom. All display layers use
+// these same arcs. Keep inland edges, junctions and small islands intact.
+export function generalizeVenetianCoast(atlas) {
+  const { scale, translate } = atlas.transform;
+  for (const id of shorelineArcs(atlas)) {
+    const arc = atlas.arcs[id];
+    let x = 0, y = 0;
+    const points = arc.map(([dx, dy]) => {
+      x += dx;
+      y += dy;
+      return L.point(x, y);
+    });
+    const isLocal = (point) => {
+      const lon = point.x * scale[0] + translate[0];
+      const lat = point.y * scale[1] + translate[1];
+      return lon >= 12 && lon <= 13.2 && lat >= 44.7 && lat <= 45.75;
+    };
+    if (points.length < 5) continue;
+
+    // The two quantization axes have similar ground distances at 45° N.
+    // 220 metres corresponds to roughly 265 grid units in this dataset.
+    const simplified = [];
+    for (let start = 0; start < points.length;) {
+      let end = start + 1;
+      if (isLocal(points[start])) {
+        while (end < points.length && isLocal(points[end])) end++;
+      }
+      simplified.push(...L.LineUtil.simplify(points.slice(start, end), 0.002 / scale[1]));
+      start = end;
+    }
+    if (simplified.length === points.length) continue;
+    if (points[0].equals(points.at(-1)) && simplified.length < 4) continue;
+    let previous = L.point(0, 0);
+    atlas.arcs[id] = simplified.map((point) => {
+      const delta = [point.x - previous.x, point.y - previous.y];
+      previous = point;
+      return delta;
+    });
+  }
+}
+
+export function borderBuilder(atlas, renderer) {
+  const shores = shorelineArcs(atlas);
   return (geometry) => {
     const group = L.layerGroup();
-    const lines = [[], [], [], []];
+    const inland = [];
+    const coast = [];
     for (const arc of geometry.arcs.flat(2)) {
-      const id = index(arc);
-      const sides = owners.get(id);
-      // Stagger the two colours on shared, uncertain fronts.
-      if (sides.length === 1) lines[3].push([arc]);
-      else if (confident.has(id)) lines[0].push([arc]);
-      else lines[1 + sides.indexOf(geometry)].push([arc]);
+      (shores.has(index(arc)) ? coast : inland).push([arc]);
     }
-    lines.forEach((arcs, i) => {
-      if (!arcs.length) return;
-      const shoreline = i === 3;
-      const dotted = i === 1 || i === 2;
-      const feature = topojson.feature(atlas, {
-        type: "MultiLineString",
-        arcs,
-      });
+    for (const [arcs, shoreline] of [[inland, false], [coast, true]]) {
+      if (!arcs.length) continue;
+      const feature = topojson.feature(atlas, { type: "MultiLineString", arcs });
       L.geoJSON(feature, {
         pane: "edges",
         renderer,
         interactive: false,
         shoreline,
-        smoothFactor: shoreline ? 1.5 : 0,
-        className: shoreline ? "confident shoreline" : dotted ? "approximate" : "confident",
-        color: geometry.properties.color,
-        weight: dotted ? 1.8 : 1.5,
-        dashArray: dotted ? "0.4 5.6" : null,
-        dashOffset: i === 2 ? "3" : "0",
+        smoothFactor: shoreline ? 2.5 : 0,
+        className: shoreline ? "state-border shoreline" : "state-border",
+        color: shoreline ? geometry.properties.color : "#b5a58b",
+        weight: shoreline ? 1.45 : 1.25,
       }).addTo(group);
-    });
+    }
     return group;
   };
 }

@@ -413,9 +413,6 @@ summary::-webkit-details-marker {
   border-top: 2px solid;
   margin: 0 6px 3px 0;
 }
-.key span:last-child:before {
-  border-top-style: dotted;
-}
 #status {
   bottom: 100px;
   left: 20px;

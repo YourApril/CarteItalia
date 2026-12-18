@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.8";
-import { setupSearch } from "./search.js?v=1.3.8";
-import { borderBuilder, coastlinePath } from "./borders.js?v=1.3.8";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.3.9";
+import { setupSearch } from "./search.js?v=1.3.9";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.3.9";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -104,7 +104,7 @@ function basemap(map, atlas) {
   map.attributionControl.setPrefix(false);
   L.geoJSON(topojson.feature(atlas, atlas.objects.land), {
     interactive: false,
-    smoothFactor: 0.85,
+    smoothFactor: 1.4,
     className: "coast",
     renderer: renderer("overlayPane"),
     color: "#727272",
@@ -153,7 +153,7 @@ function basemap(map, atlas) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.3.8"));
+      ({ streets } = await import("./streets.js?v=1.3.9"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
@@ -207,6 +207,7 @@ function render([atlas, cities]) {
           [47.7, 19.1],
         ];
   }
+  generalizeVenetianCoast(atlas);
   basemap(map, atlas);
   const borders = borderBuilder(atlas, renderer("edges"));
   const fills = renderer("territories");

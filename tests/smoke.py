@@ -69,12 +69,11 @@ def check(browser, width, height):
     find("#reset").click()
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
     assert find(".leaflet-relief-pane img").evaluate("img => img.naturalWidth > 0")
-    expect(find(".approximate").first).to_have_attribute("stroke-dasharray", "0.4 5.6")
-    assert find(".confident").first.get_attribute("stroke-dasharray") is None
-    # Only decorative coastal strokes receive curves, never political lines.
-    expect(find(".shoreline")).not_to_have_count(0)
+    borders = find(".state-border")
+    expect(borders).not_to_have_count(0)
+    assert borders.evaluate_all("paths => paths.every(p => !p.hasAttribute('stroke-dasharray'))")
     assert find(".shoreline").evaluate_all("paths => paths.some(p => p.getAttribute('d').includes('Q'))")
-    assert find(".approximate, .confident:not(.shoreline)").evaluate_all(
+    assert find(".state-border:not(.shoreline)").evaluate_all(
         "paths => paths.every(p => !p.getAttribute('d').includes('Q'))")
     initial = find("#level").inner_text()
     panel(True)
@@ -86,7 +85,7 @@ def check(browser, width, height):
     find("#hide-states").click()
     expect(regions).to_have_count(0)
     expect(find(".coast")).to_have_count(1)
-    expect(find(".approximate")).to_have_count(0)
+    expect(borders).to_have_count(0)
     for label in ["Duchy of Milan", "Republic of Florence"]:
         page.get_by_label("Show " + label, exact=True).check()
     find("#sort").select_option("region")

@@ -207,8 +207,7 @@
       "use": "17 offshore markers corrected with GeoNames, plus two governing seats added in v0.8.0. The geonames property gives the record ID. State membership normally follows containment. Innsbruck is outside the partial Tyrol outline."
     },
     "symbology": {
-      "solid": "Generalized land and lake shorelines, plus the Milan–Venice frontier along the documented Adda corridor in supported.geojson. The river course is modern and approximate.",
-      "dotted": "Other political frontiers where precise alignments remain unverified.",
+      "solid": "All political borders and shorelines use solid lines regardless of historical certainty. The Adda corridor in supported.geojson remains documented using an approximate modern river course.",
       "colors": "Interpretive palette based on deep blue, burgundy, antique gold, forest green and ivory. Nearby shades distinguish bordering states."
     },
     "seats": "One representative governing centre per displayed region. Ferrara stands for the combined Este lands and Massa for the grouped Malaspina holdings. This simplifies divided authority and itinerant courts.",

@@ -2,7 +2,7 @@
 
 An interactive historical atlas of Italy at the **Peace of Lodi, 9 April 1454**. Explore 26 political regions and 175 settlements, see who governed each state and follow the evidence behind its borders.
 
-**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.8
+**[Open the atlas](https://yourapril.github.io/CarteItalia/)** · [Historical sources](data/sources.json) · [State profiles](data/1454/profiles.json) · v1.3.9
 
 ## Start with Milan and Florence
 
@@ -31,12 +31,11 @@ The atlas covers one date. The main map of *Italy 1454 after the Peace of Lodi* 
 
 | Map symbol | Meaning |
 | --- | --- |
-| Solid line | A physical shoreline or the documented Milan–Venice frontier along part of the Adda near Cassano. Modern river courses and coastlines can differ from their fifteenth-century positions. |
-| Dotted line | An estimated political frontier. Town records can establish who held two neighbouring towns while leaving the route between them uncertain. |
+| Solid line | A political border or shoreline. Solid styling applies regardless of historical certainty. |
 | ★ | The selected governing seat. Some rulers travelled or held several territories. Innsbruck represents Tyrol even though it lies outside the partial outline shown. |
 | Uncoloured land | Areas outside the selectable states. These include independent Finale and Habsburg Pordenone. |
 
-Coastal strokes smooth out small bends at screen scale. Zoom in to see finer detail. The original geographic coordinates still determine which territory you select.
+Coastal strokes smooth small bends at screen scale. The rendered Venice lagoon and Po delta shorelines also use a geographic simplification of roughly 220 metres. The source GeoJSON retains its original detail. Town records can establish who held neighbouring settlements while leaving the route between them uncertain. The source register records those limits.
 
 The political palette uses deep blue, burgundy, antique gold, forest green and ivory. Nearby shades distinguish neighbouring states.
 
