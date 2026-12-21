@@ -124,3 +124,21 @@ for coords in [(10.67, 45.65), (12.44, 45.30)]:  # Shared Garda and open Adriati
 for coords in [(14.795, 41.13), (13.66, 41.45)]:  # Benevento and Pontecorvo
     point = shapely.Point(coords)
     assert political["Papal States"].contains(point) and not political["Naples"].covers(point)
+
+# Validate the partial 1402 reconstruction and its key political distinctions.
+early_features = json.loads((path.parents[1] / "1402/territories.geojson").read_text())["features"]
+early = {f["properties"]["name"]: shape(f["geometry"]) for f in early_features}
+assert all(shapely.is_valid(list(early.values())))
+assert shapely.coverage_is_valid(list(early.values()), gap_width=0.00001)
+for region, coords in [
+    ("Duchy of Milan and Visconti holdings", (11.34, 44.50)),  # Bologna
+    ("Duchy of Milan and Visconti holdings", (10.40, 43.72)),  # Pisa
+    ("Duchy of Milan and Visconti holdings", (11.33, 43.32)),  # Siena
+    ("Republic of Venice", (12.16, 45.67)),  # Treviso
+    ("Lordship of Padua", (11.88, 45.41)),
+    ("Lordship of Lucca", (10.50, 43.84)),
+    ("Republic of Florence", (11.25, 43.77)),
+    ("Kingdom of Naples", (14.25, 40.85)),
+    ("Kingdom of Sicily", (13.35, 38.12)),  # Palermo
+]:
+    assert early[region].covers(shapely.Point(coords)), (region, coords)

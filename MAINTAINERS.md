@@ -2,7 +2,7 @@
 
 ## Read the historical evidence
 
-The political reconstruction depicts 1454. The 1402 and 1527 tabs show sourced events and their approximate locations. Event names, dates, coordinates and links are in the timeline dataset. [Timeline data](data/timeline.json)
+The 1454 tab contains the main political reconstruction. The 1402 tab shows seven selected jurisdictions as well as events. Its borders are approximate and use the supplied French-labelled map as a guide. The 1527 tab shows sourced events. Event names, dates, coordinates and links are in the timeline dataset. [Timeline data](data/timeline.json)
 
 The main map of *Italy 1454 after the Peace of Lodi* (Plate 68) guides the reconstruction alongside the [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg). Plate 68’s Church inset depicts about 1430, and its Florentine inset spans several centuries. Dated local histories help resolve which holdings belong in 1454.
 

@@ -1,4 +1,14 @@
 {
+  "1402": {
+    "date": "1402, after the June Battle of Casalecchio and before Gian Galeazzo Visconti’s death in September",
+    "territories": "data/1402/territories.geojson",
+    "primary": "French-labelled map of Italy in 1402 supplied by the project owner. The image is used for reference and is not redistributed.",
+    "limitations": [
+      "Seven selected jurisdictions drawn by hand from the supplied map’s regional relationships and checked against English historical sources. Edges use the atlas physical land mask as a geographic guide.",
+      "The map has no supplied legend. White areas are interpreted using the documented control of individual towns. The overlay distinguishes Padua and Lucca from Visconti-held towns and groups Milan with its separate holdings in Pisa, Siena and Bologna.",
+      "Uncoloured areas, including the Papal domains, Savoy, Istria and Sardinia, are outside this initial coverage. Neither the external outline nor local jurisdictional divisions are surveyed."
+    ]
+  },
   "1454": {
     "event": "After the Peace of Lodi",
     "primary": "Italy after the Peace of Lodi, plate 68 (historical atlas)",

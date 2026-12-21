@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Carte Italia · 1454 · v1.4.0</title>
+    <title>Carte Italia · 1454 · v1.4.1</title>
     <link rel="icon" href="data:," />
     <link
       rel="preload"
-      href="./data/1454/map.gz?v=1.4.0"
+      href="./data/1454/map.gz?v=1.4.1"
       as="fetch"
       crossorigin
     />
-    <link rel="preload" href="./data/relief.webp?v=1.4.0" as="image" fetchpriority="low" />
-    <link rel="modulepreload" href="./js/map.js?v=1.4.0" />
-    <link rel="modulepreload" href="./js/borders.js?v=1.4.0" />
-    <link rel="modulepreload" href="./js/controls.js?v=1.4.0" />
-    <link rel="modulepreload" href="./js/search.js?v=1.4.0" />
+    <link rel="preload" href="./data/relief.webp?v=1.4.1" as="image" fetchpriority="low" />
+    <link rel="modulepreload" href="./js/map.js?v=1.4.1" />
+    <link rel="modulepreload" href="./js/borders.js?v=1.4.1" />
+    <link rel="modulepreload" href="./js/controls.js?v=1.4.1" />
+    <link rel="modulepreload" href="./js/search.js?v=1.4.1" />
     <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="./css/style.css?v=1.4.0" />
+    <link rel="stylesheet" href="./css/style.css?v=1.4.1" />
   </head>
   <body>
     <main>
@@ -84,7 +84,7 @@
               </optgroup>
             </select>
             <small id="base-message" role="status" hidden></small>
-            <label><input id="no-labels" type="checkbox" />Hide all labels</label>
+            <label><input id="no-labels" type="checkbox" />Hide all labels and markers</label>
             <div class="political-settings">
               <label
                 ><input id="capitals" type="checkbox" />Show only capital
@@ -169,14 +169,14 @@
       <div id="legend"></div>
       <div id="events" hidden></div>
       <footer>
-        <span>Carte Italia · v1.4.0</span
-        ><a href="./data/sources.json?v=1.4.0" target="_blank" rel="noopener"
+        <span>Carte Italia · v1.4.1</span
+        ><a href="./data/sources.json?v=1.4.1" target="_blank" rel="noopener"
           >Sources</a
         >
       </footer>
     </aside>
     <script src="./vendor/leaflet/leaflet.js"></script>
     <script src="./vendor/topojson/topojson-client.min.js"></script>
-    <script type="module" src="./js/map.js?v=1.4.0"></script>
+    <script type="module" src="./js/map.js?v=1.4.1"></script>
   </body>
 </html>

@@ -654,8 +654,9 @@ label:has(input:disabled) {
   background: color-mix(in srgb, var(--accent) 15%, transparent);
   color: var(--accent);
 }
-.hide-labels .leaflet-tooltip-pane {
-  visibility: hidden;
+.hide-labels .leaflet-tooltip-pane,
+.hide-labels .leaflet-places-pane {
+  display: none;
 }
 .hide-labels .leaflet-tooltip-pane .citylabel,
 .hide-labels .leaflet-tooltip-pane .event-label {

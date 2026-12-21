@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.4.0";
-import { setupSearch } from "./search.js?v=1.4.0";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.4.0";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.4.1";
+import { setupSearch } from "./search.js?v=1.4.1";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.4.1";
 
 const year = 1454;
 const releaseQuery = new URL(import.meta.url).search;
@@ -171,7 +171,7 @@ function basemap(map, atlas, coverage) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.4.0"));
+      ({ streets } = await import("./streets.js?v=1.4.1"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
@@ -235,11 +235,11 @@ function render([atlas, cities]) {
   }
   map.on("moveend resize", arrange);
   let activeYear = year;
-  let eventLayer;
+  let snapshotLayer;
   let seatsOnly = false,
     selected;
   function bounds() {
-    if (eventLayer) return eventLayer.getBounds().pad(0.2);
+    if (snapshotLayer) return snapshotLayer.getBounds().pad(0.2);
     return seatsOnly
       ? [
           [38, 5.6],
@@ -252,7 +252,9 @@ function render([atlas, cities]) {
   }
   generalizeVenetianCoast(atlas);
   basemap(map, atlas, coverage);
-  const borders = borderBuilder(atlas, renderer("edge-casing"), renderer("edges"));
+  const casing = renderer("edge-casing");
+  const core = renderer("edges");
+  const borders = borderBuilder(atlas, casing, core);
   const fills = renderer("territories");
   function clearSelection() {
     selected?.getElement()?.classList.remove("selected");
@@ -406,23 +408,73 @@ function render([atlas, cities]) {
   settings.onchange = () => {
     $("map").classList.toggle("hide-labels", settings.checked);
     for (const state of states.values()) state.layer.closeTooltip();
+    arrange();
   };
   const yearButtons = [...document.querySelectorAll("[data-year]")];
   let timelineRequest;
+  let territories1402Request;
   let requestedYear = year;
+
+  function addSnapshotEntry(layer, title, subtitle, description, url, color) {
+    function open() {
+      clearSelection();
+      selected = layer;
+      layer.getElement()?.classList.add("selected");
+      showPanel();
+      $("profile").style.setProperty("--state", color);
+      const heading = document.createElement("strong");
+      heading.className = "profile-title";
+      heading.textContent = title;
+      const date = document.createElement("div");
+      date.className = "profile-office";
+      date.textContent = subtitle;
+      const summary = document.createElement("div");
+      summary.className = "profile-summary";
+      summary.textContent = description;
+      const source = document.createElement("a");
+      source.className = "profile-link";
+      source.href = url;
+      source.textContent = "Historical source";
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      $("profile-content").replaceChildren(heading, date, summary, source);
+      $("profile").hidden = false;
+      $("profile-content").scrollTop = 0;
+      $("info").textContent = title;
+    }
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = title;
+    button.onclick = open;
+    $("events").append(button);
+    return open;
+  }
 
   async function chooseYear(next) {
     requestedYear = next;
     let snapshot;
+    let territories;
     if (next !== year) {
       try {
         timelineRequest ??= fetch(`./data/timeline.json${releaseQuery}`).then(response => {
           if (!response.ok) throw Error("Timeline unavailable");
           return response.json();
         });
-        snapshot = (await timelineRequest)[next];
+        if (next === 1402) {
+          territories1402Request ??= fetch(`./data/1402/territories.geojson${releaseQuery}`)
+            .then(response => {
+              if (!response.ok) throw Error("1402 territories unavailable");
+              return response.json();
+            });
+        }
+        const [timeline, geometry] = await Promise.all([
+          timelineRequest, next === 1402 ? territories1402Request : undefined,
+        ]);
+        snapshot = timeline[next];
+        territories = geometry;
       } catch {
         timelineRequest = undefined;
+        territories1402Request = undefined;
         if (requestedYear === next) {
           status.textContent = "This historical view could not be loaded.";
           status.hidden = false;
@@ -435,20 +487,21 @@ function render([atlas, cities]) {
     if (next === activeYear) return;
     activeYear = next;
     clearSelection();
-    eventLayer?.remove();
-    eventLayer = undefined;
+    snapshotLayer?.remove();
+    snapshotLayer = undefined;
     document.body.classList.toggle("event-view", Boolean(snapshot));
     $("events").hidden = !snapshot;
     $("events").replaceChildren();
-    $("panel-title").textContent = snapshot ? "Events" : "States";
-    $("open").setAttribute("aria-label", snapshot ? "Open events" : "Open states");
-    $("open-panel-label").textContent = snapshot ? "Events" : "States";
+    const panelName = territories ? "States and events" : snapshot ? "Events" : "States";
+    $("panel-title").textContent = panelName;
+    $("open").setAttribute("aria-label", "Open " + panelName.toLowerCase());
+    $("open-panel-label").textContent = panelName;
     $("map-caption").textContent = snapshot ? `${snapshot.title} · ${next}` : "Peace of Lodi · 1454";
     for (const button of yearButtons)
       button.setAttribute("aria-pressed", Number(button.dataset.year) === next);
 
     if (snapshot) {
-      eventLayer = L.featureGroup().addTo(map);
+      snapshotLayer = L.featureGroup().addTo(map);
       for (const event of snapshot.events) {
         const marker = L.marker(event.position, {
           pane: "places",
@@ -461,42 +514,33 @@ function render([atlas, cities]) {
         }).bindTooltip(event.place, {
           permanent: true, direction: "right", offset: [12, 0],
           className: "citylabel event-label",
-        }).addTo(eventLayer);
-        const openEvent = () => {
-          clearSelection();
-          selected = marker;
-          marker.getElement()?.classList.add("selected");
-          showPanel();
-          $("profile").style.setProperty("--state", "#56d998");
-          const heading = document.createElement("strong");
-          heading.className = "profile-title";
-          heading.textContent = event.title;
-          const date = document.createElement("div");
-          date.className = "profile-office";
-          date.textContent = `${event.place} · ${event.date}`;
-          const summary = document.createElement("div");
-          summary.className = "profile-summary";
-          summary.textContent = event.summary;
-          const source = document.createElement("a");
-          source.className = "profile-link";
-          source.href = event.source;
-          source.textContent = "Historical source";
-          source.target = "_blank";
-          source.rel = "noopener noreferrer";
-          $("profile-content").replaceChildren(heading, date, summary, source);
-          $("profile").hidden = false;
-          $("profile-content").scrollTop = 0;
-          $("info").textContent = event.title;
-        };
+        }).addTo(snapshotLayer);
+        const openEvent = addSnapshotEntry(marker, event.title,
+          `${event.place} · ${event.date}`, event.summary, event.source, "#56d998");
         marker.on("click", openEvent);
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = event.title;
-        button.onclick = openEvent;
-        $("events").append(button);
+      }
+      if (territories) {
+        for (const feature of territories.features) {
+          const { name, ruler, color, summary, source } = feature.properties;
+          L.geoJSON(feature, {
+            renderer: casing, pane: "edge-casing", interactive: false,
+            color: "#000", weight: 3, fill: false,
+          }).addTo(snapshotLayer);
+          L.geoJSON(feature, {
+            renderer: core, pane: "edges", interactive: false,
+            color: "#fff", weight: 1, fill: false,
+          }).addTo(snapshotLayer);
+          const region = L.GeoJSON.geometryToLayer(feature, {
+            renderer: fills, pane: "territories", stroke: false, fillColor: color,
+            fillOpacity: Number($("opacity").value),
+          }).addTo(snapshotLayer);
+          region.on("click", addSnapshotEntry(region, name, ruler, summary, source, color));
+        }
       }
       const note = document.createElement("p");
-      note.textContent = "This year shows historical events. Political boundaries are available for 1454.";
+      note.textContent = territories
+        ? "Selected states in 1402. Borders are approximate. Uncoloured areas are outside this reconstruction."
+        : "This year shows historical events. Political boundaries are available for 1402 and 1454.";
       $("events").prepend(note);
     }
     refresh();
