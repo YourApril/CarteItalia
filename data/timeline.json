@@ -3,7 +3,10 @@
     "title": "Death of Gian Galeazzo Visconti",
     "events": [
       {
-        "position": [44.48, 11.28],
+        "position": [
+          44.48,
+          11.28
+        ],
         "place": "Casalecchio di Reno",
         "title": "Battle of Casalecchio",
         "date": "26 June 1402",
@@ -11,7 +14,10 @@
         "source": "https://en.wikipedia.org/wiki/Battle_of_Casalecchio"
       },
       {
-        "position": [45.36, 9.32],
+        "position": [
+          45.36,
+          9.32
+        ],
         "place": "Melegnano",
         "title": "Death of Gian Galeazzo Visconti",
         "date": "3 September 1402",
@@ -20,32 +26,41 @@
       }
     ]
   },
-  "1527": {
-    "title": "Sack of Rome",
+  "1529": {
+    "title": "Peace of Cambrai",
     "events": [
       {
-        "position": [41.9, 12.48],
-        "place": "Rome",
-        "title": "Sack of Rome",
-        "date": "6 May 1527",
-        "summary": "Imperial troops stormed and looted Rome during the War of the League of Cognac. Pope Clement VII took refuge in Castel Sant’Angelo.",
-        "source": "https://en.wikipedia.org/wiki/Sack_of_Rome_(1527)"
+        "position": [
+          50.176,
+          3.235
+        ],
+        "place": "Cambrai",
+        "title": "Peace of Cambrai",
+        "date": "August 1529",
+        "summary": "Louise of Savoy and Margaret of Austria negotiated peace between Francis I and Charles V. France renounced its claims in Italy, ending its part in the War of the League of Cognac.",
+        "source": "https://www.britannica.com/event/Treaty-of-Cambrai"
       },
       {
-        "position": [43.77, 11.25],
+        "position": [
+          41.385,
+          2.17
+        ],
+        "place": "Barcelona",
+        "title": "Treaty of Barcelona",
+        "date": "June 1529",
+        "summary": "Clement VII and Charles V reached their agreement at Barcelona. Charles undertook to restore the Medici in Florence. Clement renewed Charles’s investiture in Naples.",
+        "source": "https://en.wikipedia.org/wiki/Treaty_of_Barcelona_(1529)"
+      },
+      {
+        "position": [
+          43.77,
+          11.25
+        ],
         "place": "Florence",
-        "title": "The Florentine republic returns",
-        "date": "May 1527",
-        "summary": "Florentines expelled the Medici after the Sack of Rome and restored the republic.",
-        "source": "https://en.wikipedia.org/wiki/Republic_of_Florence"
-      },
-      {
-        "position": [45.19, 9.16],
-        "place": "Pavia",
-        "title": "Sack of Pavia",
-        "date": "October 1527",
-        "summary": "The army of the League of Cognac captured Pavia. Troops plundered the city after its surrender.",
-        "source": "https://en.wikipedia.org/wiki/Sack_of_Pavia_(1527)"
+        "title": "Siege of Florence",
+        "date": "October 1529",
+        "summary": "Imperial and papal forces laid siege to the Florentine republic. The city held out until August 1530.",
+        "source": "https://en.wikipedia.org/wiki/Siege_of_Florence_(1529%E2%80%931530)"
       }
     ]
   }

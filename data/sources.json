@@ -273,5 +273,49 @@
         "https://en.wikipedia.org/wiki/Duchy_of_Mirandola"
       ]
     }
+  },
+  "1529": {
+    "date": "1529, with political assignments interpreted around the Peace of Cambrai",
+    "territories": "data/1529/territories.geojson",
+    "primary": "User-supplied Italian-language map of territorial changes in the early Italian Wars. It spans several dates and is not redistributed.",
+    "historicalSources": [
+      {
+        "url": "https://www.britannica.com/event/Treaty-of-Cambrai",
+        "use": "Date and terms of the Peace of Cambrai."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Treaty_of_Barcelona_(1529)",
+        "use": "Papal agreement with Charles V and investiture of Naples."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Parma",
+        "use": "Papal control after the French withdrawal."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Piacenza",
+        "use": "Papal control from 1521."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Ravenna",
+        "use": "Venice restored Ravenna in 1529. The map depicts the post-transfer assignment."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Rovigo",
+        "use": "Venice obtained Rovigo and the Polesine in 1484."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Cremona",
+        "use": "Venetian rule ended in 1509."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Siege_of_Florence_(1529%E2%80%931530)",
+        "use": "The siege began in October, while Florence was still a republic."
+      }
+    ],
+    "limitations": [
+      "Twelve selected jurisdictions. Approximate outlines reuse earlier atlas sectors where a suitable 1529 outline was unavailable, with transfers in Emilia, Romagna and the lower Po interpreted separately.",
+      "The reference’s stripes and dates show successive holders and temporary occupations. This layer uses political assignments near the settlement rather than combining earlier expansion phases.",
+      "Uncoloured areas, including Savoy, Swiss holdings, and smaller fiefs, are outside this reconstruction. Transitions within 1529, exact local borders, disputed enclaves and overseas possessions are simplified."
+    ]
   }
 }

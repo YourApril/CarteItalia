@@ -142,3 +142,19 @@ for region, coords in [
     ("Kingdom of Sicily", (13.35, 38.12)),  # Palermo
 ]:
     assert early[region].covers(shapely.Point(coords)), (region, coords)
+
+# The Cambrai overlay separates acquisitions shown in different phases on the source map.
+late_features = json.loads((path.parents[1] / "1529/territories.geojson").read_text())["features"]
+late = {f["properties"]["name"]: shape(f["geometry"]) for f in late_features}
+assert all(shapely.is_valid(list(late.values())))
+assert shapely.coverage_is_valid(list(late.values()), gap_width=0.00001)
+for name, region, coords in [
+    ("Cremona", "Duchy of Milan", (10.02, 45.13)),
+    ("Rovigo", "Republic of Venice", (11.79, 45.07)),
+    ("Parma", "Papal States", (10.33, 44.80)),
+    ("Piacenza", "Papal States", (9.69, 45.05)),
+    ("Ravenna", "Papal States", (12.20, 44.416)),
+    ("Bologna", "Papal States", (11.34, 44.50)),
+    ("Florence", "Republic of Florence", (11.25, 43.77)),
+]:
+    assert late[region].covers(shapely.Point(coords)), name
