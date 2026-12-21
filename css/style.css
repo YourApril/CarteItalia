@@ -636,3 +636,54 @@ label:has(input:disabled) {
 }
 /* Pan already painted layers together instead of filtering a giant relief image. */
 .leaflet-map-pane { will-change: transform; }
+
+
+.brand small {
+  text-transform: uppercase;
+}
+.years {
+  display: flex;
+  width: fit-content;
+  margin-top: 8px;
+}
+.years button {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.years [aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+.hide-labels .leaflet-tooltip-pane {
+  visibility: hidden;
+}
+.hide-labels .leaflet-tooltip-pane .citylabel,
+.hide-labels .leaflet-tooltip-pane .event-label {
+  visibility: hidden !important;
+}
+.event-view header nav,
+.event-view .key,
+.event-view #panel .search,
+.event-view #panel .bulk,
+.event-view #legend,
+.event-view #count {
+  display: none;
+}
+#events {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 14px;
+}
+#events button {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+}
+
+.political-settings {
+  display: grid;
+  gap: 14px;
+}
+.event-view .political-settings {
+  display: none;
+}

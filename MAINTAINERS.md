@@ -2,7 +2,9 @@
 
 ## Read the historical evidence
 
-The atlas covers one date. The main map of *Italy 1454 after the Peace of Lodi* (Plate 68) guides the reconstruction alongside the [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg). Plate 68’s Church inset depicts about 1430, and its Florentine inset spans several centuries. Dated local histories help resolve which holdings belong in 1454.
+The political reconstruction depicts 1454. The 1402 and 1527 tabs show sourced events and their approximate locations. Event names, dates, coordinates and links are in the timeline dataset. [Timeline data](data/timeline.json)
+
+The main map of *Italy 1454 after the Peace of Lodi* (Plate 68) guides the reconstruction alongside the [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg). Plate 68’s Church inset depicts about 1430, and its Florentine inset spans several centuries. Dated local histories help resolve which holdings belong in 1454.
 
 | Map symbol | Meaning |
 | --- | --- |

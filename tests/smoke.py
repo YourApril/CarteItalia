@@ -1,4 +1,5 @@
 """Exercise the atlas at desktop and mobile sizes, with no third-party requests."""
+import re
 import sys
 from playwright.sync_api import sync_playwright, expect
 
@@ -264,6 +265,22 @@ def check(browser, width, height):
     find("#basemap").select_option("satellite")
     find("#plus").click()  # Request fresh tiles beyond the browser image cache.
     expect(find("#basemap")).to_have_value("terrain")
+    find("#no-labels").check()
+    expect(find(".citylabel:visible")).to_have_count(0)
+    for year, event in [("1402", "Battle of Casalecchio"), ("1527", "Sack of Rome")]:
+        panel(False)
+        find(f'[data-year="{year}"]').click()
+        expect(find(f'[data-year="{year}"]')).to_have_attribute("aria-pressed", "true")
+        expect(regions).to_have_count(0)
+        expect(find(".event-label:visible")).to_have_count(0)
+        panel(True)
+        find("#events").get_by_role("button", name=event, exact=True).click()
+        expect(find(".profile-title")).to_have_text(event)
+        expect(find(".profile-link")).to_have_attribute("href", re.compile(r"^https://en.wikipedia.org/"))
+    panel(False)
+    find('[data-year="1454"]').click()
+    expect(regions).to_have_count(26)
+    expect(find(".event-label")).to_have_count(0)
     # At minimum zoom, a long pan must stop inside the regional extent.
     if width >= 650:
         page.set_viewport_size({"width": 2400, "height": 1000})
