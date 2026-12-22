@@ -122,6 +122,16 @@ def check(browser, width, height):
             Number(core.style.zIndex) > Number(casing.style.zIndex);
     }""")
     assert find(".shoreline").evaluate_all("paths => paths.some(p => p.getAttribute('d').includes('Q'))")
+    assert page.evaluate("""() => {
+        let land, shoreline;
+        testMap.eachLayer(layer => {
+            if (layer.options?.className === "coast" && layer.toGeoJSON().features)
+                land = layer.toGeoJSON().features[0].geometry.coordinates;
+            if (layer.options?.shoreline && layer.toGeoJSON().features)
+                shoreline = layer.toGeoJSON().features[0].geometry.coordinates;
+        });
+        return land.some(polygon => polygon.length > 1) && shoreline.length === land.length;
+    }""")
     assert find(".state-border:not(.shoreline)").evaluate_all(
         "paths => paths.every(p => !p.getAttribute('d').includes('Q'))")
     initial = find("#level").inner_text()

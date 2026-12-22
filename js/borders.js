@@ -59,7 +59,9 @@ function drawBorder(feature, casingRenderer, coreRenderer, shoreline = false) {
 }
 
 export function coastBorder(atlas, casingRenderer, coreRenderer) {
-  const outline = topojson.mesh(atlas, atlas.objects.land);
+  // Interior rings keep lakes in the basemap without drawing a border around them.
+  const arcs = atlas.objects.land.arcs.map(([ring]) => ring);
+  const outline = topojson.feature(atlas, { type: "MultiLineString", arcs });
   return drawBorder(outline, casingRenderer, coreRenderer, true);
 }
 
