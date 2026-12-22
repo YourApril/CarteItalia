@@ -158,3 +158,20 @@ for name, region, coords in [
     ("Florence", "Republic of Florence", (11.25, 43.77)),
 ]:
     assert late[region].covers(shapely.Point(coords)), name
+
+late_profiles = json.loads((path.parents[1] / "1529/profiles.json").read_text())
+late_cities = json.loads((path.parents[1] / "1529/cities.geojson").read_text())["features"]
+assert set(late_profiles) == {f["properties"]["region"] for f in late_features}
+settlement_index = {f["properties"]["name"]: f["properties"] for f in late_cities}
+assert len(settlement_index) == len(late_cities)
+for f in late_features:
+    properties = f["properties"]
+    assert settlement_index[properties["seat"]]["state"] == properties["name"], properties
+for name, state in [
+    ("Carpi", "Este domains"),
+    ("Asti", "County of Asti"),
+    ("Camerino", "Duchy of Camerino"),
+    ("Pesaro", "Duchy of Urbino"),
+    ("Santa Fiora", "County of Santa Fiora"),
+]:
+    assert settlement_index[name]["state"] == state, name

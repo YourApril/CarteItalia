@@ -1,0 +1,152 @@
+{
+  "Milan": {
+    "office": "Duke",
+    "ruler": "Francesco II Sforza",
+    "summary": "France renounced its Italian claims at Cambrai. Francesco II held the ducal title, with his restoration confirmed in the subsequent settlement with Charles V.",
+    "source": "https://en.wikipedia.org/wiki/Francesco_II_Sforza"
+  },
+  "Venice": {
+    "office": "Doge",
+    "ruler": "Andrea Gritti",
+    "summary": "Gritti was doge. The map shows Venetian Rovigo and treats Ravenna as papal in the 1529 settlement.",
+    "source": "https://en.wikipedia.org/wiki/Andrea_Gritti"
+  },
+  "Ferrara, Modena and Reggio": {
+    "office": "Duke",
+    "ruler": "Alfonso I d’Este",
+    "summary": "Alfonso ruled Ferrara, Modena and Reggio. The lower-Po boundary is generalized.",
+    "source": "https://en.wikipedia.org/wiki/Alfonso_I_d%27Este"
+  },
+  "Genoa": {
+    "office": "Doge",
+    "ruler": "Oberto Cattaneo Lazzari",
+    "summary": "Genoa broke with France in 1528. Oberto was the first doge elected after Andrea Doria’s reforms.",
+    "source": "https://en.wikipedia.org/wiki/Oberto_Cattaneo_Lazzari"
+  },
+  "Florence": {
+    "office": "Government",
+    "ruler": "The restored republican government",
+    "summary": "The republic had expelled the Medici in 1527. Imperial and papal forces besieged Florence beginning in October 1529.",
+    "source": "https://en.wikipedia.org/wiki/Republic_of_Florence"
+  },
+  "Siena": {
+    "office": "Government",
+    "ruler": "The Sienese government",
+    "summary": "Siena was a separate republic from Florence in 1529.",
+    "source": "https://en.wikipedia.org/wiki/Republic_of_Siena"
+  },
+  "Papal States": {
+    "office": "Pope",
+    "ruler": "Pope Clement VII",
+    "summary": "Clement VII made peace with Charles V at Barcelona. The overlay includes papal Bologna, Parma, Piacenza and the restored Ravenna.",
+    "source": "https://en.wikipedia.org/wiki/Papal_States"
+  },
+  "Urbino": {
+    "office": "Duke",
+    "ruler": "Francesco Maria I della Rovere",
+    "summary": "Francesco Maria had recovered his duchy in 1521. The extent shown is generalized.",
+    "source": "https://en.wikipedia.org/wiki/Duchy_of_Urbino"
+  },
+  "Mantua": {
+    "office": "Marquis",
+    "ruler": "Federico II Gonzaga",
+    "summary": "Federico was still marquis in 1529. Charles V made him duke in 1530.",
+    "source": "https://en.wikipedia.org/wiki/Federico_II_Gonzaga,_Duke_of_Mantua"
+  },
+  "Naples": {
+    "office": "King",
+    "ruler": "Charles V",
+    "summary": "The Kingdom of Naples was held by Charles V under the Spanish Crown. The Pope renewed his investiture in 1529.",
+    "source": "https://en.wikipedia.org/wiki/Charles_V,_Holy_Roman_Emperor"
+  },
+  "Sicily": {
+    "office": "King",
+    "ruler": "Charles V",
+    "summary": "Sicily was a separate kingdom within Charles V’s realms.",
+    "source": "https://en.wikipedia.org/wiki/Charles_V,_Holy_Roman_Emperor"
+  },
+  "Sardinia": {
+    "office": "King",
+    "ruler": "Charles V",
+    "summary": "Sardinia was governed as a kingdom within the Crown of Aragon under Charles V.",
+    "source": "https://en.wikipedia.org/wiki/Charles_V,_Holy_Roman_Emperor"
+  },
+  "Savoy": {
+    "office": "Duke",
+    "ruler": "Charles III of Savoy",
+    "summary": "The duke governed from Chambéry. His domains extended across the Alps into Piedmont.",
+    "source": "https://en.wikipedia.org/wiki/Charles_III,_Duke_of_Savoy"
+  },
+  "Montferrat": {
+    "office": "Marquis",
+    "ruler": "Boniface IV Palaiologos",
+    "summary": "Boniface held the marquisate from 1518 until his death in 1530.",
+    "source": "https://en.wikipedia.org/wiki/Boniface_IV,_Marquis_of_Montferrat"
+  },
+  "Trent": {
+    "office": "Prince-bishop",
+    "ruler": "Bernhard von Cles",
+    "summary": "Bernhard held ecclesiastical and temporal authority in Trent, an imperial prince-bishopric.",
+    "source": "https://en.wikipedia.org/wiki/Bernhard_von_Cles"
+  },
+  "Tyrol": {
+    "office": "Count",
+    "ruler": "Ferdinand I",
+    "summary": "Tyrol was held by Ferdinand I, who received the Austrian Habsburg territories from his brother Charles V. Only part of Tyrol is mapped.",
+    "source": "https://en.wikipedia.org/wiki/Ferdinand_I,_Holy_Roman_Emperor"
+  },
+  "Lucca": {
+    "office": "Republican government",
+    "ruler": "Gonfaloniere and Council of Elders",
+    "summary": "Lucca remained a republic. Its civic magistrates exercised authority through the republic’s councils.",
+    "source": "https://en.wikipedia.org/wiki/Republic_of_Lucca"
+  },
+  "Lunigiana and Massa": {
+    "office": "Marchioness of Massa",
+    "ruler": "Ricciarda Malaspina",
+    "summary": "Ricciarda succeeded to Massa and Carrara in 1519. The surrounding Lunigiana contained other Malaspina fiefs.",
+    "source": "https://en.wikipedia.org/wiki/Ricciarda_Malaspina"
+  },
+  "Piombino": {
+    "office": "Lord",
+    "ruler": "Jacopo V Appiani",
+    "summary": "Jacopo ruled Piombino from 1511 and held Elba with the coastal lordship.",
+    "source": "https://en.wikipedia.org/wiki/Jacopo_V_Appiani"
+  },
+  "Mirandola": {
+    "office": "Lord",
+    "ruler": "Gianfrancesco II Pico",
+    "summary": "Gianfrancesco regained control in 1514 and held Mirandola until 1533.",
+    "source": "https://en.wikipedia.org/wiki/Duchy_of_Mirandola"
+  },
+  "San Marino": {
+    "office": "Captains Regent",
+    "ruler": "Camillo di Menetto Bonelli and Bartolo Belluzzi",
+    "summary": "The republic’s captains regent served jointly. This pair took office in April 1529.",
+    "source": "https://en.wikipedia.org/wiki/List_of_captains_regent_of_San_Marino,_1500%E2%80%931700"
+  },
+  "Saluzzo": {
+    "office": "Marquis",
+    "ruler": "Francesco of Saluzzo",
+    "summary": "Giovanni Ludovico was displaced in 1529 by his brother Francesco. The overlay uses the post-succession assignment.",
+    "source": "https://en.wikipedia.org/wiki/Giovanni_Ludovico_of_Saluzzo"
+  },
+  "Asti": {
+    "office": "Imperial overlord",
+    "ruler": "Charles V",
+    "summary": "The Cambrai settlement passed Asti to imperial control. Charles granted it to Beatrice of Portugal in 1531.",
+    "source": "https://en.wikipedia.org/wiki/County_of_Asti"
+  },
+  "Camerino": {
+    "office": "Duchess",
+    "ruler": "Giulia da Varano",
+    "summary": "Giulia inherited Camerino in 1527 as a child. Her mother Caterina Cybo governed as regent.",
+    "source": "https://en.wikipedia.org/wiki/Giulia_Varano"
+  },
+  "Santa Fiora": {
+    "office": "Count",
+    "ruler": "Bosio II Sforza",
+    "summary": "The Sforza held this county in the Monte Amiata area, distinct from the Republic of Siena.",
+    "source": "https://en.wikipedia.org/wiki/County_of_Santa_Fiora"
+  }
+}

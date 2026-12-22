@@ -3,7 +3,9 @@ const fs = require("node:fs");
 const { topology } = require("topojson-server");
 const { execFileSync } = require("node:child_process");
 
-const dir = "data/1454";
+const year = process.argv.find((arg) => arg.startsWith("--year="))?.split("=")[1] ?? "1454";
+if (!["1454", "1529"].includes(year)) throw Error(`Unknown atlas year: ${year}`);
+const dir = `data/${year}`;
 const read = (name) =>
   JSON.parse(fs.readFileSync(`${dir}/${name}.geojson`, "utf8"));
 const { features, land } = JSON.parse(

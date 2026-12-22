@@ -310,12 +310,35 @@
       {
         "url": "https://en.wikipedia.org/wiki/Siege_of_Florence_(1529%E2%80%931530)",
         "use": "The siege began in October, while Florence was still a republic."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/County_of_Asti",
+        "use": "Transfer to the Holy Roman Empire as a result of the treaty."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Carpi,_Emilia-Romagna",
+        "use": "Carpi passed from the Pio to the Este after 1525."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Pesaro",
+        "use": "The Della Rovere succeeded the Sforza in 1512."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Giulia_Varano",
+        "use": "Giulia inherited Camerino in 1527."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/County_of_Santa_Fiora",
+        "use": "Bosio II Sforza held the county in 1529."
       }
     ],
     "limitations": [
-      "Twelve selected jurisdictions. Approximate outlines reuse earlier atlas sectors where a suitable 1529 outline was unavailable, with transfers in Emilia, Romagna and the lower Po interpreted separately.",
+      "Twenty-five jurisdictions and 191 settlements. Approximate outlines reuse earlier atlas sectors where a suitable 1529 outline was unavailable. New outlines and transfers were interpreted for the Cambrai settlement.",
       "The reference’s stripes and dates show successive holders and temporary occupations. This layer uses political assignments near the settlement rather than combining earlier expansion phases.",
-      "Uncoloured areas, including Savoy, Swiss holdings, and smaller fiefs, are outside this reconstruction. Transitions within 1529, exact local borders, disputed enclaves and overseas possessions are simplified."
-    ]
+      "Uncoloured areas, including Swiss holdings and smaller fiefs outside the mapped regions, are outside this reconstruction. Local borders, transitions during 1529, and overseas possessions are simplified.",
+      "Settlement points locate towns using modern coordinates. Names are retained across snapshots where practical. State affiliation follows the reconstructed outline and may simplify local dependencies."
+    ],
+    "cities": "data/1529/cities.geojson",
+    "profiles": "data/1529/profiles.json"
   }
 }

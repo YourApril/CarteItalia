@@ -688,3 +688,13 @@ label:has(input:disabled) {
 .event-view .political-settings {
   display: none;
 }
+
+#historical-events {
+  border-bottom: 1px solid var(--line);
+}
+#historical-events > summary {
+  justify-content: start;
+}
+#historical-events #events {
+  max-height: 20dvh;
+}

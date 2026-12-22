@@ -1,8 +1,11 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.4.2";
-import { setupSearch } from "./search.js?v=1.4.2";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.4.2";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.5.0";
+import { setupSearch } from "./search.js?v=1.5.0";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.5.0";
 
-const year = 1454;
+const parameters = new URLSearchParams(location.search);
+const initialView = Number(parameters.get("year"));
+const year = initialView === 1529 ? 1529 : 1454;
+const yearTitle = year === 1529 ? "Peace of Cambrai" : "Peace of Lodi";
 const releaseQuery = new URL(import.meta.url).search;
 const status = document.getElementById("status");
 
@@ -52,7 +55,7 @@ function profileContent(state, city, article) {
   }
 
   row("strong", city ? city + " · " + name : name, "profile-title");
-  row("div", profile.office + " · 9 April " + year, "profile-office");
+  row("div", profile.office + (year === 1454 ? " · 9 April 1454" : " · 1529 settlement"), "profile-office");
   row("strong", profile.ruler, "profile-ruler");
   row("div", "Governing seat · " + seat, "profile-seat");
   row("div", profile.summary, "profile-summary");
@@ -171,7 +174,7 @@ function basemap(map, atlas, coverage) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.4.2"));
+      ({ streets } = await import("./streets.js?v=1.5.0"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
@@ -198,6 +201,8 @@ function basemap(map, atlas, coverage) {
 }
 
 function render([atlas, cities]) {
+  document.title = document.title.replace(" · 1454 · ", ` · ${year} · `);
+  $("map-caption").textContent = `${yearTitle} · ${year}`;
   const coverage = L.latLngBounds([18, -32], [72, 62]);
   const minimumZoom = 4;
   const zoomStep = 0.25;
@@ -241,6 +246,7 @@ function render([atlas, cities]) {
     selected;
   function bounds() {
     if (snapshotBounds) return snapshotBounds.pad(0.1);
+    if (year === 1529) return [[36.3, 4.4], [48, 19.1]];
     return seatsOnly
       ? [
           [38, 5.6],
@@ -251,7 +257,7 @@ function render([atlas, cities]) {
           [47.7, 19.1],
         ];
   }
-  generalizeVenetianCoast(atlas);
+  if (year === 1454) generalizeVenetianCoast(atlas);
   basemap(map, atlas, coverage);
   const casing = renderer("edge-casing");
   const core = renderer("edges");
@@ -411,16 +417,20 @@ function render([atlas, cities]) {
     for (const state of states.values()) state.layer.closeTooltip();
     arrange();
   };
+  settings.checked = parameters.get("hideLabels") === "1";
+  settings.onchange();
   const yearButtons = [...document.querySelectorAll("[data-year]")];
+  for (const button of yearButtons)
+    button.setAttribute("aria-pressed", Number(button.dataset.year) === year);
   let timelineRequest;
   const territoryRequests = new Map();
   let requestedYear = year;
 
-  function addSnapshotEntry(layer, title, subtitle, description, url, color) {
+  function addSnapshotEntry(layer, title, subtitle, description, url, color, position) {
     function open() {
       clearSelection();
       selected = layer;
-      layer.getElement()?.classList.add("selected");
+      layer?.getElement()?.classList.add("selected");
       showPanel();
       $("profile").style.setProperty("--state", color);
       const heading = document.createElement("strong");
@@ -448,22 +458,43 @@ function render([atlas, cities]) {
     button.textContent = title;
     button.onclick = () => {
       open();
-      if (layer.getLatLng) map.panTo(layer.getLatLng(), { animate: false });
+      const target = position ?? layer?.getLatLng?.();
+      if (target) map.panTo(target, { animate: false });
     };
     $("events").append(button);
     return open;
   }
 
+  function navigateYear(next) {
+    const url = new URL(location.href);
+    if (next === 1454) url.searchParams.delete("year");
+    else url.searchParams.set("year", next);
+    if (settings.checked) url.searchParams.set("hideLabels", "1");
+    else url.searchParams.delete("hideLabels");
+    location.assign(url);
+  }
+
+  function loadTimeline() {
+    timelineRequest ??= fetch(`./data/timeline.json${releaseQuery}`).then(response => {
+      if (!response.ok) throw Error("Timeline unavailable");
+      return response.json();
+    }).catch(error => {
+      timelineRequest = undefined;
+      throw error;
+    });
+    return timelineRequest;
+  }
+
   async function chooseYear(next) {
+    if ((next === 1529 || year === 1529) && next !== year) {
+      navigateYear(next);
+      return;
+    }
     requestedYear = next;
     let snapshot;
     let territories;
     if (next !== year) {
       try {
-        timelineRequest ??= fetch(`./data/timeline.json${releaseQuery}`).then(response => {
-          if (!response.ok) throw Error("Timeline unavailable");
-          return response.json();
-        });
         if (!territoryRequests.has(next)) {
           territoryRequests.set(next, fetch(`./data/${next}/territories.geojson${releaseQuery}`)
             .then(response => {
@@ -472,7 +503,7 @@ function render([atlas, cities]) {
             }));
         }
         const [timeline, geometry] = await Promise.all([
-          timelineRequest, territoryRequests.get(next),
+          loadTimeline(), territoryRequests.get(next),
         ]);
         snapshot = timeline[next];
         territories = geometry;
@@ -501,7 +532,7 @@ function render([atlas, cities]) {
     $("panel-title").textContent = panelName;
     $("open").setAttribute("aria-label", "Open " + panelName.toLowerCase());
     $("open-panel-label").textContent = panelName;
-    $("map-caption").textContent = snapshot ? `${snapshot.title} · ${next}` : "Peace of Lodi · 1454";
+    $("map-caption").textContent = snapshot ? `${snapshot.title} · ${next}` : `${yearTitle} · ${year}`;
     for (const button of yearButtons)
       button.setAttribute("aria-pressed", Number(button.dataset.year) === next);
 
@@ -553,6 +584,29 @@ function render([atlas, cities]) {
   }
   for (const button of yearButtons)
     button.onclick = () => chooseYear(Number(button.dataset.year));
+  if (initialView === 1402) chooseYear(1402);
+
+  if (year === 1529) {
+    const events = $("historical-events");
+    events.append($("events"));
+    events.hidden = false;
+    events.ontoggle = async () => {
+      if (!events.open || !$("events").hidden) return;
+      try {
+        const timeline = await loadTimeline();
+        if (!$("events").hidden) return;
+        $("events").replaceChildren();
+        for (const event of timeline[year].events) {
+          addSnapshotEntry(undefined, event.title, `${event.place} · ${event.date}`,
+            event.summary, event.source, "#56d998", event.position);
+        }
+        $("events").hidden = false;
+      } catch {
+        status.textContent = "The 1529 events could not be loaded.";
+        status.hidden = false;
+      }
+    };
+  }
 
 }
 loadMap()
