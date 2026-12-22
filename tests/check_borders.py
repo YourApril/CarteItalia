@@ -154,7 +154,12 @@ for name, region, coords in [
     ("Parma", "Papal States", (10.33, 44.80)),
     ("Piacenza", "Papal States", (9.69, 45.05)),
     ("Ravenna", "Papal States", (12.20, 44.416)),
+    ("Cervia", "Papal States", (12.35, 44.26)),
     ("Bologna", "Papal States", (11.34, 44.50)),
+    ("Senigallia", "Duchy of Urbino", (13.216, 43.715)),
+    ("Reggio", "Este domains", (10.63, 44.70)),
+    ("Savona", "Republic of Genoa", (8.48, 44.31)),
+    ("Siena", "Republic of Siena", (11.33, 43.32)),
     ("Florence", "Republic of Florence", (11.25, 43.77)),
 ]:
     assert late[region].covers(shapely.Point(coords)), name
@@ -172,6 +177,7 @@ for name, state in [
     ("Asti", "County of Asti"),
     ("Camerino", "Duchy of Camerino"),
     ("Pesaro", "Duchy of Urbino"),
+    ("Senigallia", "Duchy of Urbino"),
     ("Santa Fiora", "County of Santa Fiora"),
 ]:
     assert settlement_index[name]["state"] == state, name

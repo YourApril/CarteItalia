@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const narrow = matchMedia("(max-width: 900px)");
 
-export function setupPanel(map, states, refresh) {
+export function setupPanel(map, states, refresh, initiallyOpen = !narrow.matches) {
   function panel(open) {
     $("panel").hidden = !open;
     $("open").hidden = open;
@@ -10,7 +10,7 @@ export function setupPanel(map, states, refresh) {
   $("close").onclick = () => panel(false);
   $("open").onclick = () => panel(true);
   narrow.onchange = () => panel(!narrow.matches);
-  panel(!narrow.matches);
+  panel(initiallyOpen);
   const rows = [...states.values()].map((state) => {
     const { name, region, type, color } = state;
     const row = document.createElement("div");

@@ -14,7 +14,7 @@
   "Ferrara, Modena and Reggio": {
     "office": "Duke",
     "ruler": "Alfonso I d’Este",
-    "summary": "Alfonso ruled Ferrara, Modena and Reggio. The lower-Po boundary is generalized.",
+    "summary": "Alfonso ruled Ferrara and took Modena and Reggio in 1527. The papal claim to the two cities remained unresolved in 1529.",
     "source": "https://en.wikipedia.org/wiki/Alfonso_I_d%27Este"
   },
   "Genoa": {
@@ -44,7 +44,7 @@
   "Urbino": {
     "office": "Duke",
     "ruler": "Francesco Maria I della Rovere",
-    "summary": "Francesco Maria had recovered his duchy in 1521. The extent shown is generalized.",
+    "summary": "Francesco Maria had recovered his duchy in 1521. The overlay includes the Della Rovere lordship of Senigallia with an approximate coastal footprint.",
     "source": "https://en.wikipedia.org/wiki/Duchy_of_Urbino"
   },
   "Mantua": {

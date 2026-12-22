@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.5.0";
-import { setupSearch } from "./search.js?v=1.5.0";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.5.0";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.5.1";
+import { setupSearch } from "./search.js?v=1.5.1";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.5.1";
 
 const parameters = new URLSearchParams(location.search);
 const initialView = Number(parameters.get("year"));
@@ -174,7 +174,7 @@ function basemap(map, atlas, coverage) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.5.0"));
+      ({ streets } = await import("./streets.js?v=1.5.1"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
@@ -354,9 +354,17 @@ function render([atlas, cities]) {
     };
     entries.push([name, state.focus]);
   }
-  const showPanel = setupPanel(map, states, refresh);
+  const savedPanel = parameters.get("panel");
+  const initialPanel = savedPanel === null ? undefined : savedPanel === "open";
+  const showPanel = setupPanel(map, states, refresh, initialPanel);
   fitViewportInsideRegion();
-  map.fitBounds(bounds());
+  const savedView = parameters.get("view")?.split(",").map(Number);
+  if (savedView?.length === 3 && savedView.every(Number.isFinite)
+      && coverage.contains(savedView.slice(0, 2))) {
+    map.setView(savedView.slice(0, 2), savedView[2], { animate: false });
+  } else {
+    map.fitBounds(bounds());
+  }
   for (const { properties, geometry } of cities.features) {
     const { name, major, wikipedia } = properties;
     const state = states.get(properties.state);
@@ -471,6 +479,9 @@ function render([atlas, cities]) {
     else url.searchParams.set("year", next);
     if (settings.checked) url.searchParams.set("hideLabels", "1");
     else url.searchParams.delete("hideLabels");
+    const center = map.getCenter();
+    url.searchParams.set("view", [center.lat, center.lng, map.getZoom()].join(","));
+    url.searchParams.set("panel", $("panel").hidden ? "closed" : "open");
     location.assign(url);
   }
 
@@ -580,7 +591,6 @@ function render([atlas, cities]) {
       $("events").prepend(note);
     }
     refresh();
-    map.fitBounds(bounds(), { maxZoom: 8 });
   }
   for (const button of yearButtons)
     button.onclick = () => chooseYear(Number(button.dataset.year));

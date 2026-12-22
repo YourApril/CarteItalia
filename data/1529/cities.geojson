@@ -175,7 +175,7 @@
 {"type":"Feature","properties":{"name":"Innsbruck","major":false,"state":"County of Tyrol","geonames":2775220,"wikipedia":"Innsbruck"},"geometry":{"type":"Point","coordinates":[11.39454,47.26266]}},
 {"type":"Feature","properties":{"name":"Chambéry","major":false,"state":"Duchy of Savoy","geonames":3027422,"wikipedia":"Chambéry"},"geometry":{"type":"Point","coordinates":[5.92079,45.56628]}},
 {"type":"Feature","properties":{"name":"Santa Fiora","major":false,"wikipedia":"Santa_Fiora","state":"County of Santa Fiora"},"geometry":{"type":"Point","coordinates":[11.585,42.83]}},
-{"type":"Feature","properties":{"name":"Senigallia","major":false,"wikipedia":"Senigallia","state":"Papal States"},"geometry":{"type":"Point","coordinates":[13.216,43.715]}},
+{"type":"Feature","properties":{"name":"Senigallia","major":false,"wikipedia":"Senigallia","state":"Duchy of Urbino"},"geometry":{"type":"Point","coordinates":[13.216,43.715]}},
 {"type":"Feature","properties":{"name":"Fermo","major":false,"wikipedia":"Fermo","state":"Papal States"},"geometry":{"type":"Point","coordinates":[13.719,43.16]}},
 {"type":"Feature","properties":{"name":"Chiusi","major":false,"wikipedia":"Chiusi","state":"Republic of Siena"},"geometry":{"type":"Point","coordinates":[11.947,43.017]}},
 {"type":"Feature","properties":{"name":"Pienza","major":false,"wikipedia":"Pienza","state":"Republic of Siena"},"geometry":{"type":"Point","coordinates":[11.679,43.078]}},

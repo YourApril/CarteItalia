@@ -330,6 +330,10 @@
       {
         "url": "https://en.wikipedia.org/wiki/County_of_Santa_Fiora",
         "use": "Bosio II Sforza held the county in 1529."
+      },
+      {
+        "url": "https://www.treccani.it/enciclopedia/senigallia/",
+        "use": "Della Rovere lordship of Senigallia. The mapped coastal footprint is approximate."
       }
     ],
     "limitations": [
@@ -339,6 +343,7 @@
       "Settlement points locate towns using modern coordinates. Names are retained across snapshots where practical. State affiliation follows the reconstructed outline and may simplify local dependencies."
     ],
     "cities": "data/1529/cities.geojson",
-    "profiles": "data/1529/profiles.json"
+    "profiles": "data/1529/profiles.json",
+    "audit": "data/1529/AUDIT.md"
   }
 }

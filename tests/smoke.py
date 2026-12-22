@@ -26,6 +26,21 @@ def check(browser, width, height):
             find("#open" if show else "#close").click()
         expect(find("#panel")).to_be_visible(visible=show)
 
+    def set_map_view():
+        page.evaluate("testMap.setView([44.4, 11.6], 7.25, { animate: false })")
+        return map_view()
+
+    def map_view():
+        return page.evaluate("""() => {
+            const center = testMap.getCenter();
+            return [center.lat, center.lng, testMap.getZoom()];
+        }""")
+
+    def assert_map_view(expected):
+        actual = map_view()
+        assert actual[2] == expected[2], (expected, actual)
+        assert all(abs(a - b) < 1e-5 for a, b in zip(actual[:2], expected[:2])), (expected, actual)
+
     def search(query, result):
         panel(True)
         find("#q").fill(query)
@@ -267,9 +282,11 @@ def check(browser, width, height):
     find("#no-labels").check()
     expect(find(".citylabel:visible")).to_have_count(0)
     panel(False)
+    expected_view = set_map_view()
     find('[data-year="1402"]').click()
     expect(find('[data-year="1402"]')).to_have_attribute("aria-pressed", "true")
     expect(regions).to_have_count(7)
+    assert_map_view(expected_view)
     expect(find(".leaflet-places-pane .leaflet-interactive:visible")).to_have_count(0)
     expect(find(".event-label:visible")).to_have_count(0)
     panel(True)
@@ -277,9 +294,11 @@ def check(browser, width, height):
     expect(find(".profile-title")).to_have_text("Battle of Casalecchio")
 
     panel(False)
+    expected_view = set_map_view()
     find('[data-year="1529"]').click()
     expect(find('[data-year="1529"]')).to_have_attribute("aria-pressed", "true")
     expect(regions).to_have_count(25)
+    assert_map_view(expected_view)
     expect(find("#no-labels")).to_be_checked()
     expect(find(".leaflet-places-pane .leaflet-interactive:visible")).to_have_count(0)
     panel(True)
@@ -302,8 +321,10 @@ def check(browser, width, height):
     find("#seats").click()
     expect(regions).to_have_count(0)
     expect(find(".capital:visible")).to_have_count(25)
+    expected_view = set_map_view()
     find('[data-year="1454"]').click()
     expect(regions).to_have_count(26)
+    assert_map_view(expected_view)
     expect(find("#historical-events")).to_be_hidden()
     # At minimum zoom, a long pan must stop inside the regional extent.
     if width >= 650:
