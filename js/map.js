@@ -1,9 +1,15 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.7.1";
-import { setupSearch } from "./search.js?v=1.7.1";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.7.1";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.7.2";
+import { setupSearch } from "./search.js?v=1.7.2";
+import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.7.2";
 
 const parameters = new URLSearchParams(location.search);
-const initialView = Number(parameters.get("year"));
+const yearButtons = [...document.querySelectorAll("[data-year]")];
+const enabledYears = new Set(yearButtons.map(button => Number(button.dataset.year)));
+function availableYear(value) {
+  const date = Number(value);
+  return enabledYears.has(date) ? date : 1454;
+}
+const initialView = availableYear(parameters.get("year"));
 const year = initialView === 1529 ? 1529 : 1454;
 const titles = { 1402: "Battle of Casalecchio", 1454: "Peace of Lodi", 1529: "Peace of Cambrai" };
 const releaseQuery = new URL(import.meta.url).search;
@@ -174,7 +180,7 @@ function basemap(map, atlas, coverage) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.7.1"));
+      ({ streets } = await import("./streets.js?v=1.7.2"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
@@ -444,7 +450,6 @@ function render([atlas, cities]) {
   };
   settings.checked = parameters.get("hideLabels") === "1";
   settings.onchange();
-  const yearButtons = [...document.querySelectorAll("[data-year]")];
   let timelineRequest;
   const yearRequests = new Map([[year, Promise.resolve([atlas, cities])]]);
   let requestedYear = year;
@@ -649,8 +654,7 @@ function render([atlas, cities]) {
   for (const button of yearButtons)
     button.onclick = () => chooseYear(Number(button.dataset.year));
   window.addEventListener("popstate", () => {
-    const date = Number(new URLSearchParams(location.search).get("year"));
-    chooseYear(Object.hasOwn(titles, date) ? date : 1454, false);
+    chooseYear(availableYear(new URLSearchParams(location.search).get("year")), false);
   });
   if (initialView === 1402) chooseYear(1402, false);
 

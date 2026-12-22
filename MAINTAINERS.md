@@ -2,7 +2,7 @@
 
 ## Read the historical evidence
 
-The 1454 tab contains the main political reconstruction. The 1402 tab shows seven selected jurisdictions as well as events. Its borders are approximate and use the supplied French-labelled map as a guide. The 1529 tab covers the Peace of Cambrai and 27 jurisdictions and 202 settlements. The 1529 audit records the evidence for each jurisdiction, how the Po segments were revised, and which frontiers remain uncertain. Approximate borders and omissions are documented in the source register. Event names, dates, coordinates and links are in the timeline dataset. [Timeline data](data/timeline.json) · [1529 historical audit](data/1529/AUDIT.md)
+The 1454 tab contains the main political reconstruction. The 1402 dataset and timeline remain in the repository while that view is disabled. The date buttons in index.html determine the available views. The 1529 tab covers the Peace of Cambrai and 27 jurisdictions and 202 settlements. The 1529 audit records the evidence for each jurisdiction, how the Po segments were revised, and which frontiers remain uncertain. Approximate borders and omissions are documented in the source register. Event names, dates, coordinates and links are in the timeline dataset. [Timeline data](data/timeline.json) · [1529 historical audit](data/1529/AUDIT.md)
 
 Date tabs keep one Leaflet map and load political data on demand. Visibility follows the region identifiers shared across years. When any current region is hidden, only currently visible regions carry forward, and newly available regions start hidden. When all current regions are visible, the destination starts fully visible.
 

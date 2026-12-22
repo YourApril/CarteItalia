@@ -18,7 +18,9 @@ def check(browser, width, height):
             L.Map.addInitHook(function () { window.testMap = this; });
         });
     """)
-    page.goto(sys.argv[1])
+    page.goto(sys.argv[1] + "?year=1402")
+    expect(page.locator('[data-year="1402"]')).to_have_count(0)
+    expect(page.locator('[data-year="1454"]')).to_have_attribute("aria-pressed", "true")
     find = page.locator
 
     def panel(show):
@@ -292,23 +294,6 @@ def check(browser, width, height):
     find("#sort").select_option("type")
     find("#legend").get_by_role("checkbox", name="Show Republic of Florence").uncheck()
     panel(False)
-    expected_view = set_map_view()
-    find('[data-year="1402"]').click()
-    expect(find('[data-year="1402"]')).to_have_attribute("aria-pressed", "true")
-    expect(regions).to_have_count(5)
-    expect(find("path[fill-opacity='0.25']")).to_have_count(5)
-    expect(find("#all")).to_be_checked()
-    assert_map_view(expected_view)
-    expect(find(".leaflet-places-pane .leaflet-interactive:visible")).to_have_count(0)
-    expect(find(".event-label:visible")).to_have_count(0)
-    panel(True)
-    expect(find("#legend").get_by_role("checkbox", name="Show Lordship of Padua")).not_to_be_checked()
-    expect(find("#legend").get_by_role("checkbox", name="Show Republic of Florence")).not_to_be_checked()
-    expect(find("#legend").get_by_role("checkbox", name="Show Duchy of Milan and Visconti holdings")).to_be_checked()
-    find("#events").get_by_role("button", name="Battle of Casalecchio", exact=True).click()
-    expect(find(".profile-title")).to_have_text("Battle of Casalecchio")
-
-    panel(False)
     find("#seats").click()
     expected_view = set_map_view()
     find('[data-year="1529"]').click()
@@ -325,14 +310,14 @@ def check(browser, width, height):
     expect(find(".leaflet-places-pane .leaflet-interactive:visible")).to_have_count(0)
     panel(True)
     expect(find("#legend button")).to_have_count(27)
-    expect(find("#legend input:checked")).to_have_count(5)
+    expect(find("#legend input:checked")).to_have_count(22)
     expect(find("#legend").get_by_role("checkbox", name="Show Duchy of Milan")).to_be_checked()
     expect(find("#legend").get_by_role("checkbox", name="Show Republic of Florence")).not_to_be_checked()
     expect(find("#legend").get_by_role("checkbox", name="Show County of Guastalla")).not_to_be_checked()
     panel(False)
     find("#territories").click()
-    expect(regions).to_have_count(5)
-    expect(find("path[fill-opacity='0.25']")).to_have_count(5)
+    expect(regions).to_have_count(22)
+    expect(find("path[fill-opacity='0.25']")).to_have_count(22)
     panel(True)
     find("#legend").get_by_role("button", name="Duchy of Milan", exact=True).click()
     expect(find(".profile-ruler")).to_have_text("Francesco II Sforza")
@@ -378,6 +363,7 @@ def check(browser, width, height):
         west, south, east, north = result
         # Leaflet rounds projected bounds to the nearest pixel.
         assert -32.1 <= west < east <= 62.1 and 17.9 <= south < north <= 72.1, result
+    assert not any("/data/1402/" in url for url in assets)
     assert not errors, errors
     print(f"Passed at {width} x {height}")
     page.close()
