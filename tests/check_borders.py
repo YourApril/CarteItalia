@@ -147,7 +147,8 @@ for region, coords in [
 late_features = json.loads((path.parents[1] / "1529/territories.geojson").read_text())["features"]
 late = {f["properties"]["name"]: shape(f["geometry"]) for f in late_features}
 assert all(shapely.is_valid(list(late.values())))
-assert shapely.coverage_is_valid(list(late.values()), gap_width=0.00001)
+late_context = shape(json.loads((path.parents[1] / "1529/context.geojson").read_text()))
+assert shapely.coverage_is_valid([*late.values(), late_context], gap_width=0.00001)
 for name, region, coords in [
     ("Cremona", "Duchy of Milan", (10.02, 45.13)),
     ("Rovigo", "Republic of Venice", (11.79, 45.07)),
@@ -160,9 +161,38 @@ for name, region, coords in [
     ("Reggio", "Este domains", (10.63, 44.70)),
     ("Savona", "Republic of Genoa", (8.48, 44.31)),
     ("Siena", "Republic of Siena", (11.33, 43.32)),
+    ("Pietrasanta", "Republic of Florence", (10.229, 43.958)),
+    ("Guastalla", "County of Guastalla", (10.65, 44.92)),
+    ("Alba", "Marquisate of Montferrat", (8.035, 44.70)),
+    ("Carmagnola", "Marquisate of Saluzzo", (7.721, 44.845)),
+    ("Rovereto", "County of Tyrol", (11.044, 45.887)),
+    ("Riva del Garda", "Prince-Bishopric of Trent", (10.841, 45.886)),
+    ("Gubbio", "Duchy of Urbino", (12.57239, 43.35232)),
+    ("Fano", "Papal States", (13.02, 43.84)),
+    ("Mdina", "Kingdom of Sicily", (14.402, 35.886)),
+    ("Gozo", "Kingdom of Sicily", (14.239, 36.044)),
+    ("Fiorentino", "Republic of San Marino", (12.457, 43.911)),
+    ("Montegiardino", "Republic of San Marino", (12.486, 43.908)),
+    ("Serravalle", "Republic of San Marino", (12.48, 43.969)),
+    ("Faetano", "Republic of San Marino", (12.498, 43.927)),
+    ("Po north bank by Piacenza", "Duchy of Milan", (9.68, 45.10)),
+    ("Po south bank by Piacenza", "Papal States", (9.694, 45.052)),
+    ("Po north bank in Polesine", "Republic of Venice", (11.6, 44.90)),
+    ("Po south bank in Polesine", "Este domains", (11.6, 44.88)),
     ("Florence", "Republic of Florence", (11.25, 43.77)),
 ]:
     assert late[region].covers(shapely.Point(coords)), name
+
+for name, coordinates in [
+    ("Bellinzona", (9.02, 46.19)),
+    ("Sondrio", (9.87, 46.17)),
+    ("Bormio", (10.37, 46.47)),
+    ("Chiavenna", (9.40, 46.32)),
+    ("Bobbio", (9.386, 44.769)),
+    ("Bardi", (9.73, 44.63)),
+    ("Compiano", (9.66, 44.50)),
+]:
+    assert late_context.covers(shapely.Point(coordinates)), name
 
 late_profiles = json.loads((path.parents[1] / "1529/profiles.json").read_text())
 late_cities = json.loads((path.parents[1] / "1529/cities.geojson").read_text())["features"]

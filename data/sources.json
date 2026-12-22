@@ -277,7 +277,7 @@
   "1529": {
     "date": "1529, with political assignments interpreted around the Peace of Cambrai",
     "territories": "data/1529/territories.geojson",
-    "primary": "User-supplied Italian-language map of territorial changes in the early Italian Wars. It spans several dates and is not redistributed.",
+    "primary": "The jurisdiction review in data/1529/AUDIT.md cites dated transfers, individual towns and regional histories. The supplied multi-date Italian Wars map provides background.",
     "historicalSources": [
       {
         "url": "https://www.britannica.com/event/Treaty-of-Cambrai",
@@ -337,10 +337,11 @@
       }
     ],
     "limitations": [
-      "Twenty-five jurisdictions and 191 settlements. Approximate outlines reuse earlier atlas sectors where a suitable 1529 outline was unavailable. New outlines and transfers were interpreted for the Cambrai settlement.",
+      "Twenty-six jurisdictions and 197 settlements. Town affiliations are documented in the jurisdiction audit. Earlier sectors remain where there is insufficient evidence to place the intervening frontier.",
       "The reference’s stripes and dates show successive holders and temporary occupations. This layer uses political assignments near the settlement rather than combining earlier expansion phases.",
       "Uncoloured areas, including Swiss holdings and smaller fiefs outside the mapped regions, are outside this reconstruction. Local borders, transitions during 1529, and overseas possessions are simplified.",
-      "Settlement points locate towns using modern coordinates. Names are retained across snapshots where practical. State affiliation follows the reconstructed outline and may simplify local dependencies."
+      "Settlement points locate towns using modern coordinates. Names are retained across snapshots where practical. State affiliation follows the reconstructed outline and may simplify local dependencies.",
+      "GSHHG river geometry approximates the historical Po corridor next to Piacenza and in the western Polesine. The present delta and modern political boundaries were excluded from this treatment."
     ],
     "cities": "data/1529/cities.geojson",
     "profiles": "data/1529/profiles.json",

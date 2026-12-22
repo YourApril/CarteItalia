@@ -44,7 +44,7 @@
   "Urbino": {
     "office": "Duke",
     "ruler": "Francesco Maria I della Rovere",
-    "summary": "Francesco Maria had recovered his duchy in 1521. The overlay includes the Della Rovere lordship of Senigallia with an approximate coastal footprint.",
+    "summary": "Francesco Maria recovered his duchy in 1521 and moved its seat to Pesaro in 1523. Gubbio and the Della Rovere lordship of Senigallia are shown with approximate limits.",
     "source": "https://en.wikipedia.org/wiki/Duchy_of_Urbino"
   },
   "Mantua": {
@@ -62,7 +62,7 @@
   "Sicily": {
     "office": "King",
     "ruler": "Charles V",
-    "summary": "Sicily was a separate kingdom within Charles V’s realms.",
+    "summary": "Sicily was a separate kingdom within Charles V’s realms. Malta and Gozo remained under Sicily until their grant to the Knights of St John in 1530.",
     "source": "https://en.wikipedia.org/wiki/Charles_V,_Holy_Roman_Emperor"
   },
   "Sardinia": {
@@ -148,5 +148,11 @@
     "ruler": "Bosio II Sforza",
     "summary": "The Sforza held this county in the Monte Amiata area, distinct from the Republic of Siena.",
     "source": "https://en.wikipedia.org/wiki/County_of_Santa_Fiora"
+  },
+  "Guastalla": {
+    "office": "Countess",
+    "ruler": "Ludovica Torelli",
+    "summary": "Ludovica inherited the county in the 1520s. She sold Guastalla to Ferrante Gonzaga in 1539.",
+    "source": "https://www.treccani.it/enciclopedia/guastalla_(Enciclopedia-Italiana)/"
   }
 }
