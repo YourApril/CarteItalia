@@ -245,7 +245,7 @@
     },
     "symbology": {
       "solid": "All political borders and shorelines use solid lines regardless of historical certainty. The Adda corridor in supported.geojson remains documented using an approximate modern river course.",
-      "colors": "Interpretive palette based on deep blue, burgundy, antique gold, forest green and ivory. Nearby shades distinguish bordering states."
+      "colors": "Florence orange, Milan blue, Papal States yellow, Venice red, Naples muted purple, Este green and Genoa white across years. Related shades reflect documented ties."
     },
     "seats": "One representative governing centre per displayed region. Ferrara stands for the combined Este lands and Massa for the grouped Malaspina holdings. This simplifies divided authority and itinerant courts.",
     "terrain": {
@@ -334,14 +334,27 @@
       {
         "url": "https://www.treccani.it/enciclopedia/senigallia/",
         "use": "Della Rovere lordship of Senigallia. The mapped coastal footprint is approximate."
+      },
+      {
+        "url": "https://www.treccani.it/enciclopedia/novi-ligure_(Enciclopedia-Italiana)/",
+        "use": "Novi returned to Genoa after the 1528 change in government."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Gavi,_Piedmont",
+        "use": "Gavi returned to Genoa in 1528."
+      },
+      {
+        "url": "https://www.treccani.it/enciclopedia/fieschi_(Enciclopedia-Italiana)/",
+        "use": "The Torriglia branch of the Fieschi held inland territories before its downfall in 1547."
       }
     ],
     "limitations": [
-      "Twenty-six jurisdictions and 197 settlements. Town affiliations are documented in the jurisdiction audit. Earlier sectors remain where there is insufficient evidence to place the intervening frontier.",
+      "Twenty-seven mapped jurisdictions or groups of holdings and 202 settlements. Town affiliations are documented in the jurisdiction audit. Earlier sectors remain where there is insufficient evidence to place the intervening frontier.",
       "The reference’s stripes and dates show successive holders and temporary occupations. This layer uses political assignments near the settlement rather than combining earlier expansion phases.",
       "Uncoloured areas, including Swiss holdings and smaller fiefs outside the mapped regions, are outside this reconstruction. Local borders, transitions during 1529, and overseas possessions are simplified.",
       "Settlement points locate towns using modern coordinates. Names are retained across snapshots where practical. State affiliation follows the reconstructed outline and may simplify local dependencies.",
-      "GSHHG river geometry approximates the historical Po corridor next to Piacenza and in the western Polesine. The present delta and modern political boundaries were excluded from this treatment."
+      "GSHHG river geometry approximates the historical Po corridor next to Piacenza and in the western Polesine. The present delta and modern political boundaries were excluded from this treatment.",
+      "The Milan–Genoa–Papal frontier uses dated locality assignments. The footprints of smaller fiefs and the surveyed extent of the Apennine frontier remain uncertain. The Cisa and Brattello passes orient an approximate ridge segment."
     ],
     "cities": "data/1529/cities.geojson",
     "profiles": "data/1529/profiles.json",

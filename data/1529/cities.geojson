@@ -195,5 +195,10 @@
 {"type":"Feature","properties":{"name":"Carmagnola","major":false,"wikipedia":"Carmagnola","state":"Marquisate of Saluzzo"},"geometry":{"type":"Point","coordinates":[7.721,44.845]}},
 {"type":"Feature","properties":{"name":"Rovereto","major":false,"wikipedia":"Rovereto","state":"County of Tyrol"},"geometry":{"type":"Point","coordinates":[11.044,45.887]}},
 {"type":"Feature","properties":{"name":"Mdina","major":false,"wikipedia":"Mdina","state":"Kingdom of Sicily"},"geometry":{"type":"Point","coordinates":[14.402,35.886]}},
-{"type":"Feature","properties":{"name":"Riva del Garda","major":false,"wikipedia":"Riva_del_Garda","state":"Prince-Bishopric of Trent"},"geometry":{"type":"Point","coordinates":[10.841,45.886]}}
+{"type":"Feature","properties":{"name":"Riva del Garda","major":false,"wikipedia":"Riva_del_Garda","state":"Prince-Bishopric of Trent"},"geometry":{"type":"Point","coordinates":[10.841,45.886]}},
+{"type":"Feature","properties":{"name":"Gavi","major":false,"wikipedia":"Gavi,_Piedmont","state":"Republic of Genoa"},"geometry":{"type":"Point","coordinates":[8.802,44.688]}},
+{"type":"Feature","properties":{"name":"Novi","major":false,"wikipedia":"Novi_Ligure","state":"Republic of Genoa"},"geometry":{"type":"Point","coordinates":[8.786,44.761]}},
+{"type":"Feature","properties":{"name":"Torriglia","major":false,"wikipedia":"Torriglia","state":"Fieschi fiefs"},"geometry":{"type":"Point","coordinates":[9.158,44.52]}},
+{"type":"Feature","properties":{"name":"Santo Stefano d’Aveto","major":false,"wikipedia":"Santo_Stefano_d%27Aveto","state":"Fieschi fiefs"},"geometry":{"type":"Point","coordinates":[9.451,44.547]}},
+{"type":"Feature","properties":{"name":"Borgo Val di Taro","major":false,"wikipedia":"Borgo_Val_di_Taro","state":"Fieschi fiefs"},"geometry":{"type":"Point","coordinates":[9.769,44.489]}}
 ]}
