@@ -10,7 +10,7 @@ The main map of *Italy 1454 after the Peace of Lodi* (Plate 68) guides the recon
 
 | Map symbol | Meaning |
 | --- | --- |
-| Black line with a white centre | A political border or shoreline. Solid styling applies regardless of historical certainty. |
+| Black line with a white centre | A political border or seacoast. Inland lakes receive a line where a mapped political frontier runs along or through them. |
 | ■ | The selected governing seat. Some rulers travelled or held several territories. Innsbruck represents Tyrol even though it lies outside the partial outline shown. |
 | Uncoloured land | Areas outside the selectable states. These include independent Finale and Habsburg Pordenone. |
 

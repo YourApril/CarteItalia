@@ -244,7 +244,7 @@
       "use": "Optional modern satellite and aerial imagery without labels."
     },
     "symbology": {
-      "solid": "All political borders and shorelines use solid lines regardless of historical certainty. The Adda corridor in supported.geojson remains documented using an approximate modern river course.",
+      "solid": "Political borders and seacoasts use solid lines. Inland lake outlines are drawn only where they coincide with a mapped political frontier. The Adda corridor in supported.geojson remains documented using an approximate modern river course.",
       "colors": "Florence orange, Milan blue, Papal States yellow, Venice red, Naples muted purple, Este green and Genoa white across years. Related shades reflect documented ties."
     },
     "seats": "One representative governing centre per displayed region. Ferrara stands for the combined Este lands and Massa for the grouped Malaspina holdings. This simplifies divided authority and itinerant courts.",
