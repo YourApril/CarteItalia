@@ -1,16 +1,17 @@
 const $ = (id) => document.getElementById(id);
 const narrow = matchMedia("(max-width: 900px)");
 
-export function setupPanel(map, states, refresh) {
+export function setupPanel(map, states, refresh, initiallyOpen = !narrow.matches, visible = null) {
   function panel(open) {
+    const resized = $("panel").hidden === open;
     $("panel").hidden = !open;
     $("open").hidden = open;
-    map.invalidateSize({ animate: false });
+    if (resized) map.invalidateSize({ animate: false });
   }
   $("close").onclick = () => panel(false);
   $("open").onclick = () => panel(true);
   narrow.onchange = () => panel(!narrow.matches);
-  panel(!narrow.matches);
+  panel(initiallyOpen);
   const rows = [...states.values()].map((state) => {
     const { name, region, type, color } = state;
     const row = document.createElement("div");
@@ -27,7 +28,7 @@ export function setupPanel(map, states, refresh) {
     const toggle = document.createElement("input");
     toggle.type = "checkbox";
     toggle.setAttribute("aria-label", "Show " + name);
-    toggle.checked = true;
+    toggle.checked = visible === null || visible.has(region);
     toggle.onchange = refresh;
     state.toggle = toggle;
     row.append(button, toggle);
@@ -62,7 +63,7 @@ export function setupPanel(map, states, refresh) {
   };
 }
 
-export function setupControls(map, bounds, states, refresh, clearSelection) {
+export function setupControls(map, resetView, states, refresh, clearSelection) {
   function sync() {
     $("zoom").value = map.getZoom();
     $("level").textContent = map.getZoom().toFixed(2);
@@ -73,7 +74,7 @@ export function setupControls(map, bounds, states, refresh, clearSelection) {
   $("minus").onclick = () => map.zoomOut();
   $("reset").onclick = () => {
     clearSelection();
-    map.fitBounds(bounds());
+    resetView();
   };
   function syncZoomMinimum() {
     $("zoom").min = map.getMinZoom();

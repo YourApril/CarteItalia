@@ -1,4 +1,14 @@
 {
+  "1402": {
+    "date": "1402, after the June Battle of Casalecchio and before Gian Galeazzo Visconti’s death in September",
+    "territories": "data/1402/territories.geojson",
+    "primary": "French-labelled map of Italy in 1402 supplied by the project owner. The image is used for reference and is not redistributed.",
+    "limitations": [
+      "Seven selected jurisdictions drawn by hand from the supplied map’s regional relationships and checked against English historical sources. Edges use the atlas physical land mask as a geographic guide.",
+      "The map has no supplied legend. White areas are interpreted using the documented control of individual towns. The overlay distinguishes Padua and Lucca from Visconti-held towns and groups Milan with its separate holdings in Pisa, Siena and Bologna.",
+      "Uncoloured areas, including the Papal domains, Savoy, Istria and Sardinia, are outside this initial coverage. Neither the external outline nor local jurisdictional divisions are surveyed."
+    ]
+  },
   "1454": {
     "event": "After the Peace of Lodi",
     "primary": "Italy after the Peace of Lodi, plate 68 (historical atlas)",
@@ -217,7 +227,7 @@
         "riversmeta_h.dat"
       ],
       "credit": "GSHHG 2.3.6 by Paul Wessel and Walter H. F. Smith, distributed via basemap-data-hires. Modified regional geometry under LGPL-3.0-or-later. See vendor/gshhg/.",
-      "processing": "Replaced the v0.6.0 Natural Earth coastline. Intersected shared historical frontiers with the high-resolution land mask. Simplified shores at 0.0012 degrees near Italy and more strongly outside it. Removed large lake surfaces, assigned additional small islands by proximity and generalized the frontier along the Adda near Cassano using river geometry. Modern shorelines are a geographic reference only."
+      "processing": "Replaced the v0.6.0 Natural Earth coastline. Intersected shared historical frontiers with the high-resolution land mask. Simplified shores at 0.0012 degrees near Italy and more strongly outside it. Removed large lake surfaces, assigned additional small islands by proximity and generalized the frontier along the Adda near Cassano using river geometry. Both dates share one physical coastline and shoreline stroke derived from this land mask. Modern shorelines are a geographic reference only."
     },
     "settlementCorrections": {
       "source": "https://www.geonames.org/",
@@ -235,7 +245,7 @@
     },
     "symbology": {
       "solid": "All political borders and shorelines use solid lines regardless of historical certainty. The Adda corridor in supported.geojson remains documented using an approximate modern river course.",
-      "colors": "Interpretive palette based on deep blue, burgundy, antique gold, forest green and ivory. Nearby shades distinguish bordering states."
+      "colors": "Florence orange, Milan blue, Papal States yellow, Venice red, Naples muted purple, Este green and Genoa white across years. Related shades reflect documented ties."
     },
     "seats": "One representative governing centre per displayed region. Ferrara stands for the combined Este lands and Massa for the grouped Malaspina holdings. This simplifies divided authority and itinerant courts.",
     "terrain": {
@@ -263,5 +273,91 @@
         "https://en.wikipedia.org/wiki/Duchy_of_Mirandola"
       ]
     }
+  },
+  "1529": {
+    "date": "1529, with political assignments interpreted around the Peace of Cambrai",
+    "territories": "data/1529/territories.geojson",
+    "primary": "The jurisdiction review in data/1529/AUDIT.md cites dated transfers, individual towns and regional histories. The supplied multi-date Italian Wars map provides background.",
+    "historicalSources": [
+      {
+        "url": "https://www.britannica.com/event/Treaty-of-Cambrai",
+        "use": "Date and terms of the Peace of Cambrai."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Treaty_of_Barcelona_(1529)",
+        "use": "Papal agreement with Charles V and investiture of Naples."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Parma",
+        "use": "Papal control after the French withdrawal."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Piacenza",
+        "use": "Papal control from 1521."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Ravenna",
+        "use": "Venice restored Ravenna in 1529. The map depicts the post-transfer assignment."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Rovigo",
+        "use": "Venice obtained Rovigo and the Polesine in 1484."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Cremona",
+        "use": "Venetian rule ended in 1509."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Siege_of_Florence_(1529%E2%80%931530)",
+        "use": "The siege began in October, while Florence was still a republic."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/County_of_Asti",
+        "use": "Transfer to the Holy Roman Empire as a result of the treaty."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Carpi,_Emilia-Romagna",
+        "use": "Carpi passed from the Pio to the Este after 1525."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Pesaro",
+        "use": "The Della Rovere succeeded the Sforza in 1512."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Giulia_Varano",
+        "use": "Giulia inherited Camerino in 1527."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/County_of_Santa_Fiora",
+        "use": "Bosio II Sforza held the county in 1529."
+      },
+      {
+        "url": "https://www.treccani.it/enciclopedia/senigallia/",
+        "use": "Della Rovere lordship of Senigallia. The mapped coastal footprint is approximate."
+      },
+      {
+        "url": "https://www.treccani.it/enciclopedia/novi-ligure_(Enciclopedia-Italiana)/",
+        "use": "Novi returned to Genoa after the 1528 change in government."
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Gavi,_Piedmont",
+        "use": "Gavi returned to Genoa in 1528."
+      },
+      {
+        "url": "https://www.treccani.it/enciclopedia/fieschi_(Enciclopedia-Italiana)/",
+        "use": "The Torriglia branch of the Fieschi held inland territories before its downfall in 1547."
+      }
+    ],
+    "limitations": [
+      "Thirty mapped jurisdictions or groups of holdings and 206 settlements. Town affiliations are documented in the jurisdiction audit. Earlier sectors remain where there is insufficient evidence to place the intervening frontier.",
+      "The reference’s stripes and dates show successive holders and temporary occupations. This layer uses political assignments near the settlement rather than combining earlier expansion phases.",
+      "Uncoloured areas, including Swiss holdings and smaller fiefs outside the mapped regions, are outside this reconstruction. Local borders, transitions during 1529, and overseas possessions are simplified.",
+      "Settlement points locate towns using modern coordinates. Names are retained across snapshots where practical. State affiliation follows the reconstructed outline and may simplify local dependencies.",
+      "GSHHG river geometry approximates the historical Po corridor next to Piacenza and in the western Polesine. The present delta and modern political boundaries were excluded from this treatment.",
+      "The Milan–Genoa–Papal frontier uses dated locality assignments. The footprints of smaller fiefs and the surveyed extent of the Apennine frontier remain uncertain. The Cisa and Brattello passes orient an approximate ridge segment. The Bobbio, Bardi, Compiano and Ottone footprints show approximate local holdings, and Ottone’s exact lordship in 1529 remains uncertain."
+    ],
+    "cities": "data/1529/cities.geojson",
+    "profiles": "data/1529/profiles.json",
+    "audit": "data/1529/AUDIT.md"
   }
 }

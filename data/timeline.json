@@ -1,0 +1,94 @@
+{
+  "1402": {
+    "title": "Death of Gian Galeazzo Visconti",
+    "events": [
+      {
+        "position": [
+          44.48,
+          11.28
+        ],
+        "place": "Casalecchio di Reno",
+        "title": "Battle of Casalecchio",
+        "date": "26 June 1402",
+        "summary": "Milan defeated Bologna and its Florentine allies. The victory opened Bologna to Gian Galeazzo Visconti’s forces.",
+        "source": "https://en.wikipedia.org/wiki/Battle_of_Casalecchio"
+      },
+      {
+        "position": [
+          45.36,
+          9.32
+        ],
+        "place": "Melegnano",
+        "title": "Death of Gian Galeazzo Visconti",
+        "date": "3 September 1402",
+        "summary": "The first duke of Milan died at Melegnano. His sons inherited divided holdings, and Milan lost much of the territory he had acquired.",
+        "source": "https://en.wikipedia.org/wiki/Gian_Galeazzo_Visconti"
+      }
+    ]
+  },
+  "1454": {
+    "title": "Peace of Lodi",
+    "events": [
+      {
+        "position": [
+          45.31,
+          9.503
+        ],
+        "place": "Lodi",
+        "title": "Peace of Lodi",
+        "date": "9 April 1454",
+        "summary": "Milan and Venice ended their war. Venice recognized Francesco Sforza as duke of Milan, and the treaty established the Adda as the main dividing line between the two powers.",
+        "source": "https://www.britannica.com/event/Peace-of-Lodi"
+      },
+      {
+        "position": [
+          45.438,
+          12.335
+        ],
+        "place": "Venice",
+        "title": "Formation of the Italian League",
+        "date": "30 August 1454",
+        "summary": "Milan, Venice and Florence formed a defensive league after the peace. The Papal States and Naples also joined the agreement.",
+        "source": "https://en.wikipedia.org/wiki/Italic_League"
+      }
+    ]
+  },
+  "1529": {
+    "title": "Peace of Cambrai",
+    "events": [
+      {
+        "position": [
+          50.176,
+          3.235
+        ],
+        "place": "Cambrai",
+        "title": "Peace of Cambrai",
+        "date": "August 1529",
+        "summary": "Louise of Savoy and Margaret of Austria negotiated peace between Francis I and Charles V. France renounced its claims in Italy, ending its part in the War of the League of Cognac.",
+        "source": "https://www.britannica.com/event/Treaty-of-Cambrai"
+      },
+      {
+        "position": [
+          41.385,
+          2.17
+        ],
+        "place": "Barcelona",
+        "title": "Treaty of Barcelona",
+        "date": "June 1529",
+        "summary": "Clement VII and Charles V reached their agreement at Barcelona. Charles undertook to restore the Medici in Florence. Clement renewed Charles’s investiture in Naples.",
+        "source": "https://en.wikipedia.org/wiki/Treaty_of_Barcelona_(1529)"
+      },
+      {
+        "position": [
+          43.77,
+          11.25
+        ],
+        "place": "Florence",
+        "title": "Siege of Florence",
+        "date": "October 1529",
+        "summary": "Imperial and papal forces laid siege to the Florentine republic. The city held out until August 1530.",
+        "source": "https://en.wikipedia.org/wiki/Siege_of_Florence_(1529%E2%80%931530)"
+      }
+    ]
+  }
+}

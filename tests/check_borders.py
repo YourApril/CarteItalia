@@ -124,3 +124,98 @@ for coords in [(10.67, 45.65), (12.44, 45.30)]:  # Shared Garda and open Adriati
 for coords in [(14.795, 41.13), (13.66, 41.45)]:  # Benevento and Pontecorvo
     point = shapely.Point(coords)
     assert political["Papal States"].contains(point) and not political["Naples"].covers(point)
+
+# Validate the partial 1402 reconstruction and its key political distinctions.
+early_features = json.loads((path.parents[1] / "1402/territories.geojson").read_text())["features"]
+early = {f["properties"]["name"]: shape(f["geometry"]) for f in early_features}
+assert all(shapely.is_valid(list(early.values())))
+assert shapely.coverage_is_valid(list(early.values()), gap_width=0.00001)
+for region, coords in [
+    ("Duchy of Milan and Visconti holdings", (11.34, 44.50)),  # Bologna
+    ("Duchy of Milan and Visconti holdings", (10.40, 43.72)),  # Pisa
+    ("Duchy of Milan and Visconti holdings", (11.33, 43.32)),  # Siena
+    ("Republic of Venice", (12.16, 45.67)),  # Treviso
+    ("Lordship of Padua", (11.88, 45.41)),
+    ("Lordship of Lucca", (10.50, 43.84)),
+    ("Republic of Florence", (11.25, 43.77)),
+    ("Kingdom of Naples", (14.25, 40.85)),
+    ("Kingdom of Sicily", (13.35, 38.12)),  # Palermo
+]:
+    assert early[region].covers(shapely.Point(coords)), (region, coords)
+
+# The Cambrai overlay separates acquisitions shown in different phases on the source map.
+late_features = json.loads((path.parents[1] / "1529/territories.geojson").read_text())["features"]
+late = {f["properties"]["name"]: shape(f["geometry"]) for f in late_features}
+assert all(shapely.is_valid(list(late.values())))
+late_context = shape(json.loads((path.parents[1] / "1529/context.geojson").read_text()))
+assert shapely.coverage_is_valid([*late.values(), late_context], gap_width=0.00001)
+for name, region, coords in [
+    ("Cremona", "Duchy of Milan", (10.02, 45.13)),
+    ("Rovigo", "Republic of Venice", (11.79, 45.07)),
+    ("Parma", "Papal States", (10.33, 44.80)),
+    ("Piacenza", "Papal States", (9.69, 45.05)),
+    ("Ravenna", "Papal States", (12.20, 44.416)),
+    ("Cervia", "Papal States", (12.35, 44.26)),
+    ("Bologna", "Papal States", (11.34, 44.50)),
+    ("Senigallia", "Duchy of Urbino", (13.216, 43.715)),
+    ("Reggio", "Este domains", (10.63, 44.70)),
+    ("Novi", "Republic of Genoa", (8.786, 44.761)),
+    ("Gavi", "Republic of Genoa", (8.802, 44.688)),
+    ("Bobbio", "March of Bobbio", (9.386, 44.769)),
+    ("Ottone", "Ottone and upper Trebbia fiefs", (9.331, 44.624)),
+    ("Bardi", "Landi fiefs", (9.73, 44.63)),
+    ("Compiano", "Landi fiefs", (9.66, 44.50)),
+    ("Torriglia", "Fieschi fiefs", (9.158, 44.52)),
+    ("Santo Stefano d’Aveto", "Fieschi fiefs", (9.451, 44.547)),
+    ("Borgo Val di Taro", "Fieschi fiefs", (9.769, 44.489)),
+    ("Pontremoli", "Duchy of Milan", (9.883, 44.376)),
+    ("Savona", "Republic of Genoa", (8.48, 44.31)),
+    ("Siena", "Republic of Siena", (11.33, 43.32)),
+    ("Pietrasanta", "Republic of Florence", (10.229, 43.958)),
+    ("Guastalla", "County of Guastalla", (10.65, 44.92)),
+    ("Alba", "Marquisate of Montferrat", (8.035, 44.70)),
+    ("Carmagnola", "Marquisate of Saluzzo", (7.721, 44.845)),
+    ("Rovereto", "County of Tyrol", (11.044, 45.887)),
+    ("Riva del Garda", "Prince-Bishopric of Trent", (10.841, 45.886)),
+    ("Gubbio", "Duchy of Urbino", (12.57239, 43.35232)),
+    ("Fano", "Papal States", (13.02, 43.84)),
+    ("Mdina", "Kingdom of Sicily", (14.402, 35.886)),
+    ("Gozo", "Kingdom of Sicily", (14.239, 36.044)),
+    ("Fiorentino", "Republic of San Marino", (12.457, 43.911)),
+    ("Montegiardino", "Republic of San Marino", (12.486, 43.908)),
+    ("Serravalle", "Republic of San Marino", (12.48, 43.969)),
+    ("Faetano", "Republic of San Marino", (12.498, 43.927)),
+    ("Po north bank by Piacenza", "Duchy of Milan", (9.68, 45.10)),
+    ("Po south bank by Piacenza", "Papal States", (9.694, 45.052)),
+    ("Po north bank in Polesine", "Republic of Venice", (11.6, 44.90)),
+    ("Po south bank in Polesine", "Este domains", (11.6, 44.88)),
+    ("Florence", "Republic of Florence", (11.25, 43.77)),
+]:
+    assert late[region].covers(shapely.Point(coords)), name
+
+for name, coordinates in [
+    ("Bellinzona", (9.02, 46.19)),
+    ("Sondrio", (9.87, 46.17)),
+    ("Bormio", (10.37, 46.47)),
+    ("Chiavenna", (9.40, 46.32)),
+    ("Serravalle Scrivia", (8.857, 44.722)),
+]:
+    assert late_context.covers(shapely.Point(coordinates)), name
+
+late_profiles = json.loads((path.parents[1] / "1529/profiles.json").read_text())
+late_cities = json.loads((path.parents[1] / "1529/cities.geojson").read_text())["features"]
+assert set(late_profiles) == {f["properties"]["region"] for f in late_features}
+settlement_index = {f["properties"]["name"]: f["properties"] for f in late_cities}
+assert len(settlement_index) == len(late_cities)
+for f in late_features:
+    properties = f["properties"]
+    assert settlement_index[properties["seat"]]["state"] == properties["name"], properties
+for name, state in [
+    ("Carpi", "Este domains"),
+    ("Asti", "County of Asti"),
+    ("Camerino", "Duchy of Camerino"),
+    ("Pesaro", "Duchy of Urbino"),
+    ("Senigallia", "Duchy of Urbino"),
+    ("Santa Fiora", "County of Santa Fiora"),
+]:
+    assert settlement_index[name]["state"] == state, name

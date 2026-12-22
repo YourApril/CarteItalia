@@ -65,6 +65,30 @@ for state in states:
 
 assert len(areas) == len(states)
 assert len(set(colors.values())) == len(colors)
+major_colors = {
+    "Republic of Florence": "#a25c2d",
+    "Duchy of Milan": "#375a8c",
+    "Papal States": "#a48b3b",
+    "Republic of Venice": "#8a3338",
+    "Kingdom of Naples": "#624c6e",
+    "Este domains": "#173028",
+    "Republic of Genoa": "#cacac6",
+}
+for year in (1402, 1454, 1529):
+    snapshot = json.loads((root / f"data/{year}/territories.geojson").read_text())
+    palette = {f["properties"]["name"]: f["properties"]["color"] for f in snapshot["features"]}
+    assert len(set(palette.values())) == len(palette), year
+    expected = major_colors
+    if year == 1402:
+        expected = {**major_colors, "Duchy of Milan and Visconti holdings": major_colors["Duchy of Milan"]}
+        expected = {name: expected[name] for name in palette if name in expected}
+        assert len(expected) == 4
+    if year == 1454:
+        expected = {name: color for name, color in major_colors.items() if name != "Este domains"}
+        expected["Este domains · Ferrara, Modena and Reggio"] = major_colors["Este domains"]
+    for name, color in expected.items():
+        assert palette[name] == color, (year, name)
+
 for state in states:
     props = state["properties"]
     assert props["region"] and props["type"]

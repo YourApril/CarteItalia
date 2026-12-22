@@ -18,13 +18,34 @@ def check(browser, width, height):
             L.Map.addInitHook(function () { window.testMap = this; });
         });
     """)
-    page.goto(sys.argv[1])
+    page.goto(sys.argv[1] + "?year=1402")
+    expect(page.locator('[data-year="1402"]')).to_have_count(0)
+    expect(page.locator('[data-year="1454"]')).to_have_attribute("aria-pressed", "true")
     find = page.locator
 
     def panel(show):
         if find("#panel").is_visible() != show:
             find("#open" if show else "#close").click()
         expect(find("#panel")).to_be_visible(visible=show)
+
+    def set_map_view():
+        page.evaluate("""() => {
+            window.mapBeforeDateSwitch = testMap;
+            testMap.setView([44.4, 11.6], 7.25, { animate: false });
+        }""")
+        return map_view()
+
+    def map_view():
+        return page.evaluate("""() => {
+            const center = testMap.getCenter();
+            return [center.lat, center.lng, testMap.getZoom()];
+        }""")
+
+    def assert_map_view(expected):
+        assert page.evaluate("window.mapBeforeDateSwitch === testMap")
+        actual = map_view()
+        assert actual[2] == expected[2], (expected, actual)
+        assert all(abs(a - b) < 1e-5 for a, b in zip(actual[:2], expected[:2])), (expected, actual)
 
     def search(query, result):
         panel(True)
@@ -36,6 +57,13 @@ def check(browser, width, height):
     cities = find(".leaflet-places-pane .leaflet-interactive")
     expect(find("#legend button")).to_have_count(26)
     expect(regions).to_have_count(26)
+    assert page.evaluate("""() => {
+        const center = testMap.getCenter();
+        const bounds = testMap.getBounds();
+        return center.distanceTo([41.893, 12.482]) < 3000 &&
+            bounds.contains([46.9, 7.0]) && bounds.contains([36.6, 15.1]) &&
+            bounds.contains([40.0, 8.15]) && bounds.contains([40.2, 18.5]);
+    }""")
     # Old CSS with the new markup produced a zero-height map and giant icons.
     assert find("#map").bounding_box()["height"] >= height * 0.9
     expect(find(".brand svg")).to_have_count(0)
@@ -129,7 +157,7 @@ def check(browser, width, height):
     find("#territories").click()
     find("#reset").click()
     expect(cities).to_have_count(2)
-    find("summary").click()
+    find("#settings summary").click()
     find("#basemap").select_option("plain")
     expect(find(".leaflet-relief-pane img")).to_have_count(0)
     find("#basemap").select_option("terrain")
@@ -147,15 +175,15 @@ def check(browser, width, height):
     expect(find("#capitals")).not_to_be_checked()
     expect(find(".citylabel").filter(has_text="Rome")).to_have_count(0)
     expect(find(".citylabel").filter(has_text="Florence")).to_be_visible()
-    find("summary").click()
+    find("#settings summary").click()
     panel(True)
     find("#show-states").click()
     expect(cities).to_have_count(175)
     expect(find(".citylabel")).to_have_count(175)
     panel(False)
-    find("summary").click()
+    find("#settings summary").click()
     find("#all").uncheck()
-    find("summary").click()
+    find("#settings summary").click()
     expect(cities).to_have_count(26)
     find("#seats").click()
     expect(cities).to_have_count(26)
@@ -232,7 +260,7 @@ def check(browser, width, height):
             route.fulfill(body=tile, content_type="application/x-protobuf")
 
     page.route(tiles, tile_response)
-    find("summary").click()
+    find("#settings summary").click()
     for style in ["dark", "light", "osm-terrain"]:
         find("#basemap").select_option(style)
         canvas = find("canvas.leaflet-tile-loaded").first
@@ -264,6 +292,83 @@ def check(browser, width, height):
     find("#basemap").select_option("satellite")
     find("#plus").click()  # Request fresh tiles beyond the browser image cache.
     expect(find("#basemap")).to_have_value("terrain")
+    find("#no-labels").check()
+    expect(find(".citylabel:visible")).to_have_count(0)
+    find("#basemap").select_option("plain")
+    find("#opacity").fill("0.25")
+    find("#all").check()
+    panel(True)
+    find("#sort").select_option("type")
+    find("#legend").get_by_role("checkbox", name="Show Republic of Florence").uncheck()
+    panel(False)
+    find("#seats").click()
+    expected_view = set_map_view()
+    outline = find(".coast, .shoreline").evaluate_all("paths => paths.map(path => path.getAttribute('d'))")
+    assert len(outline) == 3
+    find('[data-year="1529"]').click()
+    expect(find('[data-year="1529"]')).to_have_attribute("aria-pressed", "true")
+    expect(find("#seats")).to_have_attribute("aria-pressed", "true")
+    expect(regions).to_have_count(0)
+    assert_map_view(expected_view)
+    assert find(".coast, .shoreline").evaluate_all("paths => paths.map(path => path.getAttribute('d'))") == outline
+
+    expect(find("#basemap")).to_have_value("plain")
+    expect(find("#opacity")).to_have_value("0.25")
+    expect(find("#sort")).to_have_value("type")
+    expect(find("#settings")).to_have_attribute("open", "")
+    expect(find("#all")).to_be_checked()
+    expect(find("#no-labels")).to_be_checked()
+    expect(find(".leaflet-places-pane .leaflet-interactive:visible")).to_have_count(0)
+    panel(True)
+    expect(find("#legend button")).to_have_count(30)
+    expect(find("#legend input:checked")).to_have_count(22)
+    expect(find("#legend").get_by_role("checkbox", name="Show Duchy of Milan")).to_be_checked()
+    expect(find("#legend").get_by_role("checkbox", name="Show Republic of Florence")).not_to_be_checked()
+    expect(find("#legend").get_by_role("checkbox", name="Show County of Guastalla")).not_to_be_checked()
+    panel(False)
+    find("#territories").click()
+    expect(regions).to_have_count(22)
+    expect(find("path[fill-opacity='0.25']")).to_have_count(22)
+    panel(True)
+    find("#legend").get_by_role("button", name="Duchy of Milan", exact=True).click()
+    expect(find(".profile-ruler")).to_have_text("Francesco II Sforza")
+    search("Parma", "Parma")
+    expect(find(".profile-ruler")).to_have_text("Pope Clement VII")
+    event_view = map_view()
+    expect(find("#historical-events summary")).to_have_text("1529 events")
+    find("#historical-events summary").click()
+    for event in ["Treaty of Barcelona", "Siege of Florence", "Peace of Cambrai"]:
+        find("#events").get_by_role("button", name=event, exact=True).click()
+        expect(find(".profile-title")).to_have_text(event)
+        assert map_view() == event_view
+    expect(find(".profile-title")).to_have_text("Peace of Cambrai")
+    expect(find(".profile-link")).to_have_attribute("href", "https://www.britannica.com/event/Treaty-of-Cambrai")
+    find("#hide-states").click()
+    expect(regions).to_have_count(0)
+    find("#show-states").click()
+    panel(False)
+    find("#no-labels").uncheck()
+    find("#settings summary").click()
+    find("#seats").click()
+    expect(regions).to_have_count(0)
+    expect(find(".capital:visible")).to_have_count(30)
+    expected_view = set_map_view()
+    find('[data-year="1454"]').click()
+    expect(find('[data-year="1454"]')).to_have_attribute("aria-pressed", "true")
+    expect(find("#seats")).to_have_attribute("aria-pressed", "true")
+    expect(find(".capital:visible")).to_have_count(26)
+    assert_map_view(expected_view)
+    expect(find("#historical-events summary")).to_have_text("1454 events")
+    panel(True)
+    expect(find("#legend").get_by_role("checkbox", name="Show Lordship of Carpi")).to_be_checked()
+    event_view = map_view()
+    for event in ["Peace of Lodi", "Formation of the Italian League"]:
+        find("#events").get_by_role("button", name=event, exact=True).click()
+        expect(find(".profile-title")).to_have_text(event)
+        assert map_view() == event_view
+    panel(False)
+    find("#territories").click()
+    expect(regions).to_have_count(26)
     # At minimum zoom, a long pan must stop inside the regional extent.
     if width >= 650:
         page.set_viewport_size({"width": 2400, "height": 1000})
@@ -279,6 +384,7 @@ def check(browser, width, height):
         west, south, east, north = result
         # Leaflet rounds projected bounds to the nearest pixel.
         assert -32.1 <= west < east <= 62.1 and 17.9 <= south < north <= 72.1, result
+    assert not any("/data/1402/" in url for url in assets)
     assert not errors, errors
     print(f"Passed at {width} x {height}")
     page.close()

@@ -2,7 +2,11 @@
 
 ## Read the historical evidence
 
-The atlas covers one date. The main map of *Italy 1454 after the Peace of Lodi* (Plate 68) guides the reconstruction alongside the [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg). Plate 68’s Church inset depicts about 1430, and its Florentine inset spans several centuries. Dated local histories help resolve which holdings belong in 1454.
+The 1454 tab contains the main political reconstruction. The 1402 dataset and timeline remain in the repository while that view is disabled. The date buttons in index.html determine the available views. The 1529 tab covers the Peace of Cambrai and 30 jurisdictions or groups of holdings and 206 settlements. The 1529 audit records the evidence for each jurisdiction, how the Po segments were revised, and which frontiers remain uncertain. Approximate borders and omissions are documented in the source register. Event names, dates, coordinates and links are in the timeline dataset. [Timeline data](data/timeline.json) · [1529 historical audit](data/1529/AUDIT.md)
+
+Date tabs keep one Leaflet map and load political data on demand. Visibility follows the region identifiers shared across years. When any current region is hidden, only currently visible regions carry forward, and newly available regions start hidden. When all current regions are visible, the destination starts fully visible.
+
+The main map of *Italy 1454 after the Peace of Lodi* (Plate 68) guides the reconstruction alongside the [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg). Plate 68’s Church inset depicts about 1430, and its Florentine inset spans several centuries. Dated local histories help resolve which holdings belong in 1454.
 
 | Map symbol | Meaning |
 | --- | --- |
@@ -12,7 +16,7 @@ The atlas covers one date. The main map of *Italy 1454 after the Peace of Lodi* 
 
 Coastal strokes smooth small bends at screen scale. The Venetian Lagoon is shown as a continuous political area with a generalized edge along its seaward barrier. Inland lakes wholly enclosed by one state are included in its selectable area. Lesina and Varano in Naples are treated similarly across their narrow sea inlets. Water remains visible on the basemaps. The source GeoJSON retains the physical shores and lake outlines. Town records can establish who held neighbouring settlements while leaving the route between them uncertain. The source register records those limits.
 
-The political palette uses deep blue, burgundy, antique gold, forest green and ivory. Nearby shades distinguish neighbouring states.
+Use orange for Florence, blue for Milan, yellow for the Papal States, red for Venice, muted purple for Naples, green for the Este domains and white for Genoa. Use dark shades, with the deep green used by the earlier Este palette. Keep those colours consistent across dates. Use related shades for documented ties and distinguish neighbouring states. For example, 1454 papal fiefs use lighter yellows and the crowns held by Charles V in 1529 use distinct purples.
 
 ### Where authority was divided
 
@@ -45,9 +49,10 @@ The original v0.4.0 map had overlapping polygons, displaced islands and offshore
 ```sh
 npm install --prefix .local-gis --no-save --ignore-scripts topojson-server@3.0.1 topojson-client@3.1.0
 NODE_PATH=.local-gis/node_modules node tools/pack-map.cjs
+NODE_PATH=.local-gis/node_modules node tools/pack-map.cjs --year=1529
 ```
 
-Commit the edited sources together with `atlas.topojson` and `map.gz`. Browsers stream the compressed bundle or fall back to the uncompressed atlas and cities. Both paths include the profiles.
+Commit the edited sources together with `atlas.topojson` and `map.gz`. Browsers stream the compressed bundle or fall back to the uncompressed atlas and cities. Both paths include the profiles. The 1454 packing command also writes the shared physical coastline. Both dates use this same asset and its outlines, independently of the political borders.
 
 For another year, create a sibling directory under `data/`, register the sources and update the packer, map date, page text and preloads together. Review date-specific tests and reconstruction rules before reusing them.
 
@@ -60,6 +65,7 @@ python3 tests/check_data.py
 python3 tests/check_borders.py
 python3 tools/rebuild-1454.py --check
 NODE_PATH=.local-gis/node_modules node tools/pack-map.cjs --check
+NODE_PATH=.local-gis/node_modules node tools/pack-map.cjs --year=1529 --check
 python3 tests/smoke.py http://127.0.0.1:3001/
 ```
 
