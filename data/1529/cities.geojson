@@ -200,5 +200,9 @@
 {"type":"Feature","properties":{"name":"Novi","major":false,"wikipedia":"Novi_Ligure","state":"Republic of Genoa"},"geometry":{"type":"Point","coordinates":[8.786,44.761]}},
 {"type":"Feature","properties":{"name":"Torriglia","major":false,"wikipedia":"Torriglia","state":"Fieschi fiefs"},"geometry":{"type":"Point","coordinates":[9.158,44.52]}},
 {"type":"Feature","properties":{"name":"Santo Stefano d’Aveto","major":false,"wikipedia":"Santo_Stefano_d%27Aveto","state":"Fieschi fiefs"},"geometry":{"type":"Point","coordinates":[9.451,44.547]}},
-{"type":"Feature","properties":{"name":"Borgo Val di Taro","major":false,"wikipedia":"Borgo_Val_di_Taro","state":"Fieschi fiefs"},"geometry":{"type":"Point","coordinates":[9.769,44.489]}}
+{"type":"Feature","properties":{"name":"Borgo Val di Taro","major":false,"wikipedia":"Borgo_Val_di_Taro","state":"Fieschi fiefs"},"geometry":{"type":"Point","coordinates":[9.769,44.489]}},
+{"type":"Feature","properties":{"name":"Bobbio","major":false,"state":"March of Bobbio","wikipedia":"Bobbio"},"geometry":{"type":"Point","coordinates":[9.386,44.769]}},
+{"type":"Feature","properties":{"name":"Bardi","major":false,"state":"Landi fiefs","wikipedia":"Bardi,_Emilia-Romagna"},"geometry":{"type":"Point","coordinates":[9.73,44.63]}},
+{"type":"Feature","properties":{"name":"Compiano","major":false,"state":"Landi fiefs","wikipedia":"Compiano"},"geometry":{"type":"Point","coordinates":[9.66,44.5]}},
+{"type":"Feature","properties":{"name":"Ottone","major":false,"state":"Ottone and upper Trebbia fiefs","wikipedia":"Ottone,_Emilia-Romagna"},"geometry":{"type":"Point","coordinates":[9.331,44.624]}}
 ]}

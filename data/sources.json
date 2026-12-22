@@ -349,12 +349,12 @@
       }
     ],
     "limitations": [
-      "Twenty-seven mapped jurisdictions or groups of holdings and 202 settlements. Town affiliations are documented in the jurisdiction audit. Earlier sectors remain where there is insufficient evidence to place the intervening frontier.",
+      "Thirty mapped jurisdictions or groups of holdings and 206 settlements. Town affiliations are documented in the jurisdiction audit. Earlier sectors remain where there is insufficient evidence to place the intervening frontier.",
       "The reference’s stripes and dates show successive holders and temporary occupations. This layer uses political assignments near the settlement rather than combining earlier expansion phases.",
       "Uncoloured areas, including Swiss holdings and smaller fiefs outside the mapped regions, are outside this reconstruction. Local borders, transitions during 1529, and overseas possessions are simplified.",
       "Settlement points locate towns using modern coordinates. Names are retained across snapshots where practical. State affiliation follows the reconstructed outline and may simplify local dependencies.",
       "GSHHG river geometry approximates the historical Po corridor next to Piacenza and in the western Polesine. The present delta and modern political boundaries were excluded from this treatment.",
-      "The Milan–Genoa–Papal frontier uses dated locality assignments. The footprints of smaller fiefs and the surveyed extent of the Apennine frontier remain uncertain. The Cisa and Brattello passes orient an approximate ridge segment."
+      "The Milan–Genoa–Papal frontier uses dated locality assignments. The footprints of smaller fiefs and the surveyed extent of the Apennine frontier remain uncertain. The Cisa and Brattello passes orient an approximate ridge segment. The Bobbio, Bardi, Compiano and Ottone footprints show approximate local holdings, and Ottone’s exact lordship in 1529 remains uncertain."
     ],
     "cities": "data/1529/cities.geojson",
     "profiles": "data/1529/profiles.json",

@@ -161,6 +161,10 @@ for name, region, coords in [
     ("Reggio", "Este domains", (10.63, 44.70)),
     ("Novi", "Republic of Genoa", (8.786, 44.761)),
     ("Gavi", "Republic of Genoa", (8.802, 44.688)),
+    ("Bobbio", "March of Bobbio", (9.386, 44.769)),
+    ("Ottone", "Ottone and upper Trebbia fiefs", (9.331, 44.624)),
+    ("Bardi", "Landi fiefs", (9.73, 44.63)),
+    ("Compiano", "Landi fiefs", (9.66, 44.50)),
     ("Torriglia", "Fieschi fiefs", (9.158, 44.52)),
     ("Santo Stefano d’Aveto", "Fieschi fiefs", (9.451, 44.547)),
     ("Borgo Val di Taro", "Fieschi fiefs", (9.769, 44.489)),
@@ -194,11 +198,7 @@ for name, coordinates in [
     ("Sondrio", (9.87, 46.17)),
     ("Bormio", (10.37, 46.47)),
     ("Chiavenna", (9.40, 46.32)),
-    ("Bobbio", (9.386, 44.769)),
-    ("Ottone", (9.331, 44.624)),
     ("Serravalle Scrivia", (8.857, 44.722)),
-    ("Bardi", (9.73, 44.63)),
-    ("Compiano", (9.66, 44.50)),
 ]:
     assert late_context.covers(shapely.Point(coordinates)), name
 

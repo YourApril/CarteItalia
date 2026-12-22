@@ -160,5 +160,23 @@
     "ruler": "The Fieschi of Torriglia",
     "summary": "This group shows separate holdings of a Genoese noble house in the upper Scrivia, Aveto and Taro valleys. Their local boundaries are approximate.",
     "source": "https://www.treccani.it/enciclopedia/fieschi_(Enciclopedia-Italiana)/"
+  },
+  "Bobbio": {
+    "office": "Local lords",
+    "ruler": "The Dal Verme",
+    "summary": "The Dal Verme returned to Bobbio in 1525. Treccani dates Federico’s grant of the county by Francesco II Sforza to 1532. The map shows the earlier local holding with an approximate footprint.",
+    "source": "https://it.wikipedia.org/wiki/Storia_di_Bobbio"
+  },
+  "Landi lands": {
+    "office": "Local lords",
+    "ruler": "The Landi of Bardi and Compiano",
+    "summary": "The 1491 division separated Bardi and Compiano into distinct possessions of the Landi family. The atlas groups the two seats in separate approximate footprints. Their branches joined through marriage in 1532.",
+    "source": "https://www.treccani.it/enciclopedia/landi_(Enciclopedia-Italiana)/"
+  },
+  "Ottone": {
+    "office": "Local lordship",
+    "ruler": "1529 holder uncertain",
+    "summary": "The upper Trebbia contained local castle fiefs associated with the Malaspina and Fieschi. The exact holder of Ottone in 1529 and the area of the local jurisdiction are uncertain.",
+    "source": "https://it.wikipedia.org/wiki/Ottone_(Italia)"
   }
 }
