@@ -4,6 +4,8 @@
 
 The 1454 tab contains the main political reconstruction. The 1402 tab shows seven selected jurisdictions as well as events. Its borders are approximate and use the supplied French-labelled map as a guide. The 1529 tab covers the Peace of Cambrai and 27 jurisdictions and 202 settlements. The 1529 audit records the evidence for each jurisdiction, how the Po segments were revised, and which frontiers remain uncertain. Approximate borders and omissions are documented in the source register. Event names, dates, coordinates and links are in the timeline dataset. [Timeline data](data/timeline.json) · [1529 historical audit](data/1529/AUDIT.md)
 
+Date tabs keep one Leaflet map and load political data on demand. Visibility follows the region identifiers shared across years. When any current region is hidden, only currently visible regions carry forward, and newly available regions start hidden. When all current regions are visible, the destination starts fully visible.
+
 The main map of *Italy 1454 after the Peace of Lodi* (Plate 68) guides the reconstruction alongside the [Touring Club Italiano map of 1454](https://commons.wikimedia.org/wiki/File:Map_Italy_in_1454-_Touring_Club_Italiano_CART-TRC-46.jpg). Plate 68’s Church inset depicts about 1430, and its Florentine inset spans several centuries. Dated local histories help resolve which holdings belong in 1454.
 
 | Map symbol | Meaning |
@@ -14,7 +16,7 @@ The main map of *Italy 1454 after the Peace of Lodi* (Plate 68) guides the recon
 
 Coastal strokes smooth small bends at screen scale. The Venetian Lagoon is shown as a continuous political area with a generalized edge along its seaward barrier. Inland lakes wholly enclosed by one state are included in its selectable area. Lesina and Varano in Naples are treated similarly across their narrow sea inlets. Water remains visible on the basemaps. The source GeoJSON retains the physical shores and lake outlines. Town records can establish who held neighbouring settlements while leaving the route between them uncertain. The source register records those limits.
 
-Use orange for Florence, blue for Milan, yellow for the Papal States, red for Venice, muted purple for Naples, green for the Este domains and white for Genoa. Keep those colours consistent across dates. Use related shades for documented ties and distinguish neighbouring states. For example, 1454 papal fiefs use lighter yellows and the crowns held by Charles V in 1529 use distinct purples.
+Use orange for Florence, blue for Milan, yellow for the Papal States, red for Venice, muted purple for Naples, green for the Este domains and white for Genoa. Use dark shades, with the deep green used by the earlier Este palette. Keep those colours consistent across dates. Use related shades for documented ties and distinguish neighbouring states. For example, 1454 papal fiefs use lighter yellows and the crowns held by Charles V in 1529 use distinct purples.
 
 ### Where authority was divided
 

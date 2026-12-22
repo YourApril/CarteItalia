@@ -66,13 +66,13 @@ for state in states:
 assert len(areas) == len(states)
 assert len(set(colors.values())) == len(colors)
 major_colors = {
-    "Republic of Florence": "#c36f36",
-    "Duchy of Milan": "#426da9",
-    "Papal States": "#c6a847",
-    "Republic of Venice": "#a63d43",
-    "Kingdom of Naples": "#765b85",
-    "Este domains": "#447747",
-    "Republic of Genoa": "#f3f3ef",
+    "Republic of Florence": "#a25c2d",
+    "Duchy of Milan": "#375a8c",
+    "Papal States": "#a48b3b",
+    "Republic of Venice": "#8a3338",
+    "Kingdom of Naples": "#624c6e",
+    "Este domains": "#173028",
+    "Republic of Genoa": "#cacac6",
 }
 for year in (1402, 1454, 1529):
     snapshot = json.loads((root / f"data/{year}/territories.geojson").read_text())

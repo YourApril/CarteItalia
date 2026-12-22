@@ -1,11 +1,12 @@
 const $ = (id) => document.getElementById(id);
 const narrow = matchMedia("(max-width: 900px)");
 
-export function setupPanel(map, states, refresh, initiallyOpen = !narrow.matches) {
+export function setupPanel(map, states, refresh, initiallyOpen = !narrow.matches, visible = null) {
   function panel(open) {
+    const resized = $("panel").hidden === open;
     $("panel").hidden = !open;
     $("open").hidden = open;
-    map.invalidateSize({ animate: false });
+    if (resized) map.invalidateSize({ animate: false });
   }
   $("close").onclick = () => panel(false);
   $("open").onclick = () => panel(true);
@@ -27,7 +28,7 @@ export function setupPanel(map, states, refresh, initiallyOpen = !narrow.matches
     const toggle = document.createElement("input");
     toggle.type = "checkbox";
     toggle.setAttribute("aria-label", "Show " + name);
-    toggle.checked = true;
+    toggle.checked = visible === null || visible.has(region);
     toggle.onchange = refresh;
     state.toggle = toggle;
     row.append(button, toggle);

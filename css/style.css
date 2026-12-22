@@ -662,14 +662,6 @@ label:has(input:disabled) {
 .hide-labels .leaflet-tooltip-pane .event-label {
   visibility: hidden !important;
 }
-.event-view header nav,
-.event-view .key,
-.event-view #panel .search,
-.event-view #panel .bulk,
-.event-view #legend,
-.event-view #count {
-  display: none;
-}
 #events {
   flex: 1;
   overflow: auto;
@@ -684,9 +676,6 @@ label:has(input:disabled) {
 .political-settings {
   display: grid;
   gap: 14px;
-}
-.event-view .political-settings {
-  display: none;
 }
 
 #historical-events {
