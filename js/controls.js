@@ -63,7 +63,7 @@ export function setupPanel(map, states, refresh, initiallyOpen = !narrow.matches
   };
 }
 
-export function setupControls(map, bounds, states, refresh, clearSelection) {
+export function setupControls(map, resetView, states, refresh, clearSelection) {
   function sync() {
     $("zoom").value = map.getZoom();
     $("level").textContent = map.getZoom().toFixed(2);
@@ -74,7 +74,7 @@ export function setupControls(map, bounds, states, refresh, clearSelection) {
   $("minus").onclick = () => map.zoomOut();
   $("reset").onclick = () => {
     clearSelection();
-    map.fitBounds(bounds());
+    resetView();
   };
   function syncZoomMinimum() {
     $("zoom").min = map.getMinZoom();

@@ -1,6 +1,6 @@
-import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.7.3";
-import { setupSearch } from "./search.js?v=1.7.3";
-import { borderBuilder, coastlinePath, generalizeVenetianCoast } from "./borders.js?v=1.7.3";
+import { setupControls, setupPanel, placeLabels } from "./controls.js?v=1.8.0";
+import { setupSearch } from "./search.js?v=1.8.0";
+import { borderBuilder, coastBorder, coastlinePath } from "./borders.js?v=1.8.0";
 
 const parameters = new URLSearchParams(location.search);
 const yearButtons = [...document.querySelectorAll("[data-year]")];
@@ -180,7 +180,7 @@ function basemap(map, atlas, coverage) {
 
     let streets;
     try {
-      ({ streets } = await import("./streets.js?v=1.7.3"));
+      ({ streets } = await import("./streets.js?v=1.8.0"));
     } catch {
       if (selector.value === value)
         switchBase("terrain", "OpenStreetMap unavailable.");
@@ -206,7 +206,7 @@ function basemap(map, atlas, coverage) {
   switchBase(selector.value);
 }
 
-function render([atlas, cities]) {
+function render([[atlas, cities], coast]) {
   const release = document.title.split(" · ").at(-1);
   const coverage = L.latLngBounds([18, -32], [72, 62]);
   const minimumZoom = 4;
@@ -246,26 +246,25 @@ function render([atlas, cities]) {
   map.on("moveend resize", arrange);
   let activeYear = year;
   let snapshotLayer;
-  let snapshotBounds;
   let seatsOnly = false,
     selected;
-  function bounds() {
-    if (snapshotBounds) return snapshotBounds.pad(0.1);
-    if (activeYear === 1529) return [[36.3, 4.4], [48, 19.1]];
-    return seatsOnly
-      ? [
-          [38, 5.6],
-          [47.8, 16],
-        ]
-      : [
-          [36.3, 4.4],
-          [47.7, 19.1],
-        ];
+  function resetView() {
+    const rome = L.latLng(41.893, 12.482);
+    const center = map.project(rome, 0);
+    // Symmetric projected bounds keep Rome at the centre while fitting Italy.
+    const corners = [[36.35, 6.6], [47.1, 18.6]].map(point => map.project(point, 0).subtract(center));
+    const radius = L.point(
+      Math.max(...corners.map(point => Math.abs(point.x))),
+      Math.max(...corners.map(point => Math.abs(point.y))),
+    );
+    const bounds = L.latLngBounds(map.unproject(center.subtract(radius), 0),
+      map.unproject(center.add(radius), 0));
+    map.setView(rome, map.getBoundsZoom(bounds, false, L.point(28, 64)), { animate: false });
   }
-  if (year === 1454) generalizeVenetianCoast(atlas);
-  basemap(map, atlas, coverage);
+  basemap(map, coast, coverage);
   const casing = renderer("edge-casing");
   const core = renderer("edges");
+  coastBorder(coast, casing, core).addTo(map);
   const fills = renderer("territories");
   function clearSelection() {
     selected?.getElement()?.classList.remove("selected");
@@ -387,7 +386,7 @@ function render([atlas, cities]) {
       && coverage.contains(savedView.slice(0, 2))) {
     map.setView(savedView.slice(0, 2), savedView[2], { animate: false });
   } else {
-    map.fitBounds(bounds());
+    resetView();
   }
   function addCity(state, { name, major, wikipedia }, coordinates) {
     const capital = name === state.seat;
@@ -439,7 +438,7 @@ function render([atlas, cities]) {
     if (capital) state.capital = city;
     entries.push([name, city.focus]);
   }
-  setupControls(map, bounds, states, refresh, clearSelection);
+  setupControls(map, resetView, states, refresh, clearSelection);
   mode(seatsOnly);
   setupSearch(entries);
   const settings = $("no-labels");
@@ -454,7 +453,7 @@ function render([atlas, cities]) {
   const yearRequests = new Map([[year, Promise.resolve([atlas, cities])]]);
   let requestedYear = year;
 
-  function addSnapshotEntry(layer, title, subtitle, description, url, color, position) {
+  function addSnapshotEntry(layer, title, subtitle, description, url, color) {
     function open() {
       clearSelection();
       selected = layer;
@@ -484,11 +483,7 @@ function render([atlas, cities]) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = title;
-    button.onclick = () => {
-      open();
-      const target = position ?? layer?.getLatLng?.();
-      if (target) map.panTo(target, { animate: false });
-    };
+    button.onclick = open;
     $("events").append(button);
     return open;
   }
@@ -522,10 +517,7 @@ function render([atlas, cities]) {
       if (!yearRequests.has(next)) {
         const request = next === 1402
           ? load(next, "territories.geojson").then(response => response.json())
-          : loadMap(next).then(view => {
-              if (next === 1454) generalizeVenetianCoast(view[0]);
-              return view;
-            });
+          : loadMap(next);
         yearRequests.set(next, request.catch(error => {
           yearRequests.delete(next);
           throw error;
@@ -560,7 +552,6 @@ function render([atlas, cities]) {
     activeYear = next;
     snapshotLayer?.remove();
     snapshotLayer = undefined;
-    snapshotBounds = undefined;
     prepareEvents();
     const panelName = snapshot ? "States and events" : "States";
     $("panel-title").textContent = panelName;
@@ -569,7 +560,6 @@ function render([atlas, cities]) {
     updateDateLabels(next, snapshot?.title);
     if (snapshot) {
       snapshotLayer = L.featureGroup();
-      snapshotBounds = L.latLngBounds();
       for (const event of snapshot.events) {
         const marker = L.marker(event.position, {
           pane: "places",
@@ -604,7 +594,6 @@ function render([atlas, cities]) {
           ...properties,
           profile: { office: "Government", ruler, summary, source },
         }, region, edges);
-        snapshotBounds.extend(region.getBounds());
         addCity(state, { name: state.seat, wikipedia: state.seat }, coordinates);
       }
       const note = document.createElement("p");
@@ -626,25 +615,31 @@ function render([atlas, cities]) {
   const eventList = $("events");
   function prepareEvents() {
     eventList.replaceChildren();
-    eventList.hidden = activeYear !== 1402;
-    eventDetails.hidden = activeYear !== 1529;
-    if (activeYear === 1529) eventDetails.append(eventList);
-    else eventDetails.after(eventList);
-    if (activeYear === 1529 && eventDetails.open) eventDetails.ontoggle();
+    const packedYear = activeYear !== 1402;
+    eventList.hidden = packedYear;
+    eventDetails.hidden = !packedYear;
+    if (packedYear) {
+      eventDetails.querySelector("summary").textContent = `${activeYear} events`;
+      eventDetails.append(eventList);
+      if (eventDetails.open) eventDetails.ontoggle();
+    } else {
+      eventDetails.after(eventList);
+    }
   }
   eventDetails.ontoggle = async () => {
-    if (activeYear !== 1529 || !eventDetails.open || !eventList.hidden) return;
+    const date = activeYear;
+    if (date === 1402 || !eventDetails.open || !eventList.hidden) return;
     try {
       const timeline = await loadTimeline();
-      if (activeYear !== 1529 || !eventList.hidden) return;
-      for (const event of timeline[1529].events) {
+      if (activeYear !== date || !eventList.hidden) return;
+      for (const event of timeline[date].events) {
         addSnapshotEntry(undefined, event.title, `${event.place} · ${event.date}`,
-          event.summary, event.source, "#56d998", event.position);
+          event.summary, event.source, "#56d998");
       }
       eventList.hidden = false;
     } catch {
-      if (activeYear === 1529) {
-        status.textContent = "The 1529 events could not be loaded.";
+      if (activeYear === date) {
+        status.textContent = `The ${date} events could not be loaded.`;
         status.hidden = false;
       }
     }
@@ -659,7 +654,13 @@ function render([atlas, cities]) {
   if (initialView === 1402) chooseYear(1402, false);
 
 }
-loadMap(year)
+Promise.all([
+  loadMap(year),
+  fetch(`./data/coast.topojson${releaseQuery}`).then(response => {
+    if (!response.ok) throw Error(`Coastline: ${response.status}`);
+    return response.json();
+  }),
+])
   .then(render)
   .catch((error) => {
     status.hidden = false;

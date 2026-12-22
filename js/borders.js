@@ -41,75 +41,33 @@ function shorelineArcs(atlas) {
   return new Set([...uses].filter(([, count]) => count === 1).map(([id]) => id));
 }
 
-// Generalize arcs in the Po delta in geographic space so fine
-// shoreline zigzags do not reappear at close zoom. All display layers use
-// these same arcs. Keep inland edges, junctions and small islands intact.
-export function generalizeVenetianCoast(atlas) {
-  const { scale, translate } = atlas.transform;
-  for (const id of shorelineArcs(atlas)) {
-    const arc = atlas.arcs[id];
-    let x = 0, y = 0;
-    const points = arc.map(([dx, dy]) => {
-      x += dx;
-      y += dy;
-      return L.point(x, y);
-    });
-    const isLocal = (point) => {
-      const lon = point.x * scale[0] + translate[0];
-      const lat = point.y * scale[1] + translate[1];
-      return lon >= 12 && lon <= 13.2 && lat >= 44.7 && lat <= 45.14;
-    };
-    if (points.length < 5) continue;
-
-    // The two quantization axes have similar ground distances at 45° N.
-    // 220 metres corresponds to roughly 265 grid units in this dataset.
-    const simplified = [];
-    for (let start = 0; start < points.length;) {
-      let end = start + 1;
-      if (isLocal(points[start])) {
-        while (end < points.length && isLocal(points[end])) end++;
-      }
-      simplified.push(...L.LineUtil.simplify(points.slice(start, end), 0.002 / scale[1]));
-      start = end;
-    }
-    if (simplified.length === points.length) continue;
-    if (points[0].equals(points.at(-1)) && simplified.length < 4) continue;
-    let previous = L.point(0, 0);
-    atlas.arcs[id] = simplified.map((point) => {
-      const delta = [point.x - previous.x, point.y - previous.y];
-      previous = point;
-      return delta;
-    });
+function drawBorder(feature, casingRenderer, coreRenderer, shoreline = false) {
+  const group = L.layerGroup();
+  for (const [pane, renderer, color, weight] of [
+    ["edge-casing", casingRenderer, "#000000", 3],
+    ["edges", coreRenderer, "#ffffff", 1],
+  ]) {
+    L.geoJSON(feature, {
+      pane, renderer, color, weight,
+      interactive: false,
+      shoreline,
+      smoothFactor: shoreline ? 2.5 : 0,
+      className: shoreline ? "shoreline" : "state-border",
+    }).addTo(group);
   }
+  return group;
+}
+
+export function coastBorder(atlas, casingRenderer, coreRenderer) {
+  const outline = topojson.mesh(atlas, atlas.objects.land);
+  return drawBorder(outline, casingRenderer, coreRenderer, true);
 }
 
 export function borderBuilder(atlas, casingRenderer, coreRenderer) {
-  // Separate panes keep every white core above every black casing at junctions.
-  const strokes = [
-    { pane: "edge-casing", renderer: casingRenderer, color: "#000000", weight: 3 },
-    { pane: "edges", renderer: coreRenderer, color: "#ffffff", weight: 1 },
-  ];
   const shores = shorelineArcs(atlas);
   return (geometry) => {
-    const group = L.layerGroup();
-    const inland = [];
-    const coast = [];
-    for (const arc of geometry.arcs.flat(2)) {
-      (shores.has(index(arc)) ? coast : inland).push([arc]);
-    }
-    for (const [arcs, shoreline] of [[inland, false], [coast, true]]) {
-      if (!arcs.length) continue;
-      const feature = topojson.feature(atlas, { type: "MultiLineString", arcs });
-      for (const stroke of strokes) {
-        L.geoJSON(feature, {
-          ...stroke,
-          interactive: false,
-          shoreline,
-          smoothFactor: shoreline ? 2.5 : 0,
-          className: shoreline ? "state-border shoreline" : "state-border",
-        }).addTo(group);
-      }
-    }
-    return group;
+    const arcs = geometry.arcs.flat(2).filter(arc => !shores.has(index(arc))).map(arc => [arc]);
+    const feature = topojson.feature(atlas, { type: "MultiLineString", arcs });
+    return drawBorder(feature, casingRenderer, coreRenderer);
   };
 }

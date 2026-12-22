@@ -26,6 +26,33 @@
       }
     ]
   },
+  "1454": {
+    "title": "Peace of Lodi",
+    "events": [
+      {
+        "position": [
+          45.31,
+          9.503
+        ],
+        "place": "Lodi",
+        "title": "Peace of Lodi",
+        "date": "9 April 1454",
+        "summary": "Milan and Venice ended their war. Venice recognized Francesco Sforza as duke of Milan, and the treaty established the Adda as the main dividing line between the two powers.",
+        "source": "https://www.britannica.com/event/Peace-of-Lodi"
+      },
+      {
+        "position": [
+          45.438,
+          12.335
+        ],
+        "place": "Venice",
+        "title": "Formation of the Italian League",
+        "date": "30 August 1454",
+        "summary": "Milan, Venice and Florence formed a defensive league after the peace. The Papal States and Naples also joined the agreement.",
+        "source": "https://en.wikipedia.org/wiki/Italic_League"
+      }
+    ]
+  },
   "1529": {
     "title": "Peace of Cambrai",
     "events": [

@@ -52,7 +52,7 @@ NODE_PATH=.local-gis/node_modules node tools/pack-map.cjs
 NODE_PATH=.local-gis/node_modules node tools/pack-map.cjs --year=1529
 ```
 
-Commit the edited sources together with `atlas.topojson` and `map.gz`. Browsers stream the compressed bundle or fall back to the uncompressed atlas and cities. Both paths include the profiles.
+Commit the edited sources together with `atlas.topojson` and `map.gz`. Browsers stream the compressed bundle or fall back to the uncompressed atlas and cities. Both paths include the profiles. The 1454 packing command also writes the shared physical coastline. Both dates use this same asset and its outlines, independently of the political borders.
 
 For another year, create a sibling directory under `data/`, register the sources and update the packer, map date, page text and preloads together. Review date-specific tests and reconstruction rules before reusing them.
 

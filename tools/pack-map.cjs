@@ -23,23 +23,28 @@ const atlas = topology(
   {
     regions: { type: "FeatureCollection", features },
     supported: read("supported"),
-    land,
   },
   3300001,
 );
-const output = JSON.stringify(atlas) + "\n";
-const path = `${dir}/atlas.topojson`;
-if (process.argv.includes("--check")) {
-  if (output !== fs.readFileSync(path, "utf8")) throw new Error("Stale atlas");
-} else {
-  fs.writeFileSync(path, output);
+const checking = process.argv.includes("--check");
+function writeTopology(path, data) {
+  const output = JSON.stringify(data) + "\n";
+  if (checking) {
+    if (output !== fs.readFileSync(path, "utf8")) throw new Error(`Stale ${path}`);
+  } else {
+    fs.writeFileSync(path, output);
+  }
 }
+
+writeTopology(`${dir}/atlas.topojson`, atlas);
+// The earliest reconstruction supplies the physical land mask for every date.
+if (year === "1454") writeTopology("data/coast.topojson", topology({ land }, 3300001));
 
 // A precompressed bundle avoids a second request and works on plain static hosts.
 const { gzipSync, gunzipSync } = require("node:zlib");
 const bundle = gzipSync(JSON.stringify([atlas, read("cities")]), { level: 9 });
 const gzipPath = `${dir}/map.gz`;
-if (process.argv.includes("--check")) {
+if (checking) {
   if (!gunzipSync(bundle).equals(gunzipSync(fs.readFileSync(gzipPath))))
     throw new Error("Stale map bundle");
 } else {

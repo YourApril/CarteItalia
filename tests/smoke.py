@@ -57,6 +57,13 @@ def check(browser, width, height):
     cities = find(".leaflet-places-pane .leaflet-interactive")
     expect(find("#legend button")).to_have_count(26)
     expect(regions).to_have_count(26)
+    assert page.evaluate("""() => {
+        const center = testMap.getCenter();
+        const bounds = testMap.getBounds();
+        return center.distanceTo([41.893, 12.482]) < 3000 &&
+            bounds.contains([46.9, 7.0]) && bounds.contains([36.6, 15.1]) &&
+            bounds.contains([40.0, 8.15]) && bounds.contains([40.2, 18.5]);
+    }""")
     # Old CSS with the new markup produced a zero-height map and giant icons.
     assert find("#map").bounding_box()["height"] >= height * 0.9
     expect(find(".brand svg")).to_have_count(0)
@@ -296,11 +303,15 @@ def check(browser, width, height):
     panel(False)
     find("#seats").click()
     expected_view = set_map_view()
+    outline = find(".coast, .shoreline").evaluate_all("paths => paths.map(path => path.getAttribute('d'))")
+    assert len(outline) == 3
     find('[data-year="1529"]').click()
     expect(find('[data-year="1529"]')).to_have_attribute("aria-pressed", "true")
     expect(find("#seats")).to_have_attribute("aria-pressed", "true")
     expect(regions).to_have_count(0)
     assert_map_view(expected_view)
+    assert find(".coast, .shoreline").evaluate_all("paths => paths.map(path => path.getAttribute('d'))") == outline
+
     expect(find("#basemap")).to_have_value("plain")
     expect(find("#opacity")).to_have_value("0.25")
     expect(find("#sort")).to_have_value("type")
@@ -323,8 +334,13 @@ def check(browser, width, height):
     expect(find(".profile-ruler")).to_have_text("Francesco II Sforza")
     search("Parma", "Parma")
     expect(find(".profile-ruler")).to_have_text("Pope Clement VII")
+    event_view = map_view()
+    expect(find("#historical-events summary")).to_have_text("1529 events")
     find("#historical-events summary").click()
-    find("#events").get_by_role("button", name="Peace of Cambrai", exact=True).click()
+    for event in ["Treaty of Barcelona", "Siege of Florence", "Peace of Cambrai"]:
+        find("#events").get_by_role("button", name=event, exact=True).click()
+        expect(find(".profile-title")).to_have_text(event)
+        assert map_view() == event_view
     expect(find(".profile-title")).to_have_text("Peace of Cambrai")
     expect(find(".profile-link")).to_have_attribute("href", "https://www.britannica.com/event/Treaty-of-Cambrai")
     find("#hide-states").click()
@@ -342,9 +358,14 @@ def check(browser, width, height):
     expect(find("#seats")).to_have_attribute("aria-pressed", "true")
     expect(find(".capital:visible")).to_have_count(26)
     assert_map_view(expected_view)
-    expect(find("#historical-events")).to_be_hidden()
+    expect(find("#historical-events summary")).to_have_text("1454 events")
     panel(True)
     expect(find("#legend").get_by_role("checkbox", name="Show Lordship of Carpi")).to_be_checked()
+    event_view = map_view()
+    for event in ["Peace of Lodi", "Formation of the Italian League"]:
+        find("#events").get_by_role("button", name=event, exact=True).click()
+        expect(find(".profile-title")).to_have_text(event)
+        assert map_view() == event_view
     panel(False)
     find("#territories").click()
     expect(regions).to_have_count(26)

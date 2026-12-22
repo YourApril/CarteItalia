@@ -227,7 +227,7 @@
         "riversmeta_h.dat"
       ],
       "credit": "GSHHG 2.3.6 by Paul Wessel and Walter H. F. Smith, distributed via basemap-data-hires. Modified regional geometry under LGPL-3.0-or-later. See vendor/gshhg/.",
-      "processing": "Replaced the v0.6.0 Natural Earth coastline. Intersected shared historical frontiers with the high-resolution land mask. Simplified shores at 0.0012 degrees near Italy and more strongly outside it. Removed large lake surfaces, assigned additional small islands by proximity and generalized the frontier along the Adda near Cassano using river geometry. Modern shorelines are a geographic reference only."
+      "processing": "Replaced the v0.6.0 Natural Earth coastline. Intersected shared historical frontiers with the high-resolution land mask. Simplified shores at 0.0012 degrees near Italy and more strongly outside it. Removed large lake surfaces, assigned additional small islands by proximity and generalized the frontier along the Adda near Cassano using river geometry. Both dates share one physical coastline and shoreline stroke derived from this land mask. Modern shorelines are a geographic reference only."
     },
     "settlementCorrections": {
       "source": "https://www.geonames.org/",
